@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator File HTML Video</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; text-align: center; background: #f4f4f4; color: #333; }
+        button { padding: 12px 24px; font-size: 16px; background: #28a745; color: white; border: none; border-radius: 8px; cursor: pointer; margin-top: 20px; }
+        button:disabled { background: #ccc; }
+        #status { margin-top: 20px; font-weight: bold; color: #555; }
+    </style>
+</head>
+<body>
+    <h2>Generator File HTML (Untuk Thumbnail WhatsApp)</h2>
+    <p>Klik tombol di bawah ini untuk mengunduh file ZIP berisi semua file HTML video Anda.</p>
+    <button id="btnGenerate">Download File ZIP</button>
+    <div id="status"></div>
+
+    <script>
+        // --- COPY DATA VIDEOS DARI APP.JS ANDA DI SINI ---
+        // Cukup copy array videos dari file app.js Anda, lalu paste di sini.
+        const videos = [
+            {
+                id: "vid-50", title: "ABG SMA Di Ospek KK Osis",
+                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/cisyZ3l4UEJKSEdBYXRTOXA0MTVzS2lLUTVNYkpmUzh3bksvTlFNQjhDST06OhMd5uM6Wj6dM8cnmWm91_k=.jpeg"
+            },
+            {
+                id: "vid-49", title: "Ngentot Binor Pake Lingerie",
+                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/cnpWZHVSZFVCaUk3aVpNQXh6K3lzdFdkNXFuWHpjbU1XNkR6RUpOWUV4Y21lZ0hzTVg5Z3JmRjJXaE9adVAvS3RDelNjOHdIaCt4N0NhYzJ3UW51Wmc9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg"
+            }
+            // NOTE: Tambahkan video lainnya di sini dengan format yang sama (id, title, thumbnail)
+        ];
+
+        document.getElementById('btnGenerate').addEventListener('click', async function() {
+            const btn = this;
+            const status = document.getElementById('status');
+            btn.disabled = true;
+            status.innerText = "Sedang membuat file ZIP, mohon tunggu...";
+
+            const zip = new JSZip();
+
+            videos.forEach(video => {
+                const htmlContent = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta property="og:title" content="${video.title}">
+  <meta property="og:description" content="Tonton video ini di KuchayyAV. Gratis dan kualitas HD!">
+  <meta property="og:image" content="${video.thumbnail}">
+  <meta property="og:type" content="video.other">
+  <meta http-equiv="refresh" content="0; url=index.html?page=watch&id=${video.id}">
+</head>
+<body>
+  <script>window.location.href = "index.html?page=watch&id=${video.id}";</script>
+</body>
+</html>`;
+                zip.file(`${video.id}.html`, htmlContent);
+            });
+
+            try {
+                const content = await zip.generateAsync({type:"blob"});
+                const url = window.URL.createObjectURL(content);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "file_html_whatsapp.zip";
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                status.innerText = "Berhasil! File ZIP sudah terunduh. Silakan ekstrak file tersebut di HP Anda.";
+                btn.innerText = "Selesai";
+            } catch (error) {
+                status.innerText = "Gagal membuat ZIP: " + error;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

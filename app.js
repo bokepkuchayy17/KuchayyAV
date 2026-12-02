@@ -8,9 +8,8 @@ const AD_LINK_2 = "https://uplcm.com/4/12175415";
 const BANNER_IMG_URL = "https://ik.imagekit.io/7cynulshf/ID_ID_C1_EXT_C2_T1_PROMO_RISK_T2_PERFORMANCE_D-3-3_STATIC_1200x627.jpg?updatedAt=1793724154994"; 
 const BANNER_AD_LINK = "https://one.toexness.com/a/2sjqpm8yx0"; 
 
-// 🆕 KONFIGURASI LINK TUTORIAL (Ganti link di bawah ini)
+// KONFIGURASI LINK TUTORIAL
 const TUTORIAL_URL = "https://drive.google.com/file/d/1tGCWGwKOU17woCy6a_i0dwQv8eIkWHn4/view?usp=drivesdk"; 
-const TUTORIAL_URL_2 = "https://drive.google.com/file/d/1HNC18dicp5FB24Wqzc6S8fIp5dWryhG1/view?usp=drivesdk"; 
 
 // ==========================================
 // DATA VIDEO
@@ -33,28 +32,28 @@ const videos = [
     {
     id: "vid-48", title: "Aku digoyang teman suamiku",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/MkpLTnZIK1JiVjh1b3ovYWhMSitPaHpwN2pZU28yR2xVSWZvcVhNZmtuU1pXR3ErUVhFQTIwRlNjY05WWExSYzo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
-    duration: "6:00", views: 3452, likes: 349, // Diperbaiki dari 5:60
+    duration: "6:00", views: 3452, likes: 349,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/EIC4sroPkDL4"
   },
     {
     id: "vid-47", title: "cewe montok di entot ke enakkan tapi malu malu",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/ZEpRL1pHN1VFUEtJbnJMb1c2V1NETEg4eHR1aVdQbzd6WkYyK0FzT3BVS1pmZ214aytxWEE0T3FiQy9CcVBvQnFHamtjRWR1QTRtRkxScU9rQnVzQ2c9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
-    duration: "2:11", views: 1425, likes: 341, // Diperbaiki dari 1:71
+    duration: "2:11", views: 1425, likes: 341,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/UpzwBqhI8yI7"
   },
     {
     id: "vid-46", title: "cewe cindo sange minta masukin ke memek mulus",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/cno5WnBGSTYyQkRyUktGQ2hSbmFZK2JRaWhnT3pKRFNxR3pmTXNJVDhFOG1CL3JxSlV0aFhTaW5raWdtMDdlR1RESkwxRTN3bk1EK2dBaEpzaHBzMkE9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
-    duration: "12:07", views: 24578, likes: 783, // Diperbaiki dari 11:67
+    duration: "12:07", views: 24578, likes: 783,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/ABhJlFvtTcds"
   },
     {
     id: "vid-45", title: "Cewek Hijab cantik ternyata jago di ranjang",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/VnhhTThRSktCVWhsS0x0YzlaY1p2M3Bha3BwL1ZySnpKaFZOajlyL0svSTh0WEdWVndvZkVWdkZYWDZyK2xFVGJhZVMrbVdtM2JMTjhkVmMwbmZSa0E9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
-    duration: "4:03", views: 145, likes: 24, // Diperbaiki dari 3:63
+    duration: "4:03", views: 145, likes: 24,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/ulWH3tBcycCx"
   },
@@ -443,7 +442,7 @@ function handleWatchLike(videoId) {
   if (statLine) statLine.innerHTML = `<i class="fa-regular fa-eye"></i> ${formatNumber(video.views)} tayangan &bull; <i class="fa-solid fa-heart" style="color:var(--muted)"></i> ${formatNumber(getDisplayLikes(video))} suka`;
 }
 
-// TOAST & SHARE
+// TOAST & SHARE (🆕 DIPERBAIKI UNTUK WHATSAPP THUMBNAIL)
 function showToast(msg) {
   const toast = document.getElementById('toast');
   if (!toast) return;
@@ -451,20 +450,29 @@ function showToast(msg) {
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 2200);
 }
+
 async function handleShare(videoId) {
   const video = videos.find(v => v.id === videoId);
   if (!video) return;
-  const url = `${window.location.origin}${window.location.pathname}?page=watch&id=${videoId}`;
+  
+  // 🆕 URL mengarah ke file HTML khusus video agar WhatsApp bisa membaca thumbnail
+  const baseUrl = window.location.href.split('?')[0].replace('index.html', '');
+  const shareUrl = `${baseUrl}${video.id}.html`;
+
   if (navigator.share) {
     try {
-      await navigator.share({ title: video.title, text: `Tonton "${video.title}" di Kuchayy AV`, url });
+      await navigator.share({ 
+        title: video.title, 
+        text: `Tonton "${video.title}" di Kuchayy AV`, 
+        url: shareUrl 
+      });
       return;
     } catch (e) { if (e.name === 'AbortError') return; }
   }
   try {
-    await navigator.clipboard.writeText(url);
+    await navigator.clipboard.writeText(shareUrl);
     showToast('Link berhasil disalin!');
-  } catch (e) { prompt('Salin link ini:', url); }
+  } catch (e) { prompt('Salin link ini:', shareUrl); }
 }
 
 // TOMBOL DOWNLOAD (IKLAN)
@@ -713,7 +721,7 @@ function renderWatchPage(videoId) {
           <!-- 🆕 KOTAK PERINGATAN JIKA VIDEO ERROR -->
           <div class="video-error-notice">
             <i class="fa-solid fa-triangle-exclamation"></i>
-            <span>Jika video tidak bisa terputar, silakan ikuti petunjuknya <a href="${TUTORIAL_URL_2}" target="_blank">di sini</a>.</span>
+            <span>Jika video tidak bisa terputar, silakan ikuti petunjuknya <a href="${TUTORIAL_URL}" target="_blank">di sini</a>.</span>
           </div>
           <!-- AKHIR KOTAK PERINGATAN -->
 

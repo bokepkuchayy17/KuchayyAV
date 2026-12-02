@@ -19,260 +19,58 @@
     <div id="status"></div>
 
     <script>
-        // --- COPY DATA VIDEOS DARI APP.JS ANDA DI SINI ---
-        // Cukup copy array videos dari file app.js Anda, lalu paste di sini.
+        // Data video Anda
         const videos = [
-            {
-                id: "vid-50", 
-                title: "ABG SMA Di Ospek KK Osis",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/cisyZ3l4UEJKSEdBYXRTOXA0MTVzS2lLUTVNYkpmUzh3bksvTlFNQjhDST06OhMd5uM6Wj6dM8cnmWm91_k=.jpeg"
-            },
-            {
-                id: "vid-49", 
-                title: "Ngentot Binor Pake Lingerie",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/cnpWZHVSZFVCaUk3aVpNQXh6K3lzdFdkNXFuWHpjbU1XNkR6RUpOWUV4Y21lZ0hzTVg5Z3JmRjJXaE9adVAvS3RDelNjOHdIaCt4N0NhYzJ3UW51Wmc9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg"
-            },
-            {
-                id: "vid-48", 
-                title: "Aku digoyang teman suamiku",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/MkpLTnZIK1JiVjh1b3ovYWhMSitPaHpwN2pZU28yR2xVSWZvcVhNZmtuU1pXR3ErUVhFQTIwRlNjY05WWExSYzo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg"
-            },
-            {
-                id: "vid-47", 
-                title: "cewe montok di entot ke enakkan tapi malu malu",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/ZEpRL1pHN1VFUEtJbnJMb1c2V1NETEg4eHR1aVdQbzd6WkYyK0FzT3BVS1pmZ214aytxWEE0T3FiQy9CcVBvQnFHamtjRWR1QTRtRkxScU9rQnVzQ2c9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg"
-            },
-            {
-                id: "vid-46", 
-                title: "cewe cindo sange minta masukin ke memek mulus",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/cno5WnBGSTYyQkRyUktGQ2hSbmFZK2JRaWhnT3pKRFNxR3pmTXNJVDhFOG1CL3JxSlV0aFhTaW5raWdtMDdlR1RESkwxRTN3bk1EK2dBaEpzaHBzMkE9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg"
-            },
-            {
-                id: "vid-45", 
-                title: "Cewek Hijab cantik ternyata jago di ranjang",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/VnhhTThRSktCVWhsS0x0YzlaY1p2M3Bha3BwL1ZySnpKaFZOajlyL0svSTh0WEdWVndvZkVWdkZYWDZyK2xFVGJhZVMrbVdtM2JMTjhkVmMwbmZSa0E9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg"
-            },
-            {
-                id: "vid-44", 
-                title: "Satu Pura Pura Polos, Satu Lagi Sangean Hyper",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/emtpQnBMTmZ0cFdsQWhYUFg2clVNc3lWQVdvVWxKWk1WSHl2VmZDcjJOV25pa1dwZm8vVWloZjBRbmd4aVRGb1U4QVhIVzVUTHZyUm4yWW16VGJJT2R1cXAvZithSlVVTkROYytJOTJNUlU9OjoTHebjOlo+nTPHJ5lpvdf5.jpeg"
-            },
-            {
-                id: "vid-43", 
-                title: "Delia Tiktoker Blunder ngewe sama pacar",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/M3ZyL2tzTFUrOG1iNmVEOXdOeGtzTjZjYkxFMTBKUnRJVUZWUzZCbTB0OHh6djA5TGFoeU5WVk5wM0M5OFVpMDo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg"
-            },
-            {
-                id: "vid-42", 
-                title: "Jenny Ngewe di rekam sama Suaminya",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/aHNCbHZKS0R1QkIvcXU1V0xtY2ZNQmxLZ0tEWDNkcldoTzVIUGpVWkE0YXhvUWlBK241TVNxOHJKNnhYRzVGWDo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg"
-            },
-            {
-                id: "vid-41", 
-                title: "Tetangga lagi di tinggal suami",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/NkhvcmtxcklNSVMrNnhaN01HVkZrRmxUZ3dpZkY4TDV2NEtrMHVyYlZuQVk4RlhaYnVURllBR0YvWThZUk5Xdjo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg"
-            },
-            {
-                id: "vid-40", 
-                title: "desahan setiap hentakan titit ayang bikin memeknya makin sempit",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/RXNJREo4WnhRa0VhY0t0ejFEWlI2VE1ZNXhMaVNtM3hrek9xSHpRT0J4MFFVelNiWjkwUjQvcDBZZVd6TURudFROUGQ4NFNkTGNwekZmOTE1MjRobldaYVJrR0hFaVlORHlpSXVoWDJZbVU9OjoTHebjOlo+nTPHJ5lpvdf5.jpeg"
-            },
-            {
-                id: "vid-39", 
-                title: "BO hijab ternyata masih esempe",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/25wq1ikb4ia9_xt.jpg?updatedAt=1795102554417"
-            },
-            {
-                id: "vid-38", 
-                title: "Bertiga Langsung Juga Boleh",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/ptarc77dh7h7_xt.jpg"
-            },
-            {
-                id: "vid-37", 
-                title: "Dasar ABG Sepi Bentar Udah Mesum Aja",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/wn1fbetaaqcl_xt.jpg?updatedAt=1794762886157"
-            },
-            {
-                id: "vid-36", 
-                title: "Penjahat Kelamin Emang Beda Mainnya",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/jbwht68ml9c0_xt.jpg?updatedAt=1794762886117"
-            },
-            {
-                id: "vid-35", 
-                title: "Berawal Dari Dugeman Berakhir Desah Desahan",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/yccv5uldkzgy_xt.jpg?updatedAt=1794930450480"
-            },
-            {
-                id: "vid-34", 
-                title: "Katanya Sahabatan Tapi Kok Di Masukin",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/rrwi85vv8u1c_xt.jpg?updatedAt=1794762885797"
-            },
-            {
-                id: "vid-33", 
-                title: "Skandal Anak Kos Mahasiswi Yang Viral",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/wsui9wvqelkq_xt.jpg?updatedAt=1794762886088"
-            },
-            {
-                id: "vid-32", 
-                title: "Main Di Sofa Aja Yuk Deq Mumpung Sepi",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/uf31gugibde2_xt.jpg?updatedAt=1794762886086"
-            },
-            {
-                id: "vid-31", 
-                title: "Skandal Pramugari Terbaru Ampe Crot Di Muka",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/iy8hr66vtkgq_xt.jpg?updatedAt=1794762886111"
-            },
-            {
-                id: "vid-30", 
-                title: "Yang viral dan rame karyawan 77 kena embat juragan",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/9zkor86fygng_xt.jpg?updatedAt=1794762886020"
-            },
-            {
-                id: "vid-29", 
-                title: "Bocel pulang sekolah mampir kos dulu",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/20yysttzzxd9_xt.jpg"
-            },
-            {
-                id: "vid-28", 
-                title: "Abg kena rudal balistik pacar",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/tkzqqcs38bem_xt.jpg"
-            },
-            {
-                id: "vid-27", 
-                title: "pulang nyantren langsung di gas sama bokap",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/ysgyh25tzb6d_xt.jpg"
-            },
-            {
-                id: "vid-26", 
-                title: "Berawal Dari Kokop Dan Berakhir Checkin",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/Screenshot_2026-11-10-01-39-21-250_com.miui.gallery.jpg"
-            },
-            {
-                id: "vid-25", 
-                title: "Porno indo desahannya enak banget pas di ewe",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/Screenshot_2026-11-10-01-40-12-954_com.miui.gallery.jpg?updatedAt=1794672158522"
-            },
-            {
-                id: "vid-24", 
-                title: "Hijab Pulang Ngaji Lanjut Ngenti",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/Screenshot_2026-11-10-01-38-52-431_com.miui.gallery.jpg?updatedAt=1794672158743"
-            },
-            {
-                id: "vid-23", 
-                title: "Bokep Indo Ojol Di Hotel Bali",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/znfixbmhwrr3.jpg?updatedAt=1794672156072"
-            },
-            {
-                id: "vid-22", 
-                title: "Gadis SMA Di Cari Emak Taunya Ngentot",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/Screenshot_2026-11-10-01-38-23-350_com.miui.gallery.jpg?updatedAt=1794672158384"
-            },
-            {
-                id: "vid-21", 
-                title: "Abg kena rudal pacar yang gedeee",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/kfnnzz0qqh52_xt.jpg"
-            },
-            {
-                id: "vid-20", 
-                title: "Si uhty bilang agak perih tapi enak",
-                thumbnail: "https://ik.imagekit.io/lojojcfmt/Thumbnail%20KuchayyAV/20261106_023455.jpg"
-            },
-            {
-                id: "vid-19", 
-                title: "Guru bangsat bwa murid ke kamar mandi cuma mau di icip",
-                thumbnail: "https://ik.imagekit.io/lojojcfmt/Thumbnail%20KuchayyAV/20261106_022824.jpg"
-            },
-            {
-                id: "vid-18", 
-                title: "Abg body badontod",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/aak6te5ci96g_xt.jpg"
-            },
-            {
-                id: "vid-17", 
-                title: "bawa pacar cobain hotel jadul",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/1xhxd85wbwbg_xt.jpg"
-            },
-            {
-                id: "vid-16", 
-                title: "a day in my life bareng temen",
-                thumbnail: "https://ik.imagekit.io/7cynulshf/20261104_011542.jpg?updatedAt=1793726225031"
-            },
-            {
-                id: "vid-15", 
-                title: "Ponakan tante sekarang sudah pinter",
-                thumbnail: "https://ik.imagekit.io/lojojcfmt/20261103_103733.jpg"
-            },
-            {
-                id: "vid-14", 
-                title: "Dengerin percakapannya bikin sangne",
-                thumbnail: "https://ik.imagekit.io/lojojcfmt/20261103_103800.jpg"
-            },
-            {
-                id: "vid-13", 
-                title: "Kena hajar ampe lemes",
-                thumbnail: "https://ik.imagekit.io/lojojcfmt/20261103_103716.jpg"
-            },
-            {
-                id: "vid-12", 
-                title: "bocil udah jago main di atas",
-                thumbnail: "https://ik.imagekit.io/lojojcfmt/20261103_103556.jpg"
-            },
-            {
-                id: "vid-11", 
-                title: "bocil dapat pacar batang gede",
-                thumbnail: "https://ik.imagekit.io/lojojcfmt/20261103_103614.jpg"
-            },
-            {
-                id: "vid-10", 
-                title: "Ga ekspek ibu bantuin ampe kluar",
-                thumbnail: "https://ik.imagekit.io/lojojcfmt/20261103_103638.jpg"
-            },
-            {
-                id: "vid-9", 
-                title: "Yang lagi viral habis dipake pacar dipake lagi ama temennya",
-                thumbnail: "https://ik.imagekit.io/lojojcfmt/IMG_20261103_091842.jpg"
-            },
-            {
-                id: "vid-8", 
-                title: "anjay ngentodnya di billiard",
-                thumbnail: "https://ik.imagekit.io/lojojcfmt/IMG_20261103_002639.jpg"
-            },
-            {
-                id: "vid-7", 
-                title: "bawa pacar ke rumah terus di sepong dulu",
-                thumbnail: "https://ik.imagekit.io/lojojcfmt/IMG_20261103_002438.jpg"
-            },
-            {
-                id: "vid-6", 
-                title: "tocil cantik masih polos keenakan bgett",
-                thumbnail: "https://ik.imagekit.io/lojojcfmt/20261102_213330.jpg?updatedAt=1793626515205"
-            },
-            {
-                id: "vid-5", 
-                title: "tocil hyper keenakan bgett",
-                thumbnail: "https://ik.imagekit.io/lojojcfmt/IMG_20261102_160832.jpg?updatedAt=1793606976999"
-            },
-            {
-                id: "vid-4", 
-                title: "bocil hyper keenakan sama pacar",
-                thumbnail: "https://ik.imagekit.io/lojojcfmt/IMG_20261102_160717.jpg?updatedAt=1793606976913"
-            },
-            {
-                id: "vid-3", 
-                title: "dapat abg mekinya mulus banget",
-                thumbnail: "https://ik.imagekit.io/lojojcfmt/IMG_20261102_160523.jpg?updatedAt=1793606977314"
-            },
-            {
-                id: "vid-2", 
-                title: "abg pantat bulat dan hyper",
-                thumbnail: "https://ik.imagekit.io/lojojcfmt/aTNPUVRPbnRUZktQZkl5eU1HbmhGUndFYndZckREb1NYLzh6c2pkY0M2VjBiY1FVM0JvaytRbWxycjBOK0RlSFFLc2R2TGJER1huOVBURzFQODZmZ0E9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg"
-            },
-            {
-                id: "vid-1", 
-                title: "dua chindo sedang keenakan",
-                thumbnail: "https://ik.imagekit.io/lojojcfmt/eDBPM0RnN09jTXVBemErZjlUUnFzQzFmL2V3U1doem81MGxscjVIVTAzRW5nSFZrY2tlR2kxMFdXdmpmR0p4Yzo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg?updatedAt=1793606009631"
-            },
-            // NOTE: Tambahkan video lainnya di sini dengan format yang sama (id, title, thumbnail)
+            { id: "vid-50", title: "ABG SMA Di Ospek KK Osis", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/cisyZ3l4UEJKSEdBYXRTOXA0MTVzS2lLUTVNYkpmUzh3bksvTlFNQjhDST06OhMd5uM6Wj6dM8cnmWm91_k=.jpeg" },
+            { id: "vid-49", title: "Ngentot Binor Pake Lingerie", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/cnpWZHVSZFVCaUk3aVpNQXh6K3lzdFdkNXFuWHpjbU1XNkR6RUpOWUV4Y21lZ0hzTVg5Z3JmRjJXaE9adVAvS3RDelNjOHdIaCt4N0NhYzJ3UW51Wmc9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg" },
+            { id: "vid-48", title: "Aku digoyang teman suamiku", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/MkpLTnZIK1JiVjh1b3ovYWhMSitPaHpwN2pZU28yR2xVSWZvcVhNZmtuU1pXR3ErUVhFQTIwRlNjY05WWExSYzo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg" },
+            { id: "vid-47", title: "cewe montok di entot ke enakkan tapi malu malu", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/ZEpRL1pHN1VFUEtJbnJMb1c2V1NETEg4eHR1aVdQbzd6WkYyK0FzT3BVS1pmZ214aytxWEE0T3FiQy9CcVBvQnFHamtjRWR1QTRtRkxScU9rQnVzQ2c9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg" },
+            { id: "vid-46", title: "cewe cindo sange minta masukin ke memek mulus", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/cno5WnBGSTYyQkRyUktGQ2hSbmFZK2JRaWhnT3pKRFNxR3pmTXNJVDhFOG1CL3JxSlV0aFhTaW5raWdtMDdlR1RESkwxRTN3bk1EK2dBaEpzaHBzMkE9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg" },
+            { id: "vid-45", title: "Cewek Hijab cantik ternyata jago di ranjang", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/VnhhTThRSktCVWhsS0x0YzlaY1p2M3Bha3BwL1ZySnpKaFZOajlyL0svSTh0WEdWVndvZkVWdkZYWDZyK2xFVGJhZVMrbVdtM2JMTjhkVmMwbmZSa0E9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg" },
+            { id: "vid-44", title: "Satu Pura Pura Polos, Satu Lagi Sangean Hyper", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/emtpQnBMTmZ0cFdsQWhYUFg2clVNc3lWQVdvVWxKWk1WSHl2VmZDcjJOV25pa1dwZm8vVWloZjBRbmd4aVRGb1U4QVhIVzVUTHZyUm4yWW16VGJJT2R1cXAvZithSlVVTkROYytJOTJNUlU9OjoTHebjOlo+nTPHJ5lpvdf5.jpeg" },
+            { id: "vid-43", title: "Delia Tiktoker Blunder ngewe sama pacar", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/M3ZyL2tzTFUrOG1iNmVEOXdOeGtzTjZjYkxFMTBKUnRJVUZWUzZCbTB0OHh6djA5TGFoeU5WVk5wM0M5OFVpMDo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg" },
+            { id: "vid-42", title: "Jenny Ngewe di rekam sama Suaminya", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/aHNCbHZKS0R1QkIvcXU1V0xtY2ZNQmxLZ0tEWDNkcldoTzVIUGpVWkE0YXhvUWlBK241TVNxOHJKNnhYRzVGWDo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg" },
+            { id: "vid-41", title: "Tetangga lagi di tinggal suami", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/NkhvcmtxcklNSVMrNnhaN01HVkZrRmxUZ3dpZkY4TDV2NEtrMHVyYlZuQVk4RlhaYnVURllBR0YvWThZUk5Xdjo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg" },
+            { id: "vid-40", title: "desahan setiap hentakan titit ayang bikin memeknya makin sempit", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/RXNJREo4WnhRa0VhY0t0ejFEWlI2VE1ZNXhMaVNtM3hrek9xSHpRT0J4MFFVelNiWjkwUjQvcDBZZVd6TURudFROUGQ4NFNkTGNwekZmOTE1MjRobldaYVJrR0hFaVlORHlpSXVoWDJZbVU9OjoTHebjOlo+nTPHJ5lpvdf5.jpeg" },
+            { id: "vid-39", title: "BO hijab ternyata masih esempe", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/25wq1ikb4ia9_xt.jpg?updatedAt=1795102554417" },
+            { id: "vid-38", title: "Bertiga Langsung Juga Boleh", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/ptarc77dh7h7_xt.jpg" },
+            { id: "vid-37", title: "Dasar ABG Sepi Bentar Udah Mesum Aja", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/wn1fbetaaqcl_xt.jpg?updatedAt=1794762886157" },
+            { id: "vid-36", title: "Penjahat Kelamin Emang Beda Mainnya", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/jbwht68ml9c0_xt.jpg?updatedAt=1794762886117" },
+            { id: "vid-35", title: "Berawal Dari Dugeman Berakhir Desah Desahan", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/yccv5uldkzgy_xt.jpg?updatedAt=1794930450480" },
+            { id: "vid-34", title: "Katanya Sahabatan Tapi Kok Di Masukin", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/rrwi85vv8u1c_xt.jpg?updatedAt=1794762885797" },
+            { id: "vid-33", title: "Skandal Anak Kos Mahasiswi Yang Viral", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/wsui9wvqelkq_xt.jpg?updatedAt=1794762886088" },
+            { id: "vid-32", title: "Main Di Sofa Aja Yuk Deq Mumpung Sepi", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/uf31gugibde2_xt.jpg?updatedAt=1794762886086" },
+            { id: "vid-31", title: "Skandal Pramugari Terbaru Ampe Crot Di Muka", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/iy8hr66vtkgq_xt.jpg?updatedAt=1794762886111" },
+            { id: "vid-30", title: "Yang viral dan rame karyawan 77 kena embat juragan", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/9zkor86fygng_xt.jpg?updatedAt=1794762886020" },
+            { id: "vid-29", title: "Bocel pulang sekolah mampir kos dulu", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/20yysttzzxd9_xt.jpg" },
+            { id: "vid-28", title: "Abg kena rudal balistik pacar", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/tkzqqcs38bem_xt.jpg" },
+            { id: "vid-27", title: "pulang nyantren langsung di gas sama bokap", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/ysgyh25tzb6d_xt.jpg" },
+            { id: "vid-26", title: "Berawal Dari Kokop Dan Berakhir Checkin", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/Screenshot_2026-11-10-01-39-21-250_com.miui.gallery.jpg" },
+            { id: "vid-25", title: "Porno indo desahannya enak banget pas di ewe", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/Screenshot_2026-11-10-01-40-12-954_com.miui.gallery.jpg?updatedAt=1794672158522" },
+            { id: "vid-24", title: "Hijab Pulang Ngaji Lanjut Ngenti", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/Screenshot_2026-11-10-01-38-52-431_com.miui.gallery.jpg?updatedAt=1794672158743" },
+            { id: "vid-23", title: "Bokep Indo Ojol Di Hotel Bali", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/znfixbmhwrr3.jpg?updatedAt=1794672156072" },
+            { id: "vid-22", title: "Gadis SMA Di Cari Emak Taunya Ngentot", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/Screenshot_2026-11-10-01-38-23-350_com.miui.gallery.jpg?updatedAt=1794672158384" },
+            { id: "vid-21", title: "Abg kena rudal pacar yang gedeee", thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/kfnnzz0qqh52_xt.jpg" },
+            { id: "vid-20", title: "Si uhty bilang agak perih tapi enak", thumbnail: "https://ik.imagekit.io/lojojcfmt/Thumbnail%20KuchayyAV/20261106_023455.jpg" },
+            { id: "vid-19", title: "Guru bangsat bwa murid ke kamar mandi cuma mau di icip", thumbnail: "https://ik.imagekit.io/lojojcfmt/Thumbnail%20KuchayyAV/20261106_022824.jpg" },
+            { id: "vid-18", title: "Abg body badontod", thumbnail: "https://ik.imagekit.io/7cynulshf/aak6te5ci96g_xt.jpg" },
+            { id: "vid-17", title: "bawa pacar cobain hotel jadul", thumbnail: "https://ik.imagekit.io/7cynulshf/1xhxd85wbwbg_xt.jpg" },
+            { id: "vid-16", title: "a day in my life bareng temen", thumbnail: "https://ik.imagekit.io/7cynulshf/20261104_011542.jpg?updatedAt=1793726225031" },
+            { id: "vid-15", title: "Ponakan tante sekarang sudah pinter", thumbnail: "https://ik.imagekit.io/lojojcfmt/20261103_103733.jpg" },
+            { id: "vid-14", title: "Dengerin percakapannya bikin sangne", thumbnail: "https://ik.imagekit.io/lojojcfmt/20261103_103800.jpg" },
+            { id: "vid-13", title: "Kena hajar ampe lemes", thumbnail: "https://ik.imagekit.io/lojojcfmt/20261103_103716.jpg" },
+            { id: "vid-12", title: "bocil udah jago main di atas", thumbnail: "https://ik.imagekit.io/lojojcfmt/20261103_103556.jpg" },
+            { id: "vid-11", title: "bocil dapat pacar batang gede", thumbnail: "https://ik.imagekit.io/lojojcfmt/20261103_103614.jpg" },
+            { id: "vid-10", title: "Ga ekspek ibu bantuin ampe kluar", thumbnail: "https://ik.imagekit.io/lojojcfmt/20261103_103638.jpg" },
+            { id: "vid-9", title: "Yang lagi viral habis dipake pacar dipake lagi ama temennya", thumbnail: "https://ik.imagekit.io/lojojcfmt/IMG_20261103_091842.jpg" },
+            { id: "vid-8", title: "anjay ngentodnya di billiard", thumbnail: "https://ik.imagekit.io/lojojcfmt/IMG_20261103_002639.jpg" },
+            { id: "vid-7", title: "bawa pacar ke rumah terus di sepong dulu", thumbnail: "https://ik.imagekit.io/lojojcfmt/IMG_20261103_002438.jpg" },
+            { id: "vid-6", title: "tocil cantik masih polos keenakan bgett", thumbnail: "https://ik.imagekit.io/lojojcfmt/20261102_213330.jpg?updatedAt=1793626515205" },
+            { id: "vid-5", title: "tocil hyper keenakan bgett", thumbnail: "https://ik.imagekit.io/lojojcfmt/IMG_20261102_160832.jpg?updatedAt=1793606976999" },
+            { id: "vid-4", title: "bocil hyper keenakan sama pacar", thumbnail: "https://ik.imagekit.io/lojojcfmt/IMG_20261102_160717.jpg?updatedAt=1793606976913" },
+            { id: "vid-3", title: "dapat abg mekinya mulus banget", thumbnail: "https://ik.imagekit.io/lojojcfmt/IMG_20261102_160523.jpg?updatedAt=1793606977314" },
+            { id: "vid-2", title: "abg pantat bulat dan hyper", thumbnail: "https://ik.imagekit.io/lojojcfmt/aTNPUVRPbnRUZktQZkl5eU1HbmhGUndFYndZckREb1NYLzh6c2pkY0M2VjBiY1FVM0JvaytRbWxycjBOK0RlSFFLc2R2TGJER1huOVBURzFQODZmZ0E9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg" },
+            { id: "vid-1", title: "dua chindo sedang keenakan", thumbnail: "https://ik.imagekit.io/lojojcfmt/eDBPM0RnN09jTXVBemErZjlUUnFzQzFmL2V3U1doem81MGxscjVIVTAzRW5nSFZrY2tlR2kxMFdXdmpmR0p4Yzo6Ex3m4aPp0zxyeZab3X+Q==.jpeg?updatedAt=1793606009631" }
         ];
 
         document.getElementById('btnGenerate').addEventListener('click', async function() {
@@ -284,6 +82,7 @@
             const zip = new JSZip();
 
             videos.forEach(video => {
+                // HTML yang dihasilkan bersih tanpa tag script di dalamnya
                 const htmlContent = `<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -294,7 +93,7 @@
   <meta http-equiv="refresh" content="0; url=index.html?page=watch&id=${video.id}">
 </head>
 <body>
-  <script>window.location.href = "index.html?page=watch&id=${video.id}";</script>
+  <p>Mengalihkan ke video...</p>
 </body>
 </html>`;
                 zip.file(`${video.id}.html`, htmlContent);

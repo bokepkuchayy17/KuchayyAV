@@ -111,3 +111,27 @@
 .video-error-notice a:hover {
   background: rgba(255, 255, 255, 0.2);
                                                                                                                                                                                                                                                                          }
+/* ==========================================
+   🆕 SCROLL PADA VIDEO TERKAIT
+========================================== */
+.related-grid {
+  max-height: 550px; /* Batas tinggi maksimal kotak */
+  overflow-y: auto;  /* Mengaktifkan scroll vertikal */
+  padding-right: 5px; /* Jarak agar scrollbar tidak menutupi teks */
+}
+
+/* Desain Scrollbar agar menyatu dengan tema gelap */
+.related-grid::-webkit-scrollbar {
+  width: 6px;
+}
+.related-grid::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-radius: 4px;
+}
+.related-grid::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 4px;
+}
+.related-grid::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}

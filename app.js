@@ -10,6 +10,7 @@ const BANNER_AD_LINK = "https://one.toexness.com/a/2sjqpm8yx0";
 
 // KONFIGURASI LINK TUTORIAL
 const TUTORIAL_URL = "https://drive.google.com/file/d/1tGCWGwKOU17woCy6a_i0dwQv8eIkWHn4/view?usp=drivesdk"; 
+const TUTORIAL_URL = "https://drive.google.com/file/d/1HNC18dicp5FB24Wqzc6S8fIp5dWryhG1/view?usp=drivesdk"; 
 
 // ==========================================
 // DATA VIDEO

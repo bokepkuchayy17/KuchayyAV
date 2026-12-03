@@ -16,6 +16,20 @@ const TUTORIAL_URL = "https://drive.google.com/file/d/1tGCWGwKOU17woCy6a_i0dwQv8
 // ==========================================
 const videos = [
     {
+    id: "vid-52", title: "ABG Pulang Malam Minggu Di Ajakin Ke Kost",
+    thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/NnpCaW16bzIxMUpEd3piN09WVVRXR3MxQXZzNHpVKzgzQmJJcGF6eWVpUTRqTUx6emtxVG90eXZSeEpZTjhXSmdXS3R3eDg1OFl6aVBxTms5UytvZ2c9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
+    duration: "02:24", views: 125, likes: 41,
+    category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
+    embedUrl: "https://tv1.indoav.app/e/MBkRouvlYLXR"
+  },
+    {
+    id: "vid-51", title: "Tante di Tabrak Mas",
+    thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/cFd4eEpIS2RYbDBHTCtPM2YrNEp1cGZVRm15cndETHdWL1hwc0hHem5GZz06OhMd5uM6Wj6dM8cnmWm91_k=.jpeg", 
+    duration: "1:02:12", views: 1263, likes: 8377,
+    category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
+    embedUrl: "https://tv1.indoav.app/e/tslnsKMkhaUY"
+  },
+    {
     id: "vid-50", title: "ABG SMA Di Ospek KK Osis",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/cisyZ3l4UEJKSEdBYXRTOXA0MTVzS2lLUTVNYkpmUzh3bksvTlFNQjhDST06OhMd5uM6Wj6dM8cnmWm91_k=.jpeg", 
     duration: "1:45", views: 3087, likes: 985,

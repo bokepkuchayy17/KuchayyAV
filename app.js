@@ -744,6 +744,10 @@ function renderWatchPage(videoId) {
             <a href="${TUTORIAL_URL}" target="_blank" class="secondary-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">
               <i class="fa-solid fa-circle-question"></i> Tutorial Nonton
             </a>
+              <!-- 🆕 TOMBOL KEMBALI KE BERANDA -->
+            <a href="index.html" class="secondary-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; flex: 1 1 100%; margin-top: 10px;">
+              <i class="fa-solid fa-house"></i> Kembali ke Beranda
+            </a>
             
           </div>
         </div>

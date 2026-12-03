@@ -703,7 +703,7 @@ function renderWatchPage(videoId) {
       return bSame - aSame;
     });
   }
-  related = related.slice(0, 6);
+  related = related.slice(0, 12);
 
   appContainer.innerHTML = `
     <div class="page-shell">

@@ -3,8 +3,8 @@
   "short_name": "KuchayyAV",
   "description": "Platform streaming video gratis dengan koleksi video Bok3p Terbaru dan terlengkap.",
   "id": "/?source=pwa",
-  "start_url": "/KuchayyAV/?source=pwa",
-  "scope": "/KuchayyAV/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "portrait-primary",
@@ -52,26 +52,26 @@
       "name": "Trending",
       "short_name": "Trending",
       "description": "Lihat video yang sedang trending",
-      "url": "/KuchayyAV/?sort=trending",
+      "url": "/?sort=trending",
       "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Terbaru",
       "short_name": "Terbaru",
       "description": "Lihat video yang baru diunggah",
-      "url": "/KuchayyAV/?sort=latest",
+      "url": "/?sort=latest",
       "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Random",
       "short_name": "Random",
       "description": "Putar video secara acak",
-      "url": "/KuchayyAV/?sort=random",
+      "url": "/?sort=random",
       "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
     }
   ],
   "share_target": {
-    "action": "/KuchayyAV/",
+    "action": "/",
     "method": "GET",
     "params": {
       "title": "title",

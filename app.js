@@ -444,6 +444,7 @@ let currentSearch = '';
 let currentSort = 'trending';
 let currentCategory = '';
 let hasClickedAdHome = false; 
+let viewMode = localStorage.getItem('viewMode') || 'grid'; // 🆕 Simpan pilihan tampilan
 
 // ==========================================
 // FUNGSI BANTUAN DASAR

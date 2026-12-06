@@ -814,6 +814,9 @@ function renderHome(page = 1) {
     </div>
   `;
 
+  // 🆕 TAMBAHKAN H1 UNTUK SEO
+  gridHTML += `<h1 class="page-main-title">Streaming Bokep Viral Gratis Terbaru - KuchayyAV</h1>`;
+
   gridHTML += `<div class="video-grid ${viewMode === 'list' ? 'list-view' : ''}">`;
   currentVideos.forEach(video => {
     const liked = isLiked(video.id);

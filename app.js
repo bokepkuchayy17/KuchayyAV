@@ -1001,18 +1001,21 @@ function initApp() {
 
   const subnav = document.getElementById('subnav');
   
-  if (pageParam === 'watch' && idParam) {
-    renderWatchPage(idParam);
-    if (subnav) subnav.style.display = 'none';
-  } else if (pageParam === 'login' || pageParam === 'register' || pageParam === 'profile' || pageParam === 'upload') {
-    renderComingSoon(pageParam);
-    if (subnav) subnav.style.display = 'none';
-  } else if (pageParam) {
-    renderStaticPage(pageParam);
-    if (subnav) subnav.style.display = 'none';
-  } else {
-    renderHome(1);
-  }
+  // 🆕 Tambahkan setTimeout untuk memberi waktu Skeleton terlihat
+  setTimeout(() => {
+    if (pageParam === 'watch' && idParam) {
+      renderWatchPage(idParam);
+      if (subnav) subnav.style.display = 'none';
+    } else if (pageParam === 'login' || pageParam === 'register' || pageParam === 'profile' || pageParam === 'upload') {
+      renderComingSoon(pageParam);
+      if (subnav) subnav.style.display = 'none';
+    } else if (pageParam) {
+      renderStaticPage(pageParam);
+      if (subnav) subnav.style.display = 'none';
+    } else {
+      renderHome(1);
+    }
+  }, 500); // Jeda 500ms (setengah detik)
 }
 
 window.changePage = function(page) {

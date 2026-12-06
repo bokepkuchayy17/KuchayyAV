@@ -16,147 +16,147 @@ const TUTORIAL_URL_2 = "https://drive.google.com/file/d/1HNC18dicp5FB24Wqzc6S8fI
 // DATA VIDEO
 // ==========================================
 const videos = [
-      {
+  {
     id: "vid-60", title: "suka kontol besar karena besar",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/SzJ0K1NrSlllUE1jVlZyZk44djRDeW9qTWxyNE5TcG9HcCtTRkVOaGpCaz06OhMd5uM6Wj6dM8cnmWm91_k=.jpeg?updatedAt=1796285504327", 
     duration: "3:45", views: 324, likes: 89,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/V3HEgF2Yj8Gt"
   },
-    {
+  {
     id: "vid-59", title: "Abg Cindo Merasakan Kontol Pacar Jawa",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/QVJDejVBeGIvbHJWL1FGbTN1TFB1dHYxU2dEano3VlhTOGNzaWU3M3RFUEhSdENIVE1KaTlaRjNMZmhFTlM4UDo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
     duration: "15:15", views: 2316, likes: 472,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/iY2hi5aTvjKh"
   },
-    {
+  {
     id: "vid-58", title: "Tobrut Cantik Desah Keenakan Memek Pink",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/a1Faall6MlZaZHZTRW9NNkRsZ0liY2VERStGM3BNUXZJUldRRXB3S0ZjNlBMZEZhMVNWRU9GQW5SNFprdGpIejo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg?updatedAt=1796285258459", 
     duration: "4:73", views: 1425, likes: 341,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/K6f1IBct2QZR"
   },
-    {
+  {
     id: "vid-57", title: "dari beelakang emang paling nnikmat",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/MlVlMHZ1cmdDS0NWY0dtTEF2V213VllMdlRwWWdCdjBsOWpWYWtSbFJiZy9qaVd0aEUwZ0NNUk13bE5qTVpGNjo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
     duration: "18:12", views: 3626, likes: 654,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/i7b5reJi9B5O"
   },
-    {
+  {
     id: "vid-56", title: "Cewek Tanpa CD Cuma Kaos Stocking Mau Ngewe",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/dEhVNFZheEtCRHJhdDBSb3hhOC9zYnpIUGMrSG1JQk1IcFhqaGRGTUFidmdUeHIyNFBScC9jYjU1Q0VJUWV1NzYzNkFXN1RxUFdyWnRWdGpwbTlUQy9TUzloWWNScFdCTTU4UXYyNXJGVUk9OjoTHebjOlo+nTPHJ5lpvdf5.jpeg", 
     duration: "17:52", views: 8637, likes: 1023,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/ome78IVCodAT"
   },
-    {
+  {
     id: "vid-55", title: "abg thailand mampir ngewe dihotel sama bule",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/NHlaYUVBZ0tIdTJKSyt4dVJqNDlyODRDeHhpQ0dIMC96VWVHaHRYdlRKYi96Wjl2cjdSOW9hYzQ3NnJ3WHMxMkFHVzBNSmgraU5PNkpkeUkyVTZaOVE9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
     duration: "15:35", views: 1856, likes: 7653,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/QC0C0TjjHEgK"
   },
-    {
+  {
     id: "vid-54", title: "Ngew3 ABG super manis mu1us mantep parah",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/V1pmbHhzSFZCVVJadTNiMlZDVklYK2puR1NnbEtpRDgvbXY4eGY5WUlFYmtaTDFhbzMraStlUlc1bjRlbC9Ya3pMQVhSdTU5a3hnTXA2SVNGQk9mK3NiOUFtWFJrUG1pYkt2cWo4cm5zMzg9OjoTHebjOlo+nTPHJ5lpvdf5.jpeg", 
     duration: "01:21", views: 1032, likes: 141,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/h0GUs6tlkmbL"
   },
-    {
+  {
     id: "vid-53", title: "Abg Eksib Ngewe Di Teras Rumah",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/Qnp5Qnk1WW5lSDFWUW00c3ZtcWNZK1pGMGZRZlI3QVZ3MnZUV2Jncys0b2RZTDhYVlgwNUlkL1drdTFaVGtCcjo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
     duration: "06:34", views: 1425, likes: 341,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/D7RNnsoYdPac"
   },
-    {
+  {
     id: "vid-52", title: "ABG Pulang Malam Minggu Di Ajakin Ke Kost",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/NnpCaW16bzIxMUpEd3piN09WVVRXR3MxQXZzNHpVKzgzQmJJcGF6eWVpUTRqTUx6emtxVG90eXZSeEpZTjhXSmdXS3R3eDg1OFl6aVBxTms5UytvZ2c9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
     duration: "02:24", views: 125, likes: 41,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/MBkRouvlYLXR"
   },
-    {
+  {
     id: "vid-51", title: "Tante di Tabrak Mas",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/cFd4eEpIS2RYbDBHTCtPM2YrNEp1cGZVRm15cndETHdWL1hwc0hHem5GZz06OhMd5uM6Wj6dM8cnmWm91_k=.jpeg", 
     duration: "1:02:12", views: 1263, likes: 8377,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/tslnsKMkhaUY"
   },
-    {
+  {
     id: "vid-50", title: "ABG SMA Di Ospek KK Osis",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/cisyZ3l4UEJKSEdBYXRTOXA0MTVzS2lLUTVNYkpmUzh3bksvTlFNQjhDST06OhMd5uM6Wj6dM8cnmWm91_k=.jpeg", 
     duration: "1:45", views: 3087, likes: 985,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/MqoAaYV5DZ2b"
   },
-    {
+  {
     id: "vid-49", title: "Ngentot Binor Pake Lingerie",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/cnpWZHVSZFVCaUk3aVpNQXh6K3lzdFdkNXFuWHpjbU1XNkR6RUpOWUV4Y21lZ0hzTVg5Z3JmRjJXaE9adVAvS3RDelNjOHdIaCt4N0NhYzJ3UW51Wmc9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
     duration: "7:32", views: 1475, likes: 781,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/NSEF2heNimPJ"
   },
-    {
+  {
     id: "vid-48", title: "Aku digoyang teman suamiku",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/MkpLTnZIK1JiVjh1b3ovYWhMSitPaHpwN2pZU28yR2xVSWZvcVhNZmtuU1pXR3ErUVhFQTIwRlNjY05WWExSYzo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
     duration: "6:00", views: 3452, likes: 349,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/EIC4sroPkDL4"
   },
-    {
+  {
     id: "vid-47", title: "cewe montok di entot ke enakkan tapi malu malu",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/ZEpRL1pHN1VFUEtJbnJMb1c2V1NETEg4eHR1aVdQbzd6WkYyK0FzT3BVS1pmZ214aytxWEE0T3FiQy9CcVBvQnFHamtjRWR1QTRtRkxScU9rQnVzQ2c9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
     duration: "2:11", views: 1425, likes: 341,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/UpzwBqhI8yI7"
   },
-    {
+  {
     id: "vid-46", title: "cewe cindo sange minta masukin ke memek mulus",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/cno5WnBGSTYyQkRyUktGQ2hSbmFZK2JRaWhnT3pKRFNxR3pmTXNJVDhFOG1CL3JxSlV0aFhTaW5raWdtMDdlR1RESkwxRTN3bk1EK2dBaEpzaHBzMkE9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
     duration: "12:07", views: 24578, likes: 783,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/ABhJlFvtTcds"
   },
-    {
+  {
     id: "vid-45", title: "Cewek Hijab cantik ternyata jago di ranjang",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/VnhhTThRSktCVWhsS0x0YzlaY1p2M3Bha3BwL1ZySnpKaFZOajlyL0svSTh0WEdWVndvZkVWdkZYWDZyK2xFVGJhZVMrbVdtM2JMTjhkVmMwbmZSa0E9PTo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
     duration: "4:03", views: 145, likes: 24,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/ulWH3tBcycCx"
   },
-    {
+  {
     id: "vid-44", title: "Satu Pura Pura Polos, Satu Lagi Sangean Hyper",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/emtpQnBMTmZ0cFdsQWhYUFg2clVNc3lWQVdvVWxKWk1WSHl2VmZDcjJOV25pa1dwZm8vVWloZjBRbmd4aVRGb1U4QVhIVzVUTHZyUm4yWW16VGJJT2R1cXAvZithSlVVTkROYytJOTJNUlU9OjoTHebjOlo+nTPHJ5lpvdf5.jpeg", 
     duration: "28:52", views: 6754, likes: 245,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/0CDowjVdBY6q"
   },
-    {
+  {
     id: "vid-43", title: "Delia Tiktoker Blunder ngewe sama pacar",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/M3ZyL2tzTFUrOG1iNmVEOXdOeGtzTjZjYkxFMTBKUnRJVUZWUzZCbTB0OHh6djA5TGFoeU5WVk5wM0M5OFVpMDo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
     duration: "4:65", views: 9754, likes: 764,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/exFSHcNkDijG"
   },        
-    {
+  {
     id: "vid-42", title: "Jenny Ngewe di rekam sama Suaminya",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/aHNCbHZKS0R1QkIvcXU1V0xtY2ZNQmxLZ0tEWDNkcldoTzVIUGpVWkE0YXhvUWlBK241TVNxOHJKNnhYRzVGWDo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
     duration: "22:34", views: 145, likes: 30,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/KWkaJMlftROw"
   },
-    {
+  {
     id: "vid-41", title: "Tetangga lagi di tinggal suami",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/NkhvcmtxcklNSVMrNnhaN01HVkZrRmxUZ3dpZkY4TDV2NEtrMHVyYlZuQVk4RlhaYnVURllBR0YvWThZUk5Xdjo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
     duration: "3:40", views: 425, likes: 41,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/tbIYCrhgOoxK"
   },
-   {
+  {
     id: "vid-40", title: "desahan setiap hentakan titit ayang bikin memeknya makin sempit",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/RXNJREo4WnhRa0VhY0t0ejFEWlI2VE1ZNXhMaVNtM3hrek9xSHpRT0J4MFFVelNiWjkwUjQvcDBZZVd6TURudFROUGQ4NFNkTGNwekZmOTE1MjRobldaYVJrR0hFaVlORHlpSXVoWDJZbVU9OjoTHebjOlo+nTPHJ5lpvdf5.jpeg", 
     duration: "5:25", views: 142, likes: 34,
@@ -435,27 +435,8 @@ const videos = [
     duration: "20:16", views: 3400, likes: 897,
     category: "Chindo", description: "Dua chindo yang sedang keenakan, durasi panjang 20 menit penuh adegan hot.",
     embedUrl: "https://tv1.indoav.app/e/bqDoEXoFUgSx"
-  },// ... (Data video Anda dari vid-60 sampai vid-1 tetap sama, tidak perlu diubah) ...
-  // Saya biarkan data video Anda di sini agar tidak kepanjangan. 
-  // CUKUP PASTE DATA VIDEO ANDA DI SINI.
+  }
 ];
-
-// ==========================================
-// 🆕 DETEKSI PARAMETER UNTUK THUMBNAIL WHATSAPP
-// ==========================================
-const urlParams = new URLSearchParams(window.location.search);
-const sharedVidId = urlParams.get('v');
-if (sharedVidId && typeof videos !== 'undefined') {
-    const sharedVideo = videos.find(v => v.id === sharedVidId);
-    if (sharedVideo) {
-        document.title = `${sharedVideo.title} - KuchayyAV`;
-        // Ubah meta OG Image agar WhatsApp membaca thumbnail video
-        let ogImg = document.querySelector('meta[property="og:image"]');
-        if (ogImg) ogImg.setAttribute('content', sharedVideo.thumbnail);
-        let twImg = document.querySelector('meta[name="twitter:image"]');
-        if (twImg) twImg.setAttribute('content', sharedVideo.thumbnail);
-    }
-}
 
 // ==========================================
 // KONTEN HALAMAN STATIS
@@ -532,7 +513,7 @@ function handleWatchLike(videoId) {
   if (statLine) statLine.innerHTML = `<i class="fa-regular fa-eye"></i> ${formatNumber(video.views)} tayangan &bull; <i class="fa-solid fa-heart" style="color:var(--muted)"></i> ${formatNumber(getDisplayLikes(video))} suka`;
 }
 
-// TOAST & SHARE (🆕 DIPERBAIKI UNTUK WHATSAPP THUMBNAIL)
+// TOAST & SHARE
 function showToast(msg) {
   const toast = document.getElementById('toast');
   if (!toast) return;
@@ -545,8 +526,8 @@ async function handleShare(videoId) {
   const video = videos.find(v => v.id === videoId);
   if (!video) return;
   
-  // 🆕 MENGGUNAKAN DOMAIN BARU + PARAMETER UNTUK THUMBNAIL WHATSAPP
-  const shareUrl = `https://kuchayyav.web.id/?v=${video.id}`;
+  // 🆕 URL mengarah ke file HTML khusus video agar WhatsApp bisa membaca thumbnail
+  const shareUrl = `https://kuchayyav.web.id/${video.id}.html`;
 
   if (navigator.share) {
     try {

@@ -16,7 +16,7 @@ const TUTORIAL_URL_2 = "https://drive.google.com/file/d/1HNC18dicp5FB24Wqzc6S8fI
 // DATA VIDEO
 // ==========================================
 const videos = [
-    {
+      {
     id: "vid-60", title: "suka kontol besar karena besar",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/SzJ0K1NrSlllUE1jVlZyZk44djRDeW9qTWxyNE5TcG9HcCtTRkVOaGpCaz06OhMd5uM6Wj6dM8cnmWm91_k=.jpeg?updatedAt=1796285504327", 
     duration: "3:45", views: 324, likes: 89,
@@ -435,8 +435,27 @@ const videos = [
     duration: "20:16", views: 3400, likes: 897,
     category: "Chindo", description: "Dua chindo yang sedang keenakan, durasi panjang 20 menit penuh adegan hot.",
     embedUrl: "https://tv1.indoav.app/e/bqDoEXoFUgSx"
-  },
+  },// ... (Data video Anda dari vid-60 sampai vid-1 tetap sama, tidak perlu diubah) ...
+  // Saya biarkan data video Anda di sini agar tidak kepanjangan. 
+  // CUKUP PASTE DATA VIDEO ANDA DI SINI.
 ];
+
+// ==========================================
+// 🆕 DETEKSI PARAMETER UNTUK THUMBNAIL WHATSAPP
+// ==========================================
+const urlParams = new URLSearchParams(window.location.search);
+const sharedVidId = urlParams.get('v');
+if (sharedVidId && typeof videos !== 'undefined') {
+    const sharedVideo = videos.find(v => v.id === sharedVidId);
+    if (sharedVideo) {
+        document.title = `${sharedVideo.title} - KuchayyAV`;
+        // Ubah meta OG Image agar WhatsApp membaca thumbnail video
+        let ogImg = document.querySelector('meta[property="og:image"]');
+        if (ogImg) ogImg.setAttribute('content', sharedVideo.thumbnail);
+        let twImg = document.querySelector('meta[name="twitter:image"]');
+        if (twImg) twImg.setAttribute('content', sharedVideo.thumbnail);
+    }
+}
 
 // ==========================================
 // KONTEN HALAMAN STATIS
@@ -526,9 +545,8 @@ async function handleShare(videoId) {
   const video = videos.find(v => v.id === videoId);
   if (!video) return;
   
-  // 🆕 URL mengarah ke file HTML khusus video agar WhatsApp bisa membaca thumbnail
-  const baseUrl = window.location.href.split('?')[0].replace('index.html', '');
-  const shareUrl = `${baseUrl}${video.id}.html`;
+  // 🆕 MENGGUNAKAN DOMAIN BARU + PARAMETER UNTUK THUMBNAIL WHATSAPP
+  const shareUrl = `https://kuchayyav.web.id/?v=${video.id}`;
 
   if (navigator.share) {
     try {

@@ -802,7 +802,19 @@ function renderHome(page = 1) {
     gridHTML += `<div class="section-heading" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><span>${title} — ${processedVideos.length} video</span><a href="?sort=${currentSort}" style="font-size:13px;color:var(--muted);text-decoration:underline">✕ Reset Filter</a></div>`;
   }
   
-  gridHTML += `<div class="video-grid">`;
+    // 🆕 TOMBOL TOGGLE TAMPILAN
+  gridHTML += `
+    <div class="view-toggle">
+      <button class="view-btn ${viewMode === 'grid' ? 'active' : ''}" onclick="changeViewMode('grid')" title="Tampilan Grid">
+        <i class="fa-solid fa-table-cells"></i>
+      </button>
+      <button class="view-btn ${viewMode === 'list' ? 'active' : ''}" onclick="changeViewMode('list')" title="Tampilan List">
+        <i class="fa-solid fa-list"></i>
+      </button>
+    </div>
+  `;
+
+  gridHTML += `<div class="video-grid ${viewMode === 'list' ? 'list-view' : ''}">`;
   currentVideos.forEach(video => {
     const liked = isLiked(video.id);
     gridHTML += `

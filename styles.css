@@ -243,3 +243,30 @@
   .sticky-bottom-ad img { height: 50px; }
   #scrollTopBtn { bottom: 80px !important; } /* Geser tombol scroll agar tidak tertutup iklan */
 }
+/* ==========================================
+   🆕 DESAIN TAG PENCARIAN (HASHTAG)
+========================================== */
+.video-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 18px;
+}
+
+.video-tag {
+  display: inline-block;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.video-tag:hover {
+  background: var(--muted);
+  color: #fff;
+  border-color: var(--muted);
+}

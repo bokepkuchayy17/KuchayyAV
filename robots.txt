@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /?page=watch
 
-Sitemap: https://bokepkuchayy17.github.io/bokepinbro/sitemap.xml
+Sitemap: https://kuchayyav.web.id/sitemap.xml

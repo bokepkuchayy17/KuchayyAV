@@ -1020,4 +1020,12 @@ window.changePage = function(page) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
+// 🆕 Fungsi untuk mengubah mode tampilan
+window.changeViewMode = function(mode) {
+  viewMode = mode;
+  localStorage.setItem('viewMode', mode); // Simpan pilihan
+  renderHome(1); // Render ulang halaman
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
 document.addEventListener('DOMContentLoaded', initApp);

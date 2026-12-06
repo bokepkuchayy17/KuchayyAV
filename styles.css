@@ -395,3 +395,21 @@
 @media(max-width: 680px) {
   .skeleton-grid { gap: 11px; }
 }
+
+/* ==========================================
+   🆕 JUDUL UTAMA (H1) UNTUK SEO
+========================================== */
+.page-main-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 20px 0 15px;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+@media(max-width: 680px) {
+  .page-main-title {
+    font-size: 16px;
+    margin: 15px 0 10px;
+  }
+}

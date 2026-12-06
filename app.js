@@ -760,9 +760,10 @@ function handleRelatedVideoClick(event, videoId) {
 // ==========================================
 function getProcessedVideos() {
   let result = [...videos];
-  if (currentSearch && currentSearch.trim()) {
+    if (currentSearch && currentSearch.trim()) {
     const q = currentSearch.toLowerCase().trim();
-    result = result.filter(v => v.title.toLowerCase().includes(q));
+    // 🆕 Ditambahkan v.description.toLowerCase().includes(q)
+    result = result.filter(v => v.title.toLowerCase().includes(q) || v.description.toLowerCase().includes(q)); 
   }
   if (currentCategory) result = result.filter(v => v.category === currentCategory);
   switch (currentSort) {

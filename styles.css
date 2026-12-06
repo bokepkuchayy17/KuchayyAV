@@ -102,15 +102,7 @@
 .video-error-notice a:hover {
   background: rgba(255, 255, 255, 0.2);
 }
-  background: rgba(255, 255, 255, 0.1);
-  padding: 2px 6px;
-  border-radius: 4px;
-  transition: 0.2s;
-}
 
-.video-error-notice a:hover {
-  background: rgba(255, 255, 255, 0.2);
-                                                                                                                                                                                                                                                                         }
 /* ==========================================
    🆕 SCROLL PADA VIDEO TERKAIT
 ========================================== */
@@ -135,6 +127,7 @@
 .related-grid::-webkit-scrollbar-thumb:hover {
   background: var(--muted);
 }
+
 /* ==========================================
    🆕 1. AUTOCOMPLETE SEARCH
 ========================================== */
@@ -243,6 +236,7 @@
   .sticky-bottom-ad img { height: 50px; }
   #scrollTopBtn { bottom: 80px !important; } /* Geser tombol scroll agar tidak tertutup iklan */
 }
+
 /* ==========================================
    🆕 DESAIN TAG PENCARIAN (HASHTAG)
 ========================================== */

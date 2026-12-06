@@ -344,3 +344,54 @@
   .video-grid.list-view .thumb-link { width: 120px; }
   .video-grid.list-view .video-title { font-size: 12px; -webkit-line-clamp: 2; }
 }
+
+/* ==========================================
+   🆕 SKELETON LOADING (EFEK MEMUAT MODERN)
+========================================== */
+@keyframes shimmer {
+  0% { background-position: -468px 0; }
+  100% { background-position: 468px 0; }
+}
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 17px;
+  margin-top: 20px;
+}
+
+.skeleton-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.skeleton-img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: var(--soft);
+  background-image: linear-gradient(to right, var(--soft) 0%, var(--line) 20%, var(--soft) 40%, var(--soft) 100%);
+  background-repeat: no-repeat;
+  background-size: 800px 104px;
+  animation: shimmer 1.5s infinite linear;
+}
+
+.skeleton-text {
+  height: 14px;
+  margin: 10px 12px;
+  background: var(--soft);
+  background-image: linear-gradient(to right, var(--soft) 0%, var(--line) 20%, var(--soft) 40%, var(--soft) 100%);
+  background-repeat: no-repeat;
+  background-size: 800px 104px;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: 4px;
+}
+
+.skeleton-text.short {
+  width: 60%;
+}
+
+@media(max-width: 680px) {
+  .skeleton-grid { gap: 11px; }
+}

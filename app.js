@@ -454,6 +454,23 @@ function parseDurationToSeconds(duration) {
   return parts.length === 2 ? parts[0] * 60 + parts[1] : (parts[0] || 0) * 60;
 }
 function getUniqueCategories() { return [...new Set(videos.map(v => v.category).filter(Boolean))]; }
+// 🆕 FUNGSI UNTUK MEMBUAT TAG PENCARIAN DARI DESKRIPSI
+function generateTags(description) {
+    if (!description) return 'Tidak ada deskripsi.';
+    
+    // Pisahkan berdasarkan koma
+    let tags = description.split(',').map(t => t.trim());
+    
+    // Filter: buang teks yang terlalu panjang (seperti kalimat "KESUSAHAN MENONTON...") dan pastikan tidak kosong
+    tags = tags.filter(t => t.length > 0 && t.length < 25);
+    
+    let html = '<div class="video-tags">';
+    tags.forEach(tag => {
+        html += `<a href="?q=${encodeURIComponent(tag)}" class="video-tag">#${tag}</a>`;
+    });
+    html += '</div>';
+    return html;
+}
 
 // ==========================================
 // 🆕 FITUR 1: RIWAYAT TONTONAN (WATCH HISTORY)

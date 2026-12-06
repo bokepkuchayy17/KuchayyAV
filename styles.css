@@ -135,3 +135,111 @@
 .related-grid::-webkit-scrollbar-thumb:hover {
   background: var(--muted);
 }
+/* ==========================================
+   🆕 1. AUTOCOMPLETE SEARCH
+========================================== */
+.search-box { position: relative; }
+.search-suggestions {
+  display: none;
+  position: absolute;
+  top: 45px; left: 0; right: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  z-index: 50;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.search-suggestions.active { display: block; }
+.search-suggestions a {
+  display: block;
+  padding: 10px 15px;
+  font-size: 13px;
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.search-suggestions a:hover { background: var(--soft); }
+
+/* ==========================================
+   🆕 2. RIWAYAT TONTONAN (WATCH HISTORY)
+========================================== */
+.history-section {
+  margin: 20px 0 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.history-scroll {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+.history-scroll::-webkit-scrollbar { height: 6px; }
+.history-scroll::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+.history-item {
+  flex: 0 0 160px;
+  display: block;
+  background: var(--panel);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.history-item img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.history-item span { display: block; padding: 8px; font-size: 11px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+
+/* ==========================================
+   🆕 3. KOLOM KOMENTAR
+========================================== */
+.comments-section { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 20px; }
+.comment-form { display: grid; gap: 10px; margin-bottom: 25px; background: var(--panel); padding: 15px; border-radius: 9px; border: 1px solid var(--line); }
+.comment-form input, .comment-form textarea { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--text); outline: none; font-family: inherit; font-size: 13px; }
+.comment-form textarea { min-height: 70px; resize: vertical; }
+.comment-form button { justify-self: start; }
+.comment-list { display: grid; gap: 12px; }
+.comment-item { display: flex; gap: 10px; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; }
+.comment-avatar { width: 35px; height: 35px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; color: var(--muted); font-weight: bold; font-size: 14px; flex-shrink: 0; text-transform: uppercase; }
+.comment-content { flex: 1; }
+.comment-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+.comment-name { font-weight: 600; font-size: 13px; color: var(--text); }
+.comment-date { font-size: 10px; color: var(--muted); }
+.comment-text { font-size: 13px; color: var(--text); line-height: 1.5; margin: 0; word-break: break-word; }
+
+/* ==========================================
+   🆕 4. STICKY BOTTOM BANNER
+========================================== */
+.sticky-bottom-ad {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+  z-index: 95;
+  box-shadow: 0 -4px 15px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease;
+}
+.sticky-bottom-ad.hidden { transform: translateY(100%); }
+.sticky-bottom-ad img { height: 60px; width: auto; max-width: 100%; border-radius: 4px; }
+.close-ad-btn {
+  position: absolute;
+  top: -15px; right: 15px;
+  background: #ff4757;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 25px; height: 25px;
+  font-size: 14px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+@media(max-width: 680px) {
+  .sticky-bottom-ad img { height: 50px; }
+  #scrollTopBtn { bottom: 80px !important; } /* Geser tombol scroll agar tidak tertutup iklan */
+}

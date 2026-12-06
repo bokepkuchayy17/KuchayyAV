@@ -53,7 +53,8 @@
       <form id="searchForm" class="search-box">
         <input id="searchInput" type="search" placeholder="Cari judul video" autocomplete="off">
         <button type="submit" aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
-      </form>
+        <div id="searchSuggestions" class="search-suggestions"></div> <!-- 🆕 TAMBAHKAN INI -->
+        </form>
       
       <a class="external-link desktop-only" href="?page=about"><span>Tentang</span></a>
       
@@ -111,5 +112,17 @@
     });
   }
   </script>
+    <div id="toast" role="status" aria-live="polite"></div>
+  <button id="scrollTopBtn" title="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+  
+  <!-- 🆕 STICKY BOTTOM BANNER -->
+  <div id="stickyBottomAd" class="sticky-bottom-ad">
+    <span class="ad-label">Iklan</span>
+    <a href="https://one.toexness.com/a/2sjqpm8yx0" target="_blank" rel="noopener noreferrer">
+      <img src="https://ik.imagekit.io/7cynulshf/ID_ID_C1_EXT_C2_T1_PROMO_RISK_T2_PERFORMANCE_D-3-3_STATIC_1200x627.jpg?updatedAt=1793724154994" alt="Sponsor">
+    </a>
+    <button id="closeStickyAd" class="close-ad-btn"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <!-- AKHIR STICKY BANNER -->
 </body>
 </html>

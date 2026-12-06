@@ -871,7 +871,8 @@ function renderWatchPage(videoId) {
           <div class="video-error-notice"><i class="fa-solid fa-triangle-exclamation"></i> <span>Jika video tidak bisa terputar, silakan ikuti petunjuknya <a href="${TUTORIAL_URL}" target="_blank">di sini</a>.</span></div>
           <h1 class="detail-title">${video.title}</h1>
           <div>${video.category ? `<span class="badge"><i class="fa-solid fa-folder" style="margin-right:4px"></i> ${video.category}</span>` : ''}</div>
-          <p class="video-desc">${video.description || 'Tidak ada deskripsi.'}</p>
+          <!-- 🆕 MENGGUNAKAN FUNGSI GENERATE TAGS -->
+          ${generateTags(video.description)}
           <div class="stat-line"><i class="fa-regular fa-eye"></i> ${formatNumber(video.views)} tayangan &bull; <i class="fa-solid fa-heart" style="color:var(--muted)"></i> ${formatNumber(getDisplayLikes(video))} suka</div>
           
           <div class="detail-actions">

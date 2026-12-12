@@ -1,7 +1,7 @@
 // ==========================================
 // KONFIGURASI
 // ==========================================
-const AD_LINK = "https://uplcm.com/4/12170890";
+const AD_LINK = "https://uplcm.com/4/12475694";
 const AD_LINK_2 = "https://uplcm.com/4/12175415"; 
 const BANNER_IMG_URL = "https://ik.imagekit.io/7cynulshf/ID_ID_C1_EXT_C2_T1_PROMO_RISK_T2_PERFORMANCE_D-3-3_STATIC_1200x627.jpg?updatedAt=1793724154994"; 
 const BANNER_AD_LINK = "https://one.toexness.com/a/2sjqpm8yx0"; 

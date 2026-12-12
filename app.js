@@ -907,13 +907,34 @@ function getProcessedVideos() {
     result = result.filter(v => v.title.toLowerCase().includes(q) || v.description.toLowerCase().includes(q)); 
   }
   if (currentCategory) result = result.filter(v => v.category === currentCategory);
-  switch (currentSort) {
-    case 'latest': result = result.reverse(); break;
-    case 'views': result.sort((a, b) => b.views - a.views); break;
-    case 'likes': result.sort((a, b) => getDisplayLikes(b) - getDisplayLikes(a)); break;
-    case 'duration': result.sort((a, b) => parseDurationToSeconds(b.duration) - parseDurationToSeconds(a.duration)); break;
-    case 'random': result.sort(() => Math.random() - 0.5); break;
-  }
+    switch (currentSort) {
+    case 'latest': 
+      // 🆕 Mengurutkan berdasarkan ID angka dari terbesar ke terkecil (vid-80 -> vid-1)
+      result.sort((a, b) => {
+        const numA = parseInt(a.id.replace('vid-', ''));
+        const numB = parseInt(b.id.replace('vid-', ''));
+        return numB - numA;
+      });
+      break;
+    case 'views': 
+      result.sort((a, b) => b.views - a.views); 
+      break;
+    case 'likes': 
+      result.sort((a, b) => getDisplayLikes(b) - getDisplayLikes(a)); 
+      break;
+    case 'duration': 
+      result.sort((a, b) => parseDurationToSeconds(b.duration) - parseDurationToSeconds(a.duration)); 
+      break;
+    case 'random': 
+      result.sort(() => Math.random() - 0.5); 
+      break;
+    case 'trending':
+      // 🆕 Trending diurutkan berdasarkan jumlah views terbanyak
+      result.sort((a, b) => b.views - a.views);
+      break;
+    default: 
+      break;
+    }
   return result;
 }
 

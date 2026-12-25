@@ -1,17 +1,15 @@
 // ==========================================
 // KONFIGURASI
 // ==========================================
-const AD_LINK = "https://uplcm.com/4/12475694";
-const AD_LINK_2 = "https://uplcm.com/4/12475706"; 
-const BANNER_IMG_URL = "https://ik.imagekit.io/7cynulshf/ID_ID_C1_EXT_C2_T1_PROMO_RISK_T2_PERFORMANCE_D-3-3_STATIC_1200x627.jpg?updatedAt=1793724154994"; 
-const BANNER_AD_LINK = "https://one.toexness.com/a/2sjqpm8yx0"; 
-const TUTORIAL_URL = "https://drive.google.com/file/d/1tGCWGwKOU17woCy6a_i0dwQv8eIkWHn4/view?usp=drivesdk"; 
+// Semua iklan lama (uplcm, Exness, Monetag) dihapus.
+// Iklan sekarang ditangani Adcash Autotag di index.html.
+const TUTORIAL_URL = "https://drive.google.com/file/d/1tGCWGwKOU17woCy6a_i0dwQv8eIkWHn4/view?usp=drivesdk";
 
 // ==========================================
 // DATA VIDEO
 // ==========================================
 const videos = [
- {
+  {
     id: "vid-2", title: "Delia Tiktoker Blunder ngewe sama pacar",
     thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/M3ZyL2tzTFUrOG1iNmVEOXdOeGtzTjZjYkxFMTBKUnRJVUZWUzZCbTB0OHh6djA5TGFoeU5WVk5wM0M5OFVpMDo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
     duration: "4:65", views: 9754, likes: 764,
@@ -26,8 +24,29 @@ const videos = [
     embedUrl: "https://tv1.indoav.app/e/KWkaJMlftROw"
   }
 ];
-// Pastikan Anda menempelkan semua data video Anda di atas. 
-// Jika Anda lupa, silakan copy ulang array videos dari file app.js Anda yang lama.
+
+// ==========================================
+// HALAMAN STATIS (fallback agar tidak crash)
+// ==========================================
+const staticPages = {
+  about: { title: "Tentang KuchayyAV", content: "<p><strong>KuchayyAV</strong> adalah platform streaming video yang menyediakan konten terbaru setiap hari. Semua video dikurasi dan dipublikasikan secara bertanggung jawab.</p><p>Jika ada pertanyaan atau permintaan penghapusan konten, silakan hubungi kami melalui halaman Kontak.</p>" },
+  terms: { title: "Syarat & Ketentuan", content: "<p>Dengan mengakses dan menggunakan KuchayyAV, Anda menyetujui syarat dan ketentuan berikut:</p><ul><li>Konten hanya untuk pengguna berusia 18 tahun ke atas.</li><li>Dilarang menyebarluaskan konten untuk tujuan ilegal.</li><li>Pengguna wajib mematuhi hukum yang berlaku di wilayahnya.</li></ul>" },
+  contact: { title: "Hubungi Kami", content: "<p>Untuk pertanyaan, kerja sama, atau laporan konten, hubungi:</p><p>📧 <strong>admin@kuchayyav.web.id</strong></p>" },
+  transparency: { title: "Laporan Transparansi", content: "<p>Kami berkomitmen menyediakan laporan transparansi terkait permintaan penghapusan konten, permintaan data dari otoritas, dan upaya menjaga keamanan platform.</p>" },
+  legal: { title: "Informasi Legal", content: "<p>Semua konten di platform ini dipublikasikan berdasarkan izin distribusi yang sah dari pemilik hak. Jika Anda menemukan konten yang melanggar hak cipta, silakan laporkan melalui halaman DMCA.</p>" },
+  partners: { title: "Mitra", content: "<p>KuchayyAV terbuka untuk kerja sama dengan kreator, distributor, dan penyedia teknologi. Hubungi kami di <strong>admin@kuchayyav.web.id</strong>.</p>" },
+  report: { title: "Laporkan Konten", content: "<p>Jika Anda menemukan konten yang melanggar hukum, mengandung kekerasan, atau melanggar hak cipta, laporkan ke <strong>admin@kuchayyav.web.id</strong> dengan menyertakan URL video.</p>" },
+  dmca: { title: "Hak Cipta / DMCA", content: "<p>KuchayyAV menghormati hak kekayaan intelektual. Untuk permintaan penghapusan berdasarkan DMCA, kirim pemberitahuan ke <strong>admin@kuchayyav.web.id</strong> dengan informasi lengkap sesuai ketentuan DMCA.</p>" },
+  privacy: { title: "Kebijakan Privasi", content: "<p>Kami tidak menyimpan data pribadi tanpa izin. Data komentar dan riwayat tontonan disimpan lokal di browser Anda (localStorage) dan tidak dikirim ke server kami.</p>" }
+};
+
+function renderComingSoon(page) {
+  appContainer.innerHTML = `<div class="page-shell"><div class="text-panel" style="text-align:center;padding:60px 20px">
+    <h1 class="page-title"><i class="fa-solid fa-screwdriver-wrench"></i> ${page.charAt(0).toUpperCase() + page.slice(1)}</h1>
+    <p class="muted">Halaman ini sedang dalam pengembangan.</p>
+    <p style="margin-top:25px"><a href="?sort=trending" class="primary-btn" style="display:inline-block;text-decoration:none;padding:11px 24px"><i class="fa-solid fa-house"></i> Kembali ke Beranda</a></p>
+  </div></div>`;
+}
 
 // ==========================================
 // STATE & INISIALISASI
@@ -37,8 +56,7 @@ const appContainer = document.getElementById('app');
 let currentSearch = '';
 let currentSort = 'trending';
 let currentCategory = '';
-let hasClickedAdHome = false; 
-let viewMode = localStorage.getItem('viewMode') || 'grid'; // 🆕 Simpan pilihan tampilan
+let viewMode = localStorage.getItem('viewMode') || 'grid';
 
 // ==========================================
 // FUNGSI BANTUAN DASAR
@@ -49,16 +67,10 @@ function parseDurationToSeconds(duration) {
   return parts.length === 2 ? parts[0] * 60 + parts[1] : (parts[0] || 0) * 60;
 }
 function getUniqueCategories() { return [...new Set(videos.map(v => v.category).filter(Boolean))]; }
-// 🆕 FUNGSI UNTUK MEMBUAT TAG PENCARIAN DARI DESKRIPSI
 function generateTags(description) {
     if (!description) return 'Tidak ada deskripsi.';
-    
-    // Pisahkan berdasarkan koma
     let tags = description.split(',').map(t => t.trim());
-    
-    // Filter: buang teks yang terlalu panjang (seperti kalimat "KESUSAHAN MENONTON...") dan pastikan tidak kosong
     tags = tags.filter(t => t.length > 0 && t.length < 25);
-    
     let html = '<div class="video-tags">';
     tags.forEach(tag => {
         html += `<a href="?q=${encodeURIComponent(tag)}" class="video-tag">#${tag}</a>`;
@@ -68,14 +80,14 @@ function generateTags(description) {
 }
 
 // ==========================================
-// 🆕 FITUR 1: RIWAYAT TONTONAN (WATCH HISTORY)
+// RIWAYAT TONTONAN
 // ==========================================
 function saveToHistory(videoId) {
   try {
     let history = JSON.parse(localStorage.getItem('watchHistory') || '[]');
-    history = history.filter(id => id !== videoId); // Hapus jika sudah ada
-    history.unshift(videoId); // Taruh di paling depan
-    history = history.slice(0, 10); // Batasi maksimal 10 video
+    history = history.filter(id => id !== videoId);
+    history.unshift(videoId);
+    history = history.slice(0, 10);
     localStorage.setItem('watchHistory', JSON.stringify(history));
   } catch (e) { console.error(e); }
 }
@@ -84,15 +96,13 @@ function renderHistory() {
   try {
     const historyIds = JSON.parse(localStorage.getItem('watchHistory') || '[]');
     if (historyIds.length === 0) return '';
-    
     let html = `<div class="history-section">
       <h3 class="section-heading" style="margin-top:0"><i class="fa-solid fa-clock-rotate-left"></i> Terakhir Ditonton</h3>
       <div class="history-scroll">`;
-      
     historyIds.forEach(id => {
       const video = videos.find(v => v.id === id);
       if (video) {
-        html += `<a href="?page=watch&id=${video.id}" class="history-item" onclick="handleVideoClick(event, '${video.id}')">
+        html += `<a href="?page=watch&id=${video.id}" class="history-item">
           <img src="${video.thumbnail}" alt="${video.title}">
           <span>${video.title}</span>
         </a>`;
@@ -104,37 +114,38 @@ function renderHistory() {
 }
 
 // ==========================================
-// 🆕 FITUR 2: KOLOM KOMENTAR
+// KOMENTAR
 // ==========================================
 function getComments(videoId) {
   try { return JSON.parse(localStorage.getItem('comments_' + videoId) || '[]'); } catch (e) { return []; }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 }
 
 function renderComments(videoId) {
   const list = document.getElementById('commentList');
   const count = document.getElementById('commentCount');
   if (!list || !count) return;
-
   const comments = getComments(videoId);
   count.textContent = comments.length;
-
   if (comments.length === 0) {
     list.innerHTML = `<p class="muted" style="text-align:center;font-size:13px;padding:20px 0"><i class="fa-regular fa-comment-dots"></i> Belum ada komentar. Jadilah yang pertama!</p>`;
     return;
   }
-
   list.innerHTML = comments.map(c => {
-    const initial = c.name.charAt(0).toUpperCase();
+    const initial = escapeHtml(c.name.charAt(0).toUpperCase());
     const dateStr = new Date(c.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
     return `
       <div class="comment-item">
         <div class="comment-avatar">${initial}</div>
         <div class="comment-content">
           <div class="comment-header">
-            <span class="comment-name">${c.name}</span>
+            <span class="comment-name">${escapeHtml(c.name)}</span>
             <span class="comment-date">${dateStr}</span>
           </div>
-          <p class="comment-text">${c.text}</p>
+          <p class="comment-text">${escapeHtml(c.text)}</p>
         </div>
       </div>
     `;
@@ -145,42 +156,34 @@ function handleSubmitComment(event, videoId) {
   event.preventDefault();
   const nameInput = document.getElementById('commentName');
   const textInput = document.getElementById('commentText');
-  
   const name = nameInput.value.trim() || 'Anonim';
   const text = textInput.value.trim();
   if (!text) return;
-
   const comments = getComments(videoId);
   comments.unshift({ name: name, text: text, date: new Date().toISOString() });
   localStorage.setItem('comments_' + videoId, JSON.stringify(comments));
-  
   textInput.value = '';
   showToast('Komentar berhasil dikirim!');
   renderComments(videoId);
 }
 
 // ==========================================
-// 🆕 FITUR 3: PENCARIAN REAL-TIME (AUTOCOMPLETE)
+// AUTOCOMPLETE
 // ==========================================
 function initAutocomplete() {
   const searchInput = document.getElementById('searchInput');
   const suggestionsBox = document.getElementById('searchSuggestions');
   if (!searchInput || !suggestionsBox) return;
-
   searchInput.addEventListener('input', function() {
     const query = this.value.toLowerCase().trim();
     suggestionsBox.innerHTML = '';
-    
     if (query.length < 2) { suggestionsBox.classList.remove('active'); return; }
-    
     const matches = videos.filter(v => v.title.toLowerCase().includes(query)).slice(0, 5);
-    
     if (matches.length > 0) {
       matches.forEach(video => {
         const a = document.createElement('a');
         a.href = `?page=watch&id=${video.id}`;
         a.innerHTML = `<i class="fa-solid fa-magnifying-glass" style="font-size:10px;margin-right:8px"></i> ${video.title}`;
-        a.onclick = (e) => { e.preventDefault(); window.location.href = a.href; };
         suggestionsBox.appendChild(a);
       });
       suggestionsBox.classList.add('active');
@@ -188,8 +191,6 @@ function initAutocomplete() {
       suggestionsBox.classList.remove('active');
     }
   });
-
-  // Sembunyikan saat klik di luar
   document.addEventListener('click', (e) => {
     if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
       suggestionsBox.classList.remove('active');
@@ -198,29 +199,14 @@ function initAutocomplete() {
 }
 
 // ==========================================
-// 🆕 FITUR 4: STICKY BOTTOM BANNER
+// STICKY BANNER (no-op, sudah dihapus)
 // ==========================================
 function initStickyBanner() {
-  const banner = document.getElementById('stickyBottomAd');
-  const closeBtn = document.getElementById('closeStickyAd');
-  if (!banner || !closeBtn) return;
-
-  if (sessionStorage.getItem('stickyAdClosed') === 'true') {
-    banner.classList.add('hidden');
-    return;
-  }
-
-  closeBtn.addEventListener('click', () => {
-    banner.classList.add('hidden');
-    sessionStorage.setItem('stickyAdClosed', 'true');
-    // Sesuaikan tombol scroll to top
-    const scrollBtn = document.getElementById('scrollTopBtn');
-    if (scrollBtn) scrollBtn.style.bottom = '30px';
-  });
+  // Sudah tidak dipakai — iklan ditangani Adcash Autotag.
 }
 
 // ==========================================
-// FUNGSI LIKE & TEMA
+// LIKE & TEMA
 // ==========================================
 function getLikedVideos() { try { return JSON.parse(localStorage.getItem('likedVideos') || '[]'); } catch (e) { return []; } }
 function isLiked(videoId) { return getLikedVideos().includes(videoId); }
@@ -250,7 +236,9 @@ function handleWatchLike(videoId) {
   if (statLine) statLine.innerHTML = `<i class="fa-regular fa-eye"></i> ${formatNumber(video.views)} tayangan &bull; <i class="fa-solid fa-heart" style="color:var(--muted)"></i> ${formatNumber(getDisplayLikes(video))} suka`;
 }
 
-// TOAST, SHARE, DLL
+// ==========================================
+// TOAST, SHARE, DOWNLOAD
+// ==========================================
 function showToast(msg) {
   const toast = document.getElementById('toast');
   if (!toast) return;
@@ -262,14 +250,16 @@ function showToast(msg) {
 async function handleShare(videoId) {
   const video = videos.find(v => v.id === videoId);
   if (!video) return;
-  const shareUrl = `https://kuchayyav.web.id/${video.id}.html`; // Ubah ke domain baru
+  const shareUrl = `https://kuchayyav.web.id/${video.id}.html`;
   if (navigator.share) {
     try { await navigator.share({ title: video.title, text: `Tonton "${video.title}" di Kuchayy AV`, url: shareUrl }); return; } catch (e) {}
   }
   try { await navigator.clipboard.writeText(shareUrl); showToast('Link berhasil disalin!'); } catch (e) { prompt('Salin link ini:', shareUrl); }
 }
 
-function handleDownloadClick() { window.open(AD_LINK_2 || AD_LINK, '_blank'); showToast('Mempersiapkan link download...'); }
+function handleDownloadClick() {
+  showToast('Fitur download belum tersedia. Gunakan IDM / Save Video.');
+}
 
 function initScrollToTop() {
   const btn = document.getElementById('scrollTopBtn');
@@ -310,44 +300,31 @@ function initCategoryMenu() {
   menu.innerHTML = html;
 }
 
-// LOGIKA IKLAN
+// ==========================================
+// KLIK VIDEO / PLAY / RELATED
+// Semua iklan lama dihapus — navigasi langsung.
+// ==========================================
 function handleVideoClick(event, videoId) {
   event.preventDefault();
-  if (!hasClickedAdHome) {
-    hasClickedAdHome = true;
-    window.open(AD_LINK, '_blank');
-    alert("Terima kasih telah mendukung kami! Silakan klik video sekali lagi untuk mulai menonton.");
-  } else { window.location.href = `?page=watch&id=${videoId}`; }
+  window.location.href = `?page=watch&id=${videoId}`;
 }
 
 function handlePlayClick(videoId) {
-  const hasPaidPlayAd = sessionStorage.getItem(`paid_play_ad_${videoId}`);
-  if (!hasPaidPlayAd) {
-    sessionStorage.setItem(`paid_play_ad_${videoId}`, 'true');
-    window.open(AD_LINK, '_blank');
-    alert("Terima kasih! Silakan klik tombol Putar sekali lagi untuk memutar video.");
-  } else {
-    const iframe = document.getElementById('videoIframe');
-    iframe.src = iframe.getAttribute('data-src');
-    document.getElementById('videoOverlay').style.display = 'none';
-    const video = videos.find(v => v.id === videoId);
-    if (video) {
-      video.views += 1; // Sederhanakan increment
-      saveToHistory(videoId); // 🆕 Simpan ke riwayat
-    }
+  const iframe = document.getElementById('videoIframe');
+  if (!iframe) return;
+  iframe.src = iframe.getAttribute('data-src');
+  const overlay = document.getElementById('videoOverlay');
+  if (overlay) overlay.style.display = 'none';
+  const video = videos.find(v => v.id === videoId);
+  if (video) {
+    video.views += 1;
+    saveToHistory(videoId);
   }
 }
 
 function handleRelatedVideoClick(event, videoId) {
   event.preventDefault();
-  let clickCount = parseInt(sessionStorage.getItem('relatedAdClicks') || '0');
-  if (clickCount < 2) {
-    clickCount++;
-    sessionStorage.setItem('relatedAdClicks', clickCount);
-    window.open(AD_LINK, '_blank');
-    if (clickCount === 1) alert("Terima kasih! Silakan klik video terkait sekali lagi.");
-    else alert("Satu langkah lagi! Silakan klik video terkait untuk langsung menonton.");
-  } else { window.location.href = `?page=watch&id=${videoId}`; }
+  window.location.href = `?page=watch&id=${videoId}`;
 }
 
 // ==========================================
@@ -355,40 +332,40 @@ function handleRelatedVideoClick(event, videoId) {
 // ==========================================
 function getProcessedVideos() {
   let result = [...videos];
-    if (currentSearch && currentSearch.trim()) {
+  if (currentSearch && currentSearch.trim()) {
     const q = currentSearch.toLowerCase().trim();
-    // 🆕 Ditambahkan v.description.toLowerCase().includes(q)
-    result = result.filter(v => v.title.toLowerCase().includes(q) || v.description.toLowerCase().includes(q)); 
+    result = result.filter(v => v.title.toLowerCase().includes(q) || (v.description || '').toLowerCase().includes(q));
   }
   if (currentCategory) result = result.filter(v => v.category === currentCategory);
-    switch (currentSort) {
-    case 'latest': 
-      // 🆕 Mengurutkan berdasarkan ID angka dari terbesar ke terkecil (vid-80 -> vid-1)
+  switch (currentSort) {
+    case 'latest':
       result.sort((a, b) => {
-        const numA = parseInt(a.id.replace('vid-', ''));
-        const numB = parseInt(b.id.replace('vid-', ''));
+        const numA = parseInt(a.id.replace('vid-', ''), 10);
+        const numB = parseInt(b.id.replace('vid-', ''), 10);
         return numB - numA;
       });
       break;
-    case 'views': 
-      result.sort((a, b) => b.views - a.views); 
-      break;
-    case 'likes': 
-      result.sort((a, b) => getDisplayLikes(b) - getDisplayLikes(a)); 
-      break;
-    case 'duration': 
-      result.sort((a, b) => parseDurationToSeconds(b.duration) - parseDurationToSeconds(a.duration)); 
-      break;
-    case 'random': 
-      result.sort(() => Math.random() - 0.5); 
-      break;
-    case 'trending':
-      // 🆕 Trending diurutkan berdasarkan jumlah views terbanyak
+    case 'views':
       result.sort((a, b) => b.views - a.views);
       break;
-    default: 
+    case 'likes':
+      result.sort((a, b) => getDisplayLikes(b) - getDisplayLikes(a));
       break;
-    }
+    case 'comments':
+      result.sort((a, b) => getComments(b.id).length - getComments(a.id).length);
+      break;
+    case 'duration':
+      result.sort((a, b) => parseDurationToSeconds(b.duration) - parseDurationToSeconds(a.duration));
+      break;
+    case 'random':
+      result.sort(() => Math.random() - 0.5);
+      break;
+    case 'trending':
+      result.sort((a, b) => b.views - a.views);
+      break;
+    default:
+      break;
+  }
   return result;
 }
 
@@ -404,8 +381,7 @@ function renderHome(page = 1) {
   }
 
   let gridHTML = '';
-  
-  // 🆕 TAMPILKAN RIWAYAT TONTONAN DI HALAMAN UTAMA
+
   if (page === 1 && !currentSearch && !currentCategory) {
     gridHTML += renderHistory();
   }
@@ -416,8 +392,7 @@ function renderHome(page = 1) {
     if (currentCategory) title += `di Kategori "<strong>${currentCategory}</strong>" `;
     gridHTML += `<div class="section-heading" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><span>${title} — ${processedVideos.length} video</span><a href="?sort=${currentSort}" style="font-size:13px;color:var(--muted);text-decoration:underline">✕ Reset Filter</a></div>`;
   }
-  
-    // 🆕 TOMBOL TOGGLE TAMPILAN
+
   gridHTML += `
     <div class="view-toggle">
       <button class="view-btn ${viewMode === 'grid' ? 'active' : ''}" onclick="changeViewMode('grid')" title="Tampilan Grid">
@@ -429,8 +404,7 @@ function renderHome(page = 1) {
     </div>
   `;
 
-  // 🆕 TAMBAHKAN H1 UNTUK SEO
-  gridHTML += `<h1 class="page-main-title">Streaming Bokep Viral Gratis Terbaru - KuchayyAV</h1>`;
+  gridHTML += `<h1 class="page-main-title">Streaming Video Viral Terbaru - KuchayyAV</h1>`;
 
   gridHTML += `<div class="video-grid ${viewMode === 'list' ? 'list-view' : ''}">`;
   currentVideos.forEach(video => {
@@ -459,26 +433,17 @@ function renderHome(page = 1) {
   let paginationHTML = '';
   if (totalPages > 1) {
     paginationHTML = `<div class="pagination">`;
-    const prevAction = page > 1 ? `window.open(AD_LINK_2 || AD_LINK, '_blank'); changePage(${page - 1})` : '';
+    const prevAction = page > 1 ? `changePage(${page - 1})` : '';
     paginationHTML += `<button class="page-btn" ${page === 1 ? 'disabled' : ''} onclick="${prevAction}"><i class="fa-solid fa-chevron-left"></i></button>`;
     for (let i = 1; i <= totalPages; i++) {
-      const clickAction = i !== page ? `window.open(AD_LINK_2 || AD_LINK, '_blank'); changePage(${i})` : `changePage(${i})`;
-      paginationHTML += `<button class="page-btn ${i === page ? 'active' : ''}" onclick="${clickAction}">${i}</button>`;
+      paginationHTML += `<button class="page-btn ${i === page ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
     }
-    const nextAction = page < totalPages ? `window.open(AD_LINK_2 || AD_LINK, '_blank'); changePage(${page + 1})` : '';
+    const nextAction = page < totalPages ? `changePage(${page + 1})` : '';
     paginationHTML += `<button class="page-btn" ${page === totalPages ? 'disabled' : ''} onclick="${nextAction}"><i class="fa-solid fa-chevron-right"></i></button>`;
     paginationHTML += `</div>`;
   }
 
-  let bannerHTML = `
-    <div class="banner-ad-container">
-      <span class="ad-label">Iklan</span>
-      <a href="${BANNER_AD_LINK}" target="_blank" rel="noopener noreferrer">
-        <img src="${BANNER_IMG_URL}" alt="Sponsor Banner" loading="lazy">
-      </a>
-    </div>`;
-
-  appContainer.innerHTML = gridHTML + paginationHTML + bannerHTML;
+  appContainer.innerHTML = gridHTML + paginationHTML;
 }
 
 function renderWatchPage(videoId) {
@@ -502,7 +467,6 @@ function renderWatchPage(videoId) {
           <div class="video-error-notice"><i class="fa-solid fa-triangle-exclamation"></i> <span>Jika video tidak bisa terputar, silakan ikuti petunjuknya <a href="${TUTORIAL_URL}" target="_blank">di sini</a>.</span></div>
           <h1 class="detail-title">${video.title}</h1>
           <div>${video.category ? `<span class="badge"><i class="fa-solid fa-folder" style="margin-right:4px"></i> ${video.category}</span>` : ''}</div>
-          <!-- 🆕 MENGGUNAKAN FUNGSI GENERATE TAGS -->
           ${generateTags(video.description)}
           <div class="stat-line"><i class="fa-regular fa-eye"></i> ${formatNumber(video.views)} tayangan &bull; <i class="fa-solid fa-heart" style="color:var(--muted)"></i> ${formatNumber(getDisplayLikes(video))} suka</div>
           
@@ -514,7 +478,6 @@ function renderWatchPage(videoId) {
             <a href="index.html" class="secondary-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; flex: 1 1 100%; margin-top: 10px;"><i class="fa-solid fa-house"></i> Kembali ke Beranda</a>
           </div>
 
-          <!-- 🆕 KOLOM KOMENTAR -->
           <div class="comments-section">
             <h3 class="section-heading" style="margin-top:0"><i class="fa-regular fa-comments"></i> Komentar (<span id="commentCount">0</span>)</h3>
             <form class="comment-form" onsubmit="handleSubmitComment(event, '${video.id}')">
@@ -524,7 +487,6 @@ function renderWatchPage(videoId) {
             </form>
             <div id="commentList" class="comment-list"></div>
           </div>
-          <!-- AKHIR KOLOM KOMENTAR -->
           
         </div>
         <div class="related-grid">
@@ -539,10 +501,9 @@ function renderWatchPage(videoId) {
       </div>
     </div>`;
     
-    renderComments(video.id); // Render komentar setelah HTML selesai
+    renderComments(video.id);
 }
 
-// RENDER HALAMAN STATIS
 function renderStaticPage(pageName) {
   const page = staticPages[pageName];
   if (!page) {
@@ -574,8 +535,7 @@ function initApp() {
   initMobileMenu();
   initCategoryMenu();
   initScrollToTop();
-  initAutocomplete();   // 🆕 Panggil Autocomplete
-  initStickyBanner();   // 🆕 Panggil Sticky Banner
+  initAutocomplete();
 
   const searchForm = document.getElementById('searchForm');
   const searchInput = document.getElementById('searchInput');
@@ -619,7 +579,6 @@ function initApp() {
 
   const subnav = document.getElementById('subnav');
   
-  // 🆕 Tambahkan setTimeout untuk memberi waktu Skeleton terlihat
   setTimeout(() => {
     if (pageParam === 'watch' && idParam) {
       renderWatchPage(idParam);
@@ -633,7 +592,7 @@ function initApp() {
     } else {
       renderHome(1);
     }
-  }, 500); // Jeda 500ms (setengah detik)
+  }, 500);
 }
 
 window.changePage = function(page) {
@@ -641,11 +600,10 @@ window.changePage = function(page) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
-// 🆕 Fungsi untuk mengubah mode tampilan
 window.changeViewMode = function(mode) {
   viewMode = mode;
-  localStorage.setItem('viewMode', mode); // Simpan pilihan
-  renderHome(1); // Render ulang halaman
+  localStorage.setItem('viewMode', mode);
+  renderHome(1);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 

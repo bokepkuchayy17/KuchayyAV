@@ -72,23 +72,34 @@
         <div id="searchSuggestions" class="search-suggestions"></div> 
       </form>
       
-      <a class="external-link desktop-only" href="?page=about"><span>Tentang</span></a>
-      
-      <button id="themeToggle" class="icon-button" title="Ganti tema" aria-label="Ganti tema"><i class="fa-solid fa-moon"></i></button>
-      
-      <div class="menu-wrap">
-        <button class="nav-dropdown" data-menu="categoryMenu">
-          <span>Kuchayy</span> <i class="fa-solid fa-chevron-down" style="font-size:10px; margin-left:4px"></i>
+      <div class="topbar-right">
+        <button id="themeToggle" class="icon-button" title="Ganti tema" aria-label="Ganti tema">
+          <i class="fa-solid fa-moon"></i>
         </button>
-        <div class="dropdown" id="categoryMenu"></div>
+        
+        <!-- Foto profil / tombol Masuk tetap di luar navigasi -->
+        <div id="userMenu" class="user-menu"></div>
+        
+        <!-- Navigasi garis 3 untuk semua device -->
+        <button class="hamburger" id="mobileMenu" aria-label="Buka navigasi" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
       </div>
-      
-      <a class="upload-button" href="?page=upload" title="Upload video"><i class="fa-solid fa-cloud-arrow-up"></i></a>
-      
-      <div id="userMenu" class="user-menu"></div>
-      
-      <button class="hamburger" id="mobileMenu" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button>
     </div>
+
+    <!-- Panel navigasi garis 3 -->
+    <nav class="mobile-links wrap" id="mobileLinks">
+      <a href="?sort=trending"><i class="fa-solid fa-arrow-trend-up"></i> Trending</a>
+      <a href="?sort=latest"><i class="fa-solid fa-bolt"></i> Terbaru</a>
+      <a href="?sort=views"><i class="fa-regular fa-eye"></i> Banyak Dilihat</a>
+      <a href="?sort=likes"><i class="fa-regular fa-heart"></i> Disukai</a>
+      <a href="?sort=comments"><i class="fa-regular fa-comment-dots"></i> Panas</a>
+      <a href="?sort=duration"><i class="fa-solid fa-hourglass-half"></i> Durasi Panjang</a>
+      <a href="?page=about"><i class="fa-solid fa-circle-info"></i> Tentang</a>
+      <a href="?page=upload"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Video</a>
+      <a href="?page=login" class="guest-only"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+      <a href="?page=register" class="guest-only"><i class="fa-solid fa-user-plus"></i> Daftar</a>
+    </nav>
     
     <nav class="subnav wrap" id="subnav">
       <a href="?sort=trending" data-sort="trending"><i class="fa-solid fa-arrow-trend-up"></i> <span>Trending</span></a>
@@ -98,13 +109,6 @@
       <a href="?sort=comments" data-sort="comments"><i class="fa-regular fa-comment-dots"></i> <span>Panas</span></a>
       <a href="?sort=duration" data-sort="duration"><i class="fa-solid fa-hourglass-half"></i> <span>Durasi Panjang</span></a>
       <a href="#" id="randomLink"><i class="fa-solid fa-shuffle"></i> <span>Random</span></a>
-    </nav>
-    
-    <nav class="mobile-links wrap" id="mobileLinks">
-      <a href="?page=login"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
-      <a href="?page=register"><i class="fa-solid fa-user-plus"></i> Daftar</a>
-      <a href="?page=profile"><i class="fa-regular fa-user"></i> Profil</a>
-      <a href="?page=upload"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</a>
     </nav>
   </header>
 

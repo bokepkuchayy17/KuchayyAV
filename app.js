@@ -1,8 +1,6 @@
 // ==========================================
 // KONFIGURASI
 // ==========================================
-// Semua iklan lama (uplcm, Exness, Monetag) dihapus.
-// Iklan sekarang ditangani Adcash Autotag di index.html.
 const TUTORIAL_URL = "https://drive.google.com/file/d/1tGCWGwKOU17woCy6a_i0dwQv8eIkWHn4/view?usp=drivesdk";
 
 // ==========================================
@@ -17,27 +15,27 @@ const videos = [
     embedUrl: "https://tv1.indoav.app/e/exFSHcNkDijG"
   },        
   {
-    id: "vid-1", title: "Fav banget kalau udh diulek begini",
-    thumbnail: "/thumbs/vid-1.jpg", 
-    duration: "1:34", views: 145, likes: 30,
+    id: "vid-1", title: "Jenny Ngewe di rekam sama Suaminya",
+    thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/aHNCbHZKS0R1QkIvcXU1V0xtY2ZNQmxLZ0tEWDNkcldoTzVIUGpVWkE0YXhvUWlBK241TVNxOHJKNnhYRzVGWDo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
+    duration: "22:34", views: 145, likes: 30,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
-    embedUrl: "https://tv1.indoav.app/e/CQbfUTPIrXub"
+    embedUrl: "https://tv1.indoav.app/e/KWkaJMlftROw"
   }
 ];
 
 // ==========================================
-// HALAMAN STATIS (fallback agar tidak crash)
+// HALAMAN STATIS
 // ==========================================
 const staticPages = {
-  about: { title: "Tentang KuchayyAV", content: "<p><strong>KuchayyAV</strong> adalah platform streaming video yang menyediakan konten terbaru setiap hari. Semua video dikurasi dan dipublikasikan secara bertanggung jawab.</p><p>Jika ada pertanyaan atau permintaan penghapusan konten, silakan hubungi kami melalui halaman Kontak.</p>" },
-  terms: { title: "Syarat & Ketentuan", content: "<p>Dengan mengakses dan menggunakan KuchayyAV, Anda menyetujui syarat dan ketentuan berikut:</p><ul><li>Konten hanya untuk pengguna berusia 18 tahun ke atas.</li><li>Dilarang menyebarluaskan konten untuk tujuan ilegal.</li><li>Pengguna wajib mematuhi hukum yang berlaku di wilayahnya.</li></ul>" },
-  contact: { title: "Hubungi Kami", content: "<p>Untuk pertanyaan, kerja sama, atau laporan konten, hubungi:</p><p>📧 <strong>admin@kuchayyav.web.id</strong></p>" },
-  transparency: { title: "Laporan Transparansi", content: "<p>Kami berkomitmen menyediakan laporan transparansi terkait permintaan penghapusan konten, permintaan data dari otoritas, dan upaya menjaga keamanan platform.</p>" },
-  legal: { title: "Informasi Legal", content: "<p>Semua konten di platform ini dipublikasikan berdasarkan izin distribusi yang sah dari pemilik hak. Jika Anda menemukan konten yang melanggar hak cipta, silakan laporkan melalui halaman DMCA.</p>" },
-  partners: { title: "Mitra", content: "<p>KuchayyAV terbuka untuk kerja sama dengan kreator, distributor, dan penyedia teknologi. Hubungi kami di <strong>admin@kuchayyav.web.id</strong>.</p>" },
-  report: { title: "Laporkan Konten", content: "<p>Jika Anda menemukan konten yang melanggar hukum, mengandung kekerasan, atau melanggar hak cipta, laporkan ke <strong>admin@kuchayyav.web.id</strong> dengan menyertakan URL video.</p>" },
-  dmca: { title: "Hak Cipta / DMCA", content: "<p>KuchayyAV menghormati hak kekayaan intelektual. Untuk permintaan penghapusan berdasarkan DMCA, kirim pemberitahuan ke <strong>admin@kuchayyav.web.id</strong> dengan informasi lengkap sesuai ketentuan DMCA.</p>" },
-  privacy: { title: "Kebijakan Privasi", content: "<p>Kami tidak menyimpan data pribadi tanpa izin. Data komentar dan riwayat tontonan disimpan lokal di browser Anda (localStorage) dan tidak dikirim ke server kami.</p>" }
+  about: { title: "Tentang KuchayyAV", content: "<p><strong>KuchayyAV</strong> adalah platform streaming video yang menyediakan konten terbaru setiap hari.</p>" },
+  terms: { title: "Syarat & Ketentuan", content: "<p>Dengan mengakses KuchayyAV, Anda menyetujui syarat dan ketentuan yang berlaku.</p>" },
+  contact: { title: "Hubungi Kami", content: "<p>📧 <strong>admin@kuchayyav.web.id</strong></p>" },
+  transparency: { title: "Laporan Transparansi", content: "<p>Kami berkomitmen menyediakan laporan transparansi terkait permintaan penghapusan konten.</p>" },
+  legal: { title: "Informasi Legal", content: "<p>Semua konten dipublikasikan berdasarkan izin distribusi yang sah.</p>" },
+  partners: { title: "Mitra", content: "<p>Hubungi <strong>admin@kuchayyav.web.id</strong> untuk kerja sama.</p>" },
+  report: { title: "Laporkan Konten", content: "<p>Laporkan konten melanggar ke <strong>admin@kuchayyav.web.id</strong>.</p>" },
+  dmca: { title: "Hak Cipta / DMCA", content: "<p>Kirim pemberitahuan DMCA ke <strong>admin@kuchayyav.web.id</strong>.</p>" },
+  privacy: { title: "Kebijakan Privasi", content: "<p>Data komentar dan riwayat disimpan lokal di browser Anda (localStorage).</p>" }
 };
 
 function renderComingSoon(page) {
@@ -49,7 +47,7 @@ function renderComingSoon(page) {
 }
 
 // ==========================================
-// STATE & INISIALISASI
+// STATE
 // ==========================================
 const ITEMS_PER_PAGE = 12;
 const appContainer = document.getElementById('app');
@@ -59,7 +57,7 @@ let currentCategory = '';
 let viewMode = localStorage.getItem('viewMode') || 'grid';
 
 // ==========================================
-// FUNGSI BANTUAN DASAR
+// FUNGSI BANTUAN
 // ==========================================
 function formatNumber(num) { return new Intl.NumberFormat('id-ID').format(num); }
 function parseDurationToSeconds(duration) {
@@ -80,7 +78,7 @@ function generateTags(description) {
 }
 
 // ==========================================
-// RIWAYAT TONTONAN
+// RIWAYAT
 // ==========================================
 function saveToHistory(videoId) {
   try {
@@ -89,9 +87,8 @@ function saveToHistory(videoId) {
     history.unshift(videoId);
     history = history.slice(0, 10);
     localStorage.setItem('watchHistory', JSON.stringify(history));
-  } catch (e) { console.error(e); }
+  } catch (e) {}
 }
-
 function renderHistory() {
   try {
     const historyIds = JSON.parse(localStorage.getItem('watchHistory') || '[]');
@@ -119,11 +116,9 @@ function renderHistory() {
 function getComments(videoId) {
   try { return JSON.parse(localStorage.getItem('comments_' + videoId) || '[]'); } catch (e) { return []; }
 }
-
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 }
-
 function renderComments(videoId) {
   const list = document.getElementById('commentList');
   const count = document.getElementById('commentCount');
@@ -147,11 +142,9 @@ function renderComments(videoId) {
           </div>
           <p class="comment-text">${escapeHtml(c.text)}</p>
         </div>
-      </div>
-    `;
+      </div>`;
   }).join('');
 }
-
 function handleSubmitComment(event, videoId) {
   event.preventDefault();
   const nameInput = document.getElementById('commentName');
@@ -199,13 +192,6 @@ function initAutocomplete() {
 }
 
 // ==========================================
-// STICKY BANNER (no-op, sudah dihapus)
-// ==========================================
-function initStickyBanner() {
-  // Sudah tidak dipakai — iklan ditangani Adcash Autotag.
-}
-
-// ==========================================
 // LIKE & TEMA
 // ==========================================
 function getLikedVideos() { try { return JSON.parse(localStorage.getItem('likedVideos') || '[]'); } catch (e) { return []; } }
@@ -236,9 +222,6 @@ function handleWatchLike(videoId) {
   if (statLine) statLine.innerHTML = `<i class="fa-regular fa-eye"></i> ${formatNumber(video.views)} tayangan &bull; <i class="fa-solid fa-heart" style="color:var(--muted)"></i> ${formatNumber(getDisplayLikes(video))} suka`;
 }
 
-// ==========================================
-// TOAST, SHARE, DOWNLOAD
-// ==========================================
 function showToast(msg) {
   const toast = document.getElementById('toast');
   if (!toast) return;
@@ -246,20 +229,16 @@ function showToast(msg) {
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 2200);
 }
-
 async function handleShare(videoId) {
   const video = videos.find(v => v.id === videoId);
   if (!video) return;
   const shareUrl = `https://kuchayyav.web.id/${video.id}.html`;
   if (navigator.share) {
-    try { await navigator.share({ title: video.title, text: `Tonton "${video.title}" di Kuchayy AV`, url: shareUrl }); return; } catch (e) {}
+    try { await navigator.share({ title: video.title, text: `Tonton "${video.title}" di KuchayyAV`, url: shareUrl }); return; } catch (e) {}
   }
   try { await navigator.clipboard.writeText(shareUrl); showToast('Link berhasil disalin!'); } catch (e) { prompt('Salin link ini:', shareUrl); }
 }
-
-function handleDownloadClick() {
-  showToast('Fitur download belum tersedia. Gunakan IDM / Save Video.');
-}
+function handleDownloadClick() { showToast('Fitur download belum tersedia.'); }
 
 function initScrollToTop() {
   const btn = document.getElementById('scrollTopBtn');
@@ -267,7 +246,6 @@ function initScrollToTop() {
   window.addEventListener('scroll', () => { if (window.scrollY > 300) btn.classList.add('show'); else btn.classList.remove('show'); });
   btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
-
 function initTheme() {
   const themeToggle = document.getElementById('themeToggle');
   if (!themeToggle) return;
@@ -280,14 +258,12 @@ function initTheme() {
     localStorage.setItem('theme', isLight ? 'light' : 'dark');
   });
 }
-
 function initMobileMenu() {
   const btn = document.getElementById('mobileMenu');
   const links = document.getElementById('mobileLinks');
   if (!btn || !links) return;
   btn.addEventListener('click', () => links.classList.toggle('open'));
 }
-
 function initCategoryMenu() {
   const menu = document.getElementById('categoryMenu');
   if (!menu) return;
@@ -300,15 +276,10 @@ function initCategoryMenu() {
   menu.innerHTML = html;
 }
 
-// ==========================================
-// KLIK VIDEO / PLAY / RELATED
-// Semua iklan lama dihapus — navigasi langsung.
-// ==========================================
 function handleVideoClick(event, videoId) {
   event.preventDefault();
   window.location.href = `?page=watch&id=${videoId}`;
 }
-
 function handlePlayClick(videoId) {
   const iframe = document.getElementById('videoIframe');
   if (!iframe) return;
@@ -316,19 +287,15 @@ function handlePlayClick(videoId) {
   const overlay = document.getElementById('videoOverlay');
   if (overlay) overlay.style.display = 'none';
   const video = videos.find(v => v.id === videoId);
-  if (video) {
-    video.views += 1;
-    saveToHistory(videoId);
-  }
+  if (video) { video.views += 1; saveToHistory(videoId); }
 }
-
 function handleRelatedVideoClick(event, videoId) {
   event.preventDefault();
   window.location.href = `?page=watch&id=${videoId}`;
 }
 
 // ==========================================
-// RENDER FUNCTIONS
+// RENDER
 // ==========================================
 function getProcessedVideos() {
   let result = [...videos];
@@ -339,32 +306,15 @@ function getProcessedVideos() {
   if (currentCategory) result = result.filter(v => v.category === currentCategory);
   switch (currentSort) {
     case 'latest':
-      result.sort((a, b) => {
-        const numA = parseInt(a.id.replace('vid-', ''), 10);
-        const numB = parseInt(b.id.replace('vid-', ''), 10);
-        return numB - numA;
-      });
+      result.sort((a, b) => parseInt(b.id.replace('vid-', ''), 10) - parseInt(a.id.replace('vid-', ''), 10));
       break;
-    case 'views':
-      result.sort((a, b) => b.views - a.views);
-      break;
-    case 'likes':
-      result.sort((a, b) => getDisplayLikes(b) - getDisplayLikes(a));
-      break;
-    case 'comments':
-      result.sort((a, b) => getComments(b.id).length - getComments(a.id).length);
-      break;
-    case 'duration':
-      result.sort((a, b) => parseDurationToSeconds(b.duration) - parseDurationToSeconds(a.duration));
-      break;
-    case 'random':
-      result.sort(() => Math.random() - 0.5);
-      break;
-    case 'trending':
-      result.sort((a, b) => b.views - a.views);
-      break;
-    default:
-      break;
+    case 'views': result.sort((a, b) => b.views - a.views); break;
+    case 'likes': result.sort((a, b) => getDisplayLikes(b) - getDisplayLikes(a)); break;
+    case 'comments': result.sort((a, b) => getComments(b.id).length - getComments(a.id).length); break;
+    case 'duration': result.sort((a, b) => parseDurationToSeconds(b.duration) - parseDurationToSeconds(a.duration)); break;
+    case 'random': result.sort(() => Math.random() - 0.5); break;
+    case 'trending': result.sort((a, b) => b.views - a.views); break;
+    default: break;
   }
   return result;
 }
@@ -381,31 +331,19 @@ function renderHome(page = 1) {
   }
 
   let gridHTML = '';
-
-  if (page === 1 && !currentSearch && !currentCategory) {
-    gridHTML += renderHistory();
-  }
-
+  if (page === 1 && !currentSearch && !currentCategory) gridHTML += renderHistory();
   if (currentSearch || currentCategory) {
     let title = '';
     if (currentSearch) title += `Hasil untuk "<strong>${currentSearch}</strong>" `;
     if (currentCategory) title += `di Kategori "<strong>${currentCategory}</strong>" `;
     gridHTML += `<div class="section-heading" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><span>${title} — ${processedVideos.length} video</span><a href="?sort=${currentSort}" style="font-size:13px;color:var(--muted);text-decoration:underline">✕ Reset Filter</a></div>`;
   }
-
   gridHTML += `
     <div class="view-toggle">
-      <button class="view-btn ${viewMode === 'grid' ? 'active' : ''}" onclick="changeViewMode('grid')" title="Tampilan Grid">
-        <i class="fa-solid fa-table-cells"></i>
-      </button>
-      <button class="view-btn ${viewMode === 'list' ? 'active' : ''}" onclick="changeViewMode('list')" title="Tampilan List">
-        <i class="fa-solid fa-list"></i>
-      </button>
-    </div>
-  `;
-
+      <button class="view-btn ${viewMode === 'grid' ? 'active' : ''}" onclick="changeViewMode('grid')" title="Tampilan Grid"><i class="fa-solid fa-table-cells"></i></button>
+      <button class="view-btn ${viewMode === 'list' ? 'active' : ''}" onclick="changeViewMode('list')" title="Tampilan List"><i class="fa-solid fa-list"></i></button>
+    </div>`;
   gridHTML += `<h1 class="page-main-title">Streaming Video Viral Terbaru - KuchayyAV</h1>`;
-
   gridHTML += `<div class="video-grid ${viewMode === 'list' ? 'list-view' : ''}">`;
   currentVideos.forEach(video => {
     const liked = isLiked(video.id);
@@ -469,7 +407,6 @@ function renderWatchPage(videoId) {
           <div>${video.category ? `<span class="badge"><i class="fa-solid fa-folder" style="margin-right:4px"></i> ${video.category}</span>` : ''}</div>
           ${generateTags(video.description)}
           <div class="stat-line"><i class="fa-regular fa-eye"></i> ${formatNumber(video.views)} tayangan &bull; <i class="fa-solid fa-heart" style="color:var(--muted)"></i> ${formatNumber(getDisplayLikes(video))} suka</div>
-          
           <div class="detail-actions">
             <button class="primary-btn ${liked ? 'liked' : ''}" id="likeBtn" onclick="handleWatchLike('${video.id}')"><i class="${liked ? 'fa-solid' : 'fa-regular'} fa-heart"></i> ${liked ? 'Disukai' : 'Suka'}</button>
             <button class="secondary-btn" onclick="handleShare('${video.id}')"><i class="fa-solid fa-share-nodes"></i> Bagikan</button>
@@ -477,7 +414,6 @@ function renderWatchPage(videoId) {
             <a href="${TUTORIAL_URL}" target="_blank" class="secondary-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;"><i class="fa-solid fa-circle-question"></i> Tutorial Nonton</a>
             <a href="index.html" class="secondary-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; flex: 1 1 100%; margin-top: 10px;"><i class="fa-solid fa-house"></i> Kembali ke Beranda</a>
           </div>
-
           <div class="comments-section">
             <h3 class="section-heading" style="margin-top:0"><i class="fa-regular fa-comments"></i> Komentar (<span id="commentCount">0</span>)</h3>
             <form class="comment-form" onsubmit="handleSubmitComment(event, '${video.id}')">
@@ -487,7 +423,6 @@ function renderWatchPage(videoId) {
             </form>
             <div id="commentList" class="comment-list"></div>
           </div>
-          
         </div>
         <div class="related-grid">
           <h3 class="section-heading" style="margin-top:0">Video Terkait</h3>
@@ -500,8 +435,7 @@ function renderWatchPage(videoId) {
         </div>
       </div>
     </div>`;
-    
-    renderComments(video.id);
+  renderComments(video.id);
 }
 
 function renderStaticPage(pageName) {
@@ -514,7 +448,7 @@ function renderStaticPage(pageName) {
 }
 
 // ==========================================
-// ROUTER & INISIALISASI
+// ROUTER
 // ==========================================
 function initApp() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -540,7 +474,6 @@ function initApp() {
   const searchForm = document.getElementById('searchForm');
   const searchInput = document.getElementById('searchInput');
   if (searchInput) searchInput.value = currentSearch;
-  
   if (searchForm) {
     searchForm.addEventListener('submit', function(e) {
       e.preventDefault();
@@ -583,7 +516,9 @@ function initApp() {
     if (pageParam === 'watch' && idParam) {
       renderWatchPage(idParam);
       if (subnav) subnav.style.display = 'none';
-    } else if (pageParam === 'login' || pageParam === 'register' || pageParam === 'profile' || pageParam === 'upload') {
+    } else if (pageParam === 'login' || pageParam === 'register' || pageParam === 'profile') {
+      if (subnav) subnav.style.display = 'none';
+    } else if (pageParam === 'upload') {
       renderComingSoon(pageParam);
       if (subnav) subnav.style.display = 'none';
     } else if (pageParam) {
@@ -592,14 +527,13 @@ function initApp() {
     } else {
       renderHome(1);
     }
-  }, 500);
+  }, 300);
 }
 
 window.changePage = function(page) {
   renderHome(page);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
-
 window.changeViewMode = function(mode) {
   viewMode = mode;
   localStorage.setItem('viewMode', mode);
@@ -607,4 +541,163 @@ window.changeViewMode = function(mode) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
-document.addEventListener('DOMContentLoaded', initApp);
+// ==========================================
+// FITUR LOGIN (UI Firebase Auth)
+// ==========================================
+function initialsFromUser(user) {
+  const name = user.displayName || user.email || 'U';
+  return name.trim().charAt(0).toUpperCase();
+}
+
+function renderUserMenu(user) {
+  const box = document.getElementById('userMenu');
+  if (!box) return;
+  if (!user) {
+    box.innerHTML = `<a href="?page=login">Masuk</a>`;
+    return;
+  }
+  const avatar = user.photoURL
+    ? `<img class="avatar" src="${user.photoURL}" alt="">`
+    : `<span class="avatar">${initialsFromUser(user)}</span>`;
+  const name = (user.displayName || user.email || 'User').split(' ')[0];
+  box.innerHTML = `
+    <a href="?page=profile" title="Profil">${avatar} <span>${name}</span></a>
+    <button onclick="handleLogout()" title="Keluar"><i class="fa-solid fa-right-from-bracket"></i></button>
+  `;
+}
+
+async function handleLogout() {
+  try {
+    await window.KAuth.logout();
+    showToast('Berhasil keluar');
+    window.location.href = '/';
+  } catch (e) { showToast('Gagal keluar'); }
+}
+window.handleLogout = handleLogout;
+
+function showAuthError(msg) {
+  const el = document.getElementById('authError');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+}
+
+function friendlyAuthError(e) {
+  const code = e?.code || '';
+  if (code.includes('invalid-email')) return 'Format email salah.';
+  if (code.includes('user-not-found')) return 'Akun tidak ditemukan.';
+  if (code.includes('wrong-password') || code.includes('invalid-credential')) return 'Email atau password salah.';
+  if (code.includes('email-already-in-use')) return 'Email sudah terdaftar.';
+  if (code.includes('weak-password')) return 'Password minimal 6 karakter.';
+  if (code.includes('popup-closed-by-user')) return 'Login Google dibatalkan.';
+  if (code.includes('unauthorized-domain')) return 'Domain belum diizinkan di Firebase Console.';
+  return 'Gagal: ' + (e?.message || 'coba lagi');
+}
+
+function renderLoginPage() {
+  appContainer.innerHTML = `
+    <div class="auth-panel">
+      <h1><i class="fa-solid fa-right-to-bracket"></i> Masuk</h1>
+      <div id="authError" class="auth-error"></div>
+      <button class="btn-google" onclick="handleGoogleLogin()">
+        <i class="fa-brands fa-google"></i> Masuk dengan Google
+      </button>
+      <div class="auth-divider">— atau —</div>
+      <form onsubmit="handleEmailLogin(event)">
+        <div class="auth-field"><label>Email</label><input id="loginEmail" type="email" required></div>
+        <div class="auth-field"><label>Password</label><input id="loginPass" type="password" required minlength="6"></div>
+        <button type="submit" class="primary-btn" style="width:100%">Masuk</button>
+      </form>
+      <p class="auth-switch">Belum punya akun? <a href="?page=register">Daftar di sini</a></p>
+    </div>`;
+}
+
+function renderRegisterPage() {
+  appContainer.innerHTML = `
+    <div class="auth-panel">
+      <h1><i class="fa-solid fa-user-plus"></i> Daftar</h1>
+      <div id="authError" class="auth-error"></div>
+      <button class="btn-google" onclick="handleGoogleLogin()">
+        <i class="fa-brands fa-google"></i> Daftar dengan Google
+      </button>
+      <div class="auth-divider">— atau —</div>
+      <form onsubmit="handleEmailRegister(event)">
+        <div class="auth-field"><label>Nama Tampilan</label><input id="regName" type="text" maxlength="30"></div>
+        <div class="auth-field"><label>Email</label><input id="regEmail" type="email" required></div>
+        <div class="auth-field"><label>Password (min 6)</label><input id="regPass" type="password" required minlength="6"></div>
+        <button type="submit" class="primary-btn" style="width:100%">Daftar</button>
+      </form>
+      <p class="auth-switch">Sudah punya akun? <a href="?page=login">Masuk di sini</a></p>
+    </div>`;
+}
+
+function renderProfilePage() {
+  const user = window.KAuth?.getUser();
+  if (!user) {
+    appContainer.innerHTML = `
+      <div class="auth-panel">
+        <h1>Profil</h1>
+        <p class="muted">Anda belum masuk.</p>
+        <p style="margin-top:14px"><a href="?page=login" class="primary-btn" style="display:inline-block;text-decoration:none;padding:11px 20px">Masuk</a></p>
+      </div>`;
+    return;
+  }
+  appContainer.innerHTML = `
+    <div class="auth-panel">
+      <h1>Profil</h1>
+      <p><strong>Nama:</strong> ${escapeHtml(user.displayName || 'Tanpa Nama')}</p>
+      <p><strong>Email:</strong> ${escapeHtml(user.email || '-')}</p>
+      <p style="margin-top:16px">
+        <button class="secondary-btn" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>
+        <a href="/" class="secondary-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-left:6px"><i class="fa-solid fa-house"></i> Beranda</a>
+      </p>
+    </div>`;
+}
+
+async function handleGoogleLogin() {
+  try {
+    await window.KAuth.loginGoogle();
+    window.location.href = '/';
+  } catch (e) { showAuthError(friendlyAuthError(e)); }
+}
+async function handleEmailLogin(event) {
+  event.preventDefault();
+  try {
+    await window.KAuth.loginEmail(document.getElementById('loginEmail').value, document.getElementById('loginPass').value);
+    window.location.href = '/';
+  } catch (e) { showAuthError(friendlyAuthError(e)); }
+}
+async function handleEmailRegister(event) {
+  event.preventDefault();
+  try {
+    await window.KAuth.registerEmail(document.getElementById('regEmail').value, document.getElementById('regPass').value, document.getElementById('regName').value);
+    window.location.href = '/';
+  } catch (e) { showAuthError(friendlyAuthError(e)); }
+}
+window.handleGoogleLogin = handleGoogleLogin;
+window.handleEmailLogin = handleEmailLogin;
+window.handleEmailRegister = handleEmailRegister;
+
+function bindAuthToApp() {
+  if (!window.KAuth) {
+    setTimeout(bindAuthToApp, 150);
+    return;
+  }
+  window.KAuth.onChange(renderUserMenu);
+
+  const params = new URLSearchParams(window.location.search);
+  const page = params.get('page');
+  if (page === 'login') renderLoginPage();
+  if (page === 'register') renderRegisterPage();
+  if (page === 'profile') renderProfilePage();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    initApp();
+    bindAuthToApp();
+  });
+} else {
+  initApp();
+  bindAuthToApp();
+}

@@ -569,15 +569,20 @@ function initialsFromUser(user) {
 }
 
 function renderUserMenu(user) {
+  document.body.classList.toggle('logged-in', !!user);
+
   const box = document.getElementById('userMenu');
   if (!box) return;
+
   if (!user) {
-    box.innerHTML = `<a href="?page=login">Masuk</a>`;
+    box.innerHTML = `<a href="?page=login" class="user-login-link">Masuk</a>`;
     return;
   }
+
   const avatar = user.photoURL
     ? `<img class="avatar" src="${user.photoURL}" alt="">`
     : `<span class="avatar">${initialsFromUser(user)}</span>`;
+
   const name = (user.displayName || user.email || 'User').split(' ')[0];
   box.innerHTML = `
     <a href="?page=profile" title="Profil">${avatar} <span>${escapeHtml(name)}</span></a>

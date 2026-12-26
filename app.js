@@ -561,7 +561,7 @@ function renderUserMenu(user) {
     : `<span class="avatar">${initialsFromUser(user)}</span>`;
   const name = (user.displayName || user.email || 'User').split(' ')[0];
   box.innerHTML = `
-    <a href="?page=profile" title="Profil">${avatar} <span>${name}</span></a>
+    <a href="?page=profile" title="Profil">${avatar} <span>${escapeHtml(name)}</span></a>
     <button onclick="handleLogout()" title="Keluar"><i class="fa-solid fa-right-from-bracket"></i></button>
   `;
 }
@@ -631,8 +631,8 @@ function renderRegisterPage() {
     </div>`;
 }
 
-function renderProfilePage() {
-  const user = window.KAuth?.getUser();
+function renderProfilePage(userArg) {
+  const user = userArg !== undefined ? userArg : window.KAuth?.getUser();
   if (!user) {
     appContainer.innerHTML = `
       <div class="auth-panel">
@@ -683,13 +683,22 @@ function bindAuthToApp() {
     setTimeout(bindAuthToApp, 150);
     return;
   }
-  window.KAuth.onChange(renderUserMenu);
 
   const params = new URLSearchParams(window.location.search);
   const page = params.get('page');
+
+  // Listener ini dipanggil otomatis:
+  // 1) Saat awal (masih null karena Firebase belum selesai cek sesi)
+  // 2) Saat Firebase selesai cek sesi (dapat data user atau null)
+  window.KAuth.onChange((user) => {
+    renderUserMenu(user);
+    if (page === 'profile') {
+      renderProfilePage(user);
+    }
+  });
+
   if (page === 'login') renderLoginPage();
   if (page === 'register') renderRegisterPage();
-  if (page === 'profile') renderProfilePage();
 }
 
 if (document.readyState === 'loading') {

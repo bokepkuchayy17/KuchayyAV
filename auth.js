@@ -6,15 +6,8 @@ import {
   createUserWithEmailAndPassword, updateProfile, signOut
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyAwiYbBWDHEOwVSwVMVsDxm65VlxUghs0",
-  authDomain: "kuchayyav.firebaseapp.com",
-  projectId: "kuchayyav",
-  storageBucket: "kuchayyav.firebasestorage.app",
-  messagingSenderId: "65705049774",
-  appId: "1:65705049774:web:971964867738275f9d373f",
-  measurementId: "G-ZSXHDFBM1E"
-};
+// ⬇️ GANTI BAGIAN INI DENGAN HASIL COPY DARI FIREBASE TADI
+
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);

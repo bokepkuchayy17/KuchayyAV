@@ -262,7 +262,26 @@ function initMobileMenu() {
   const btn = document.getElementById('mobileMenu');
   const links = document.getElementById('mobileLinks');
   if (!btn || !links) return;
-  btn.addEventListener('click', () => links.classList.toggle('open'));
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    btn.innerHTML = isOpen
+      ? '<i class="fa-solid fa-xmark"></i>'
+      : '<i class="fa-solid fa-bars"></i>';
+  });
+
+  // Tutup menu saat klik di luar
+  document.addEventListener('click', (e) => {
+    if (!links.contains(e.target) && !btn.contains(e.target)) {
+      if (links.classList.contains('open')) {
+        links.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      }
+    }
+  });
 }
 function initCategoryMenu() {
   const menu = document.getElementById('categoryMenu');

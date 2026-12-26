@@ -1,7 +1,7 @@
 // ==========================================
-// SERVICE WORKER — KuchayyAV
+// SERVICE WORKER — KuchayyAV (v9)
 // ==========================================
-const CACHE_NAME = 'kuchayy-v8';
+const CACHE_NAME = 'kuchayy-v9';
 
 const CORE_ASSETS = [
   '/',
@@ -40,6 +40,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
+  // Bypass total untuk pihak ketiga (Adcash, Firebase, Font, dll)
   if (
     url.hostname.includes('acscdn.com') ||
     url.hostname.includes('cdnjs.cloudflare.com') ||
@@ -57,7 +58,14 @@ self.addEventListener('fetch', (event) => {
 
   if (event.request.method !== 'GET') return;
 
-  if (event.request.headers.get('accept')?.includes('text/html')) {
+  // Network-first untuk HTML, JS, dan CSS lokal
+  // Supaya update app.js / auth.js / styles.css langsung terpakai
+  const isCoreFile =
+    event.request.headers.get('accept')?.includes('text/html') ||
+    /\.(?:js|css)(?:\?.*)?$/i.test(url.pathname) ||
+    url.pathname === '/';
+
+  if (isCoreFile) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
@@ -67,11 +75,14 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(event.request).then((c) => c || caches.match('/')))
+        .catch(() =>
+          caches.match(event.request).then((c) => c || caches.match('/'))
+        )
     );
     return;
   }
 
+  // Cache-first untuk asset lain (gambar, thumbs, ikon, dll)
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;

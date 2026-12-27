@@ -1,7 +1,7 @@
 // ==========================================
-// SERVICE WORKER — KuchayyAV (v13)
+// SERVICE WORKER — KuchayyAV (v19)
 // ==========================================
-const CACHE_NAME = 'kuchayy-v18';
+const CACHE_NAME = 'kuchayy-v19';
 
 const CORE_ASSETS = [
   '/',
@@ -40,9 +40,10 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Bypass total untuk pihak ketiga (Adcash, Firebase, Font, dll)
+  // Bypass total untuk pihak ketiga (WYNG, Firebase, Font, dll)
   if (
-    url.hostname.includes('acscdn.com') ||
+    url.hostname.includes('rapidfire.cc') ||
+    url.hostname.includes('wyng') ||
     url.hostname.includes('cdnjs.cloudflare.com') ||
     url.hostname.includes('fonts.googleapis.com') ||
     url.hostname.includes('fonts.gstatic.com') ||

@@ -10,8 +10,9 @@ import {
   deleteDoc, query, orderBy, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyAwiYbBWDHEOwVSwVMVsDxm65VlxUghs0",
+  apiKey: "AIzaSyAwiYbBWDDHEOwVSwVMVsDxm65VlxUghs0",
   authDomain: "kuchayyav.firebaseapp.com",
   projectId: "kuchayyav",
   storageBucket: "kuchayyav.firebasestorage.app",

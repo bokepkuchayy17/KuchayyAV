@@ -196,6 +196,70 @@ function initAutocomplete() {
 }
 
 // ==========================================
+// FLOATING SOSIAL (TELEGRAM / WHATSAPP)
+// ==========================================
+function initFloatingSocial() {
+  const wrap = document.getElementById('floatingSocial');
+  const fab = document.getElementById('socialFab');
+  const minBtn = document.getElementById('socialMinimize');
+  const handle = document.getElementById('socialEdgeHandle');
+  if (!wrap || !fab) return;
+
+  const page = new URLSearchParams(window.location.search).get('page');
+  if (page === 'admin' || page === 'login' || page === 'register') {
+    wrap.style.display = 'none';
+    if (handle) handle.style.display = 'none';
+    return;
+  }
+
+  const MIN_KEY = 'kuchayy_social_minimized';
+  const applyMin = (isMin) => {
+    document.body.classList.toggle('social-minimized', isMin);
+    try { localStorage.setItem(MIN_KEY, isMin ? '1' : '0'); } catch (e) {}
+  };
+
+  try {
+    if (localStorage.getItem(MIN_KEY) === '1') {
+      document.body.classList.add('social-minimized');
+    }
+  } catch (e) {}
+
+  fab.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = wrap.classList.toggle('open');
+    fab.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    fab.innerHTML = isOpen
+      ? '<i class="fa-solid fa-xmark"></i>'
+      : '<i class="fa-solid fa-bullhorn"></i>';
+  });
+
+  if (minBtn) {
+    minBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      wrap.classList.remove('open');
+      fab.setAttribute('aria-expanded', 'false');
+      fab.innerHTML = '<i class="fa-solid fa-bullhorn"></i>';
+      applyMin(true);
+    });
+  }
+
+  if (handle) {
+    handle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      applyMin(false);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!wrap.contains(e.target) && wrap.classList.contains('open')) {
+      wrap.classList.remove('open');
+      fab.setAttribute('aria-expanded', 'false');
+      fab.innerHTML = '<i class="fa-solid fa-bullhorn"></i>';
+    }
+  });
+}
+
+// ==========================================
 // LIKE & TEMA
 // ==========================================
 function getLikedVideos() { try { return JSON.parse(localStorage.getItem('likedVideos') || '[]'); } catch (e) { return []; } }
@@ -583,6 +647,7 @@ function initApp() {
   initCategoryMenu();
   initScrollToTop();
   initAutocomplete();
+  initFloatingSocial();
 
   const searchForm = document.getElementById('searchForm');
   const searchInput = document.getElementById('searchInput');
@@ -898,7 +963,6 @@ window.handleRandomMetrics = function(ev) {
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
   }
 
-  // Views acak 612 - 98.679
   const views = Math.floor(Math.random() * (MAX_VIEWS - MIN_VIEWS + 1)) + MIN_VIEWS;
 
   // Likes maksimal 75% dari Views supaya jauh dari angka views

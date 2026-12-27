@@ -832,6 +832,7 @@ window.handleEmailRegister = handleEmailRegister;
 
 // ==========================================
 // PANEL ADMIN + FIRESTORE VIDEO (TANPA STORAGE)
+// + Upload Thumbnail via ImgBB + Trigger GitHub Actions
 // ==========================================
 let remoteLoaded = false;
 
@@ -853,6 +854,144 @@ async function mergeRemoteVideos() {
   }
 }
 
+// ---------- Pengaturan Admin (disimpan di browser) ----------
+const ADMIN_SETTINGS = {
+  imgbbKey: 'kuchayy_imgbb_key',
+  ghToken: 'kuchayy_gh_token'
+};
+
+function getAdminSetting(key) {
+  try { return localStorage.getItem(key) || ''; } catch (e) { return ''; }
+}
+function setAdminSetting(key, val) {
+  try {
+    if (val) localStorage.setItem(key, val);
+    else localStorage.removeItem(key);
+  } catch (e) {}
+}
+
+window.saveAdminSettings = function() {
+  const imgbb = (document.getElementById('admImgbbKey')?.value || '').trim();
+  const gh = (document.getElementById('admGhToken')?.value || '').trim();
+  setAdminSetting(ADMIN_SETTINGS.imgbbKey, imgbb);
+  setAdminSetting(ADMIN_SETTINGS.ghToken, gh);
+  showToast('Pengaturan admin disimpan di browser ini.');
+};
+
+function clearAdminMsg() {
+  const el = document.getElementById('adminMsg');
+  if (el) el.classList.remove('show');
+}
+
+// ---------- Upload Thumbnail ke ImgBB ----------
+window.handleUploadThumb = async function(ev) {
+  const btn = ev?.currentTarget;
+  const fileInput = document.getElementById('admThumbFile');
+  const thumbInput = document.getElementById('admThumbUrl');
+  const file = fileInput?.files?.[0];
+
+  if (!file) {
+    showAdminMsg('Pilih file gambar terlebih dahulu.');
+    return;
+  }
+
+  const key = getAdminSetting(ADMIN_SETTINGS.imgbbKey);
+  if (!key) {
+    showAdminMsg('API Key ImgBB belum diisi. Buka "Pengaturan Admin" di atas.');
+    return;
+  }
+
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Upload...';
+  }
+
+  try {
+    const fd = new FormData();
+    fd.append('image', file);
+
+    const res = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(key)}`, {
+      method: 'POST',
+      body: fd
+    });
+    const data = await res.json();
+
+    if (!res.ok || !data.success) {
+      throw new Error(data?.error?.message || 'Upload gagal');
+    }
+
+    const url = data.data.url;
+    if (thumbInput) thumbInput.value = url;
+    clearAdminMsg();
+    showToast('Thumbnail berhasil diupload.');
+  } catch (e) {
+    showAdminMsg('Gagal upload thumbnail: ' + (e?.message || 'coba lagi'));
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Upload ke ImgBB';
+    }
+  }
+};
+
+// ---------- Trigger GitHub Actions (Share & Sitemap) ----------
+async function triggerShareWorkflow() {
+  const token = getAdminSetting(ADMIN_SETTINGS.ghToken);
+  if (!token) throw new Error('GitHub Token belum diisi');
+
+  const owner = 'bokepkuchayy17';
+  const repo = 'KuchayyAV';
+  const workflow = 'generate-share.yml';
+
+  const res = await fetch(
+    `https://api.github.com/repos/${owner}/${repo}/actions/workflows/${workflow}/dispatches`,
+    {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ ref: 'main' })
+    }
+  );
+
+  if (res.status !== 204) {
+    const txt = await res.text();
+    throw new Error('HTTP ' + res.status + ' ' + txt.slice(0, 180));
+  }
+}
+
+window.handleTriggerShare = async function(ev) {
+  const btn = ev?.currentTarget;
+  const token = getAdminSetting(ADMIN_SETTINGS.ghToken);
+
+  if (!token) {
+    showAdminMsg('GitHub Token belum diisi. Buka "Pengaturan Admin" di atas.');
+    return;
+  }
+
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memicu...';
+  }
+
+  try {
+    await triggerShareWorkflow();
+    clearAdminMsg();
+    showToast('Workflow Share & Sitemap dipicu. Tunggu ±1 menit.');
+  } catch (e) {
+    showAdminMsg('Gagal memicu workflow: ' + (e?.message || 'coba lagi'));
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-rotate"></i> Update Share & Sitemap';
+    }
+  }
+};
+
+// ---------- Panel Admin ----------
 function renderAdminPage(userArg) {
   const subnav = document.getElementById('subnav');
   if (subnav) subnav.style.display = 'none';
@@ -881,47 +1020,91 @@ function renderAdminPage(userArg) {
     return;
   }
 
+  const imgbbKey = getAdminSetting(ADMIN_SETTINGS.imgbbKey);
+  const ghToken = getAdminSetting(ADMIN_SETTINGS.ghToken);
+
   appContainer.innerHTML = `
     <div class="auth-panel" style="max-width:620px">
       <h1><i class="fa-solid fa-circle-plus"></i> Tambah Video Baru</h1>
+
+      <details style="margin-bottom:16px; border:1px solid var(--line); border-radius:8px; padding:10px; background:var(--soft)">
+        <summary style="cursor:pointer; font-weight:600; font-size:13px">⚙️ Pengaturan Admin (ImgBB &amp; GitHub Token)</summary>
+
+        <div class="auth-field" style="margin-top:10px">
+          <label>API Key ImgBB (untuk upload thumbnail)</label>
+          <input id="admImgbbKey" type="text" placeholder="Tempel API Key ImgBB" value="${escapeHtml(imgbbKey)}">
+        </div>
+
+        <div class="auth-field">
+          <label>GitHub Token (Actions: Read and write)</label>
+          <input id="admGhToken" type="password" placeholder="github_pat_..." value="${escapeHtml(ghToken)}">
+        </div>
+
+        <button type="button" class="secondary-btn" onclick="saveAdminSettings()">Simpan Pengaturan (browser ini)</button>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px">Disimpan di localStorage browser Anda. Jangan pakai di perangkat publik.</div>
+      </details>
+
       <div id="adminMsg" class="auth-error"></div>
+
       <form id="adminVideoForm" onsubmit="handleAdminAddVideo(event)">
         <div class="auth-field">
           <label>Judul Video *</label>
           <input id="admTitle" type="text" required maxlength="120">
         </div>
+
         <div class="auth-field">
           <label>Kategori *</label>
           <input id="admCategory" type="text" value="Lokal" required maxlength="40">
         </div>
+
         <div class="auth-field">
           <label>Durasi *</label>
           <input id="admDuration" type="text" placeholder="4:05" required>
         </div>
+
         <div class="auth-field">
           <label>Embed URL *</label>
           <input id="admEmbedUrl" type="url" placeholder="https://tv1.indoav.app/e/xxxxx" required>
         </div>
+
         <div class="auth-field">
           <label>Thumbnail URL *</label>
-          <input id="admThumbUrl" type="text" placeholder="/thumbs/vid-80.jpg" required>
+          <input id="admThumbUrl" type="text" placeholder="/thumbs/vid-80.jpg atau https://..." required>
+
+          <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+            <input id="admThumbFile" type="file" accept="image/*" style="flex:1; min-width:180px">
+            <button type="button" class="secondary-btn" onclick="handleUploadThumb(event)">
+              <i class="fa-solid fa-cloud-arrow-up"></i> Upload ke ImgBB
+            </button>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px">Upload gambar → URL otomatis terisi. Bisa juga tempel URL atau path /thumbs/...</div>
         </div>
+
         <div class="auth-field">
-          <label>Jumlah Tayangan </label>
+          <label>Jumlah Tayangan</label>
           <input id="admViews" type="number" min="0" value="0">
         </div>
+
         <div class="auth-field">
-          <label>Jumlah Suka </label>
+          <label>Jumlah Suka</label>
           <input id="admLikes" type="number" min="0" value="0">
         </div>
+
         <div class="auth-field">
           <label>Deskripsi / Tag (pisahkan dengan koma)</label>
           <textarea id="admDesc" style="min-height:70px" placeholder="abg, viral, terbaru"></textarea>
         </div>
+
         <button type="submit" id="admSubmitBtn" class="primary-btn" style="width:100%">
           <i class="fa-solid fa-upload"></i> Simpan Video
         </button>
       </form>
+
+      <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap">
+        <button type="button" class="secondary-btn" onclick="handleTriggerShare(event)">
+          <i class="fa-solid fa-rotate"></i> Update Share &amp; Sitemap
+        </button>
+      </div>
     </div>
 
     <div class="auth-panel" style="max-width:620px;margin-top:20px">
@@ -959,10 +1142,16 @@ async function loadAdminRemoteList() {
   `).join('') + `</div>`;
 }
 
+function showAdminMsg(msg) {
+  const el = document.getElementById('adminMsg');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+}
+
 async function handleAdminAddVideo(event) {
   event.preventDefault();
-  const msg = document.getElementById('adminMsg');
-  msg.classList.remove('show');
+  clearAdminMsg();
 
   const title = document.getElementById('admTitle').value.trim();
   const category = document.getElementById('admCategory').value.trim() || 'Lokal';
@@ -999,6 +1188,11 @@ async function handleAdminAddVideo(event) {
     await window.KDB.addVideo(videoObj);
     videos.unshift(videoObj);
 
+    // Auto-trigger workflow share jika token GitHub sudah diset
+    if (getAdminSetting(ADMIN_SETTINGS.ghToken)) {
+      triggerShareWorkflow().catch(err => console.warn('Auto trigger share gagal:', err));
+    }
+
     showToast('Video berhasil disimpan!');
     setTimeout(() => {
       window.location.href = `?page=watch&id=${newId}`;
@@ -1012,13 +1206,6 @@ async function handleAdminAddVideo(event) {
   }
 }
 
-function showAdminMsg(msg) {
-  const el = document.getElementById('adminMsg');
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.add('show');
-}
-
 async function handleAdminDeleteVideo(videoId) {
   if (!confirm(`Hapus video ${videoId}?`)) return;
   try {
@@ -1026,12 +1213,18 @@ async function handleAdminDeleteVideo(videoId) {
     videos = videos.filter(v => v.id !== videoId);
     showToast('Video dihapus.');
     loadAdminRemoteList();
+
+    if (getAdminSetting(ADMIN_SETTINGS.ghToken)) {
+      triggerShareWorkflow().catch(err => console.warn('Auto trigger share gagal:', err));
+    }
   } catch (e) {
     alert('Gagal hapus: ' + (e?.message || 'coba lagi'));
   }
 }
+
 window.handleAdminAddVideo = handleAdminAddVideo;
 window.handleAdminDeleteVideo = handleAdminDeleteVideo;
+  
 
 // ==========================================
 // FITUR: POPUP VERIFIKASI USIA 18+ (SEKALI SAJA)

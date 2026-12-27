@@ -888,6 +888,14 @@ function renderAdminPage(userArg) {
           <input id="admThumbUrl" type="text" placeholder="/thumbs/vid-80.jpg" required>
         </div>
         <div class="auth-field">
+          <label>Jumlah Tayangan / Views (opsional, default 0)</label>
+          <input id="admViews" type="number" min="0" value="0">
+        </div>
+        <div class="auth-field">
+          <label>Jumlah Suka / Likes (opsional, default 0)</label>
+          <input id="admLikes" type="number" min="0" value="0">
+        </div>
+        <div class="auth-field">
           <label>Deskripsi / Tag (pisahkan dengan koma)</label>
           <textarea id="admDesc" style="min-height:70px" placeholder="abg, viral, terbaru"></textarea>
         </div>
@@ -922,20 +930,14 @@ async function loadAdminRemoteList() {
       <img src="${escapeHtml(v.thumbnail)}" alt="">
       <div>
         <strong>${escapeHtml(v.title)}</strong>
-        <span>${escapeHtml(v.id)} • ${escapeHtml(v.duration)} • ${escapeHtml(v.category)}</span>
+        <span>${escapeHtml(v.id)} • ${escapeHtml(v.duration)} • ${escapeHtml(v.category)}</span><br>
+        <span><i class="fa-regular fa-eye"></i> ${formatNumber(v.views || 0)} tayangan • <i class="fa-solid fa-heart"></i> ${formatNumber(v.likes || 0)} suka</span>
       </div>
       <button class="danger-btn" onclick="handleAdminDeleteVideo('${escapeHtml(v.id)}')" title="Hapus">
         <i class="fa-solid fa-trash"></i>
       </button>
     </div>
   `).join('') + `</div>`;
-}
-
-function showAdminMsg(msg) {
-  const el = document.getElementById('adminMsg');
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.add('show');
 }
 
 async function handleAdminAddVideo(event) {
@@ -948,6 +950,8 @@ async function handleAdminAddVideo(event) {
   const duration = document.getElementById('admDuration').value.trim();
   const embedUrl = document.getElementById('admEmbedUrl').value.trim();
   const thumbUrl = document.getElementById('admThumbUrl').value.trim();
+  const views = parseInt(document.getElementById('admViews').value, 10) || 0;
+  const likes = parseInt(document.getElementById('admLikes').value, 10) || 0;
   const description = document.getElementById('admDesc').value.trim();
 
   if (!title || !duration || !embedUrl || !thumbUrl) {
@@ -966,8 +970,8 @@ async function handleAdminAddVideo(event) {
       title,
       thumbnail: thumbUrl,
       duration,
-      views: 0,
-      likes: 0,
+      views,
+      likes,
       category,
       description,
       embedUrl
@@ -987,6 +991,13 @@ async function handleAdminAddVideo(event) {
     btn.disabled = false;
     btn.innerHTML = '<i class="fa-solid fa-upload"></i> Simpan Video';
   }
+}
+
+function showAdminMsg(msg) {
+  const el = document.getElementById('adminMsg');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
 }
 
 async function handleAdminDeleteVideo(videoId) {

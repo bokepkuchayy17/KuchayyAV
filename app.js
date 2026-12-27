@@ -734,3 +734,55 @@ if (document.readyState === 'loading') {
   initApp();
   bindAuthToApp();
 }
+
+// ==========================================
+// FITUR: POPUP VERIFIKASI USIA 18+ (SEKALI SAJA)
+// ==========================================
+function initAgeGate() {
+  const gate = document.getElementById('ageGate');
+  if (!gate) return;
+
+  const KEY = 'kuchayy_age_verified';
+  let verified = false;
+
+  try {
+    verified = localStorage.getItem(KEY) === 'true';
+  } catch (e) {
+    verified = false;
+  }
+
+  if (verified) {
+    gate.classList.remove('show');
+    return;
+  }
+
+  // Tampilkan popup & kunci scroll halaman
+  gate.classList.add('show');
+  document.body.style.overflow = 'hidden';
+
+  const confirmBtn = document.getElementById('ageConfirmBtn');
+  const denyBtn = document.getElementById('ageDenyBtn');
+
+  if (confirmBtn) {
+    confirmBtn.addEventListener('click', () => {
+      try {
+        localStorage.setItem(KEY, 'true');
+      } catch (e) {}
+      gate.classList.remove('show');
+      document.body.style.overflow = '';
+    });
+  }
+
+  if (denyBtn) {
+    denyBtn.addEventListener('click', () => {
+      // Alihkan ke halaman netral jika di bawah 18 tahun
+      window.location.href = 'https://www.google.com';
+    });
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initAgeGate);
+} else {
+  initAgeGate();
+}

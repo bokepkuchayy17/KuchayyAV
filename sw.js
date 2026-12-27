@@ -1,5 +1,5 @@
 // ==========================================
-// SERVICE WORKER — KuchayyAV (v19)
+// SERVICE WORKER — KuchayyAV (v20)
 // ==========================================
 const CACHE_NAME = 'kuchayy-v20';
 
@@ -40,14 +40,19 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Bypass total untuk pihak ketiga (WYNG, Firebase, Font, dll)
   if (
     url.hostname.includes('rapidfire.cc') ||
     url.hostname.includes('wyng') ||
+    url.hostname.includes('allorigins.win') ||
+    url.hostname.includes('codetabs.com') ||
+    url.hostname.includes('corsproxy.io') ||
+    url.hostname.includes('thingproxy.freeboard.io') ||
+    url.hostname.includes('indoav.app') ||
     url.hostname.includes('cdnjs.cloudflare.com') ||
     url.hostname.includes('fonts.googleapis.com') ||
     url.hostname.includes('fonts.gstatic.com') ||
     url.hostname.includes('ik.imagekit.io') ||
+    url.hostname.includes('ibb.co') ||
     url.hostname.includes('5gvci.com') ||
     url.hostname.includes('googleapis.com') ||
     url.hostname.includes('gstatic.com') ||
@@ -61,7 +66,6 @@ self.addEventListener('fetch', (event) => {
 
   if (event.request.method !== 'GET') return;
 
-  // Network-first untuk HTML, JS, dan CSS lokal
   const isCoreFile =
     event.request.headers.get('accept')?.includes('text/html') ||
     /\.(?:js|css)(?:\?.*)?$/i.test(url.pathname) ||
@@ -84,7 +88,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first untuk asset lain (gambar, thumbs, ikon, dll)
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;

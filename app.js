@@ -833,6 +833,7 @@ window.handleEmailRegister = handleEmailRegister;
 // ==========================================
 // PANEL ADMIN + FIRESTORE VIDEO (TANPA STORAGE)
 // + Upload Thumbnail via ImgBB + Trigger GitHub Actions
+// + Auto-Ambil Metadata dari Embed URL
 // ==========================================
 let remoteLoaded = false;
 
@@ -882,6 +883,187 @@ function clearAdminMsg() {
   const el = document.getElementById('adminMsg');
   if (el) el.classList.remove('show');
 }
+
+// ---------- Helper Metadata Embed ----------
+function formatSeconds(sec) {
+  if (!sec || isNaN(sec)) return '';
+  sec = Math.round(sec);
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+function normalizeDuration(raw) {
+  if (!raw) return '';
+  raw = String(raw).trim();
+  const iso = raw.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?$/i);
+  if (iso) {
+    const h = parseInt(iso[1] || 0, 10);
+    const m = parseInt(iso[2] || 0, 10);
+    const s = Math.round(parseFloat(iso[3] || 0));
+    return formatSeconds(h * 3600 + m * 60 + s);
+  }
+  if (/^\d{1,2}:\d{2}(?::\d{2})?$/.test(raw)) return raw;
+  if (/^\d+(?:\.\d+)?$/.test(raw)) {
+    const sec = Math.round(parseFloat(raw));
+    if (sec > 5 && sec < 86400) return formatSeconds(sec);
+  }
+  return '';
+}
+
+function parseMetadataFromHtml(html, baseUrl) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const meta = (prop) => {
+    const el = doc.querySelector(`meta[property="${prop}"], meta[name="${prop}"]`);
+    return el ? el.getAttribute('content') : null;
+  };
+
+  let title = meta('og:title') || meta('twitter:title')
+           || doc.querySelector('title')?.textContent?.trim() || '';
+  title = title.replace(/\s+/g, ' ').trim();
+
+  let thumb = meta('og:image') || meta('og:image:secure_url') || meta('og:image:url')
+           || meta('twitter:image') || meta('twitter:image:src')
+           || meta('thumbnail') || meta('thumbnailUrl')
+           || doc.querySelector('video[poster]')?.getAttribute('poster')
+           || doc.querySelector('img[itemprop="thumbnail"]')?.getAttribute('src')
+           || '';
+
+  let parsedDur = '';
+
+  doc.querySelectorAll('script[type="application/ld+json"]').forEach(el => {
+    try {
+      const data = JSON.parse(el.textContent);
+      const items = Array.isArray(data) ? data : [data];
+      items.forEach(item => {
+        if (!thumb && item.thumbnailUrl) {
+          thumb = typeof item.thumbnailUrl === 'string' ? item.thumbnailUrl : '';
+        } else if (!thumb && item.image) {
+          thumb = typeof item.image === 'string' ? item.image : '';
+        }
+        if (!title && item.name) title = item.name;
+        if (item.duration && !parsedDur) parsedDur = item.duration;
+      });
+    } catch (e) {}
+  });
+
+  if (!thumb) {
+    const m = html.match(/(?:poster|image|thumbnail|thumb)\s*[:=]\s*["']([^"']+\.(?:jpg|jpeg|png|webp|gif)(?:\?[^"']*)?)["']/i)
+           || html.match(/<video[^>]+poster=["']([^"']+)["']/i);
+    if (m) thumb = m[1];
+  }
+
+  let durRaw = meta('og:video:duration') || meta('video:duration') || meta('duration') || parsedDur;
+  if (!durRaw) {
+    const dm = html.match(/(?:duration|length)\s*[:=]\s*["']?(\d{1,2}:\d{2}(?::\d{2})?)["']?/i)
+            || html.match(/"duration"\s*:\s*(\d+(?:\.\d+)?)/);
+    if (dm) durRaw = dm[1];
+  }
+  const duration = normalizeDuration(durRaw);
+
+  if (thumb && !/^https?:\/\//i.test(thumb) && !thumb.startsWith('data:')) {
+    try { thumb = new URL(thumb, baseUrl).href; } catch (e) {}
+  }
+
+  return { title, thumbnail: thumb, duration };
+}
+
+async function fetchHtmlViaProxy(targetUrl) {
+  const proxies = [
+    u => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+    u => `https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(u)}`,
+    u => `https://corsproxy.io/?${encodeURIComponent(u)}`,
+    u => `https://thingproxy.freeboard.io/fetch/${u}`
+  ];
+  for (const proxy of proxies) {
+    try {
+      const res = await fetch(proxy(targetUrl), { cache: 'no-store' });
+      if (!res.ok) continue;
+      const text = await res.text();
+      if (text && text.length > 100) return text;
+    } catch (e) {}
+  }
+  throw new Error('Semua proxy gagal mengambil halaman embed.');
+}
+
+let metaFetching = false;
+let lastFetchedEmbedUrl = '';
+
+window.handleAutoFetchMeta = async function(ev) {
+  const urlInput = document.getElementById('admEmbedUrl');
+  const url = urlInput?.value.trim();
+  if (!url || !/^https?:\/\//i.test(url)) {
+    showAdminMsg('Masukkan Embed URL yang valid terlebih dahulu (https://...).');
+    return;
+  }
+
+  const isManual = !!ev;
+  if (!isManual && url === lastFetchedEmbedUrl) return;
+  if (metaFetching) return;
+
+  metaFetching = true;
+  lastFetchedEmbedUrl = url;
+  clearAdminMsg();
+
+  const btn = document.getElementById('admFetchBtn');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengambil...';
+  }
+
+  try {
+    const html = await fetchHtmlViaProxy(url);
+    const meta = parseMetadataFromHtml(html, url);
+    const filled = [];
+
+    if (meta.title) {
+      const t = document.getElementById('admTitle');
+      if (t) { t.value = meta.title; filled.push('judul'); }
+    }
+    if (meta.duration) {
+      const d = document.getElementById('admDuration');
+      if (d) { d.value = meta.duration; filled.push('durasi'); }
+    }
+    if (meta.thumbnail) {
+      const th = document.getElementById('admThumbUrl');
+      if (th) { th.value = meta.thumbnail; filled.push('thumbnail'); }
+
+      // Auto upload thumbnail ke ImgBB kalau API Key sudah ada
+      const imgbbKey = getAdminSetting(ADMIN_SETTINGS.imgbbKey);
+      if (imgbbKey) {
+        try {
+          const fd = new FormData();
+          fd.append('image', meta.thumbnail);
+          const upRes = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(imgbbKey)}`, {
+            method: 'POST',
+            body: fd
+          });
+          const upData = await upRes.json();
+          if (upRes.ok && upData.success && upData.data?.url) {
+            if (th) th.value = upData.data.url;
+            filled.push('thumbnail (ImgBB)');
+          }
+        } catch (e) { /* biarkan pakai URL asli */ }
+      }
+    }
+
+    if (filled.length) {
+      showToast('Metadata terisi: ' + filled.join(', '));
+    } else {
+      showAdminMsg('Halaman embed tidak memberi metadata (judul/thumbnail/durasi). Silakan isi manual.');
+    }
+  } catch (e) {
+    showAdminMsg('Gagal ambil metadata: ' + (e?.message || 'coba lagi manual.'));
+  } finally {
+    metaFetching = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Ambil Metadata';
+    }
+  }
+};
 
 // ---------- Upload Thumbnail ke ImgBB ----------
 window.handleUploadThumb = async function(ev) {
@@ -1064,7 +1246,16 @@ function renderAdminPage(userArg) {
 
         <div class="auth-field">
           <label>Embed URL *</label>
-          <input id="admEmbedUrl" type="url" placeholder="https://tv1.indoav.app/e/xxxxx" required>
+          <div style="display:flex; gap:8px; flex-wrap:wrap">
+            <input id="admEmbedUrl" type="url" placeholder="https://tv1.indoav.app/e/xxxxx" required
+              style="flex:1; min-width:180px"
+              onchange="handleAutoFetchMeta()"
+              onpaste="setTimeout(() => handleAutoFetchMeta(), 150)">
+            <button type="button" id="admFetchBtn" class="secondary-btn" onclick="handleAutoFetchMeta(event)">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Ambil Metadata
+            </button>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px">Tempel link embed → sistem otomatis mencoba mengambil judul, thumbnail, dan durasi.</div>
         </div>
 
         <div class="auth-field">
@@ -1188,7 +1379,6 @@ async function handleAdminAddVideo(event) {
     await window.KDB.addVideo(videoObj);
     videos.unshift(videoObj);
 
-    // Auto-trigger workflow share jika token GitHub sudah diset
     if (getAdminSetting(ADMIN_SETTINGS.ghToken)) {
       triggerShareWorkflow().catch(err => console.warn('Auto trigger share gagal:', err));
     }
@@ -1224,8 +1414,8 @@ async function handleAdminDeleteVideo(videoId) {
 
 window.handleAdminAddVideo = handleAdminAddVideo;
 window.handleAdminDeleteVideo = handleAdminDeleteVideo;
-  
 
+  
 // ==========================================
 // FITUR: POPUP VERIFIKASI USIA 18+ (SEKALI SAJA)
 // ==========================================

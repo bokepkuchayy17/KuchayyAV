@@ -245,13 +245,32 @@ function showToast(msg) {
 async function handleShare(videoId) {
   const video = videos.find(v => v.id === videoId);
   if (!video) return;
-  const shareUrl = `${window.location.origin}/?page=watch&id=${encodeURIComponent(video.id)}`;
+
+  const origin = window.location.origin;
+  let shareUrl = `${origin}/?page=watch&id=${encodeURIComponent(video.id)}`;
+
+  // Cek apakah file share/vid-X.html sudah ada; kalau ada, pakai untuk preview WA/FB/Telegram
+  try {
+    const res = await fetch(`${origin}/share/${encodeURIComponent(video.id)}.html`, {
+      method: 'HEAD',
+      cache: 'no-store'
+    });
+    if (res.ok) {
+      shareUrl = `${origin}/share/${encodeURIComponent(video.id)}.html`;
+    }
+  } catch (e) {}
+
   if (navigator.share) {
     try {
-      await navigator.share({ title: video.title, text: `Tonton "${video.title}" di KuchayyAV`, url: shareUrl });
+      await navigator.share({
+        title: video.title,
+        text: `Tonton "${video.title}" di KuchayyAV`,
+        url: shareUrl
+      });
       return;
     } catch (e) {}
   }
+
   try {
     await navigator.clipboard.writeText(shareUrl);
     showToast('Link berhasil disalin!');

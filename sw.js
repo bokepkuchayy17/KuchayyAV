@@ -1,7 +1,7 @@
 // ==========================================
-// SERVICE WORKER — KuchayyAV (v9)
+// SERVICE WORKER — KuchayyAV (v13)
 // ==========================================
-const CACHE_NAME = 'kuchayy-v12';
+const CACHE_NAME = 'kuchayy-v13';
 
 const CORE_ASSETS = [
   '/',
@@ -51,6 +51,8 @@ self.addEventListener('fetch', (event) => {
     url.hostname.includes('googleapis.com') ||
     url.hostname.includes('gstatic.com') ||
     url.hostname.includes('firebaseapp.com') ||
+    url.hostname.includes('firebasestorage.googleapis.com') ||
+    url.hostname.includes('firestore.googleapis.com') ||
     url.hostname.includes('google.com')
   ) {
     return;
@@ -59,7 +61,6 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   // Network-first untuk HTML, JS, dan CSS lokal
-  // Supaya update app.js / auth.js / styles.css langsung terpakai
   const isCoreFile =
     event.request.headers.get('accept')?.includes('text/html') ||
     /\.(?:js|css)(?:\?.*)?$/i.test(url.pathname) ||

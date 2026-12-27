@@ -5,7 +5,6 @@ const TUTORIAL_URL = "https://drive.google.com/file/d/1tGCWGwKOU17woCy6a_i0dwQv8
 
 // ==========================================
 // DATA VIDEO LOKAL
-// ⚠️ Jika Anda punya video vid-3 s/d vid-79, tambahkan di dalam array ini
 // ==========================================
 let videos = [
   {
@@ -249,7 +248,6 @@ async function handleShare(videoId) {
   const origin = window.location.origin;
   let shareUrl = `${origin}/?page=watch&id=${encodeURIComponent(video.id)}`;
 
-  // Cek apakah file share/vid-X.html sudah ada; kalau ada, pakai untuk preview WA/FB/Telegram
   try {
     const res = await fetch(`${origin}/share/${encodeURIComponent(video.id)}.html`, {
       method: 'HEAD',
@@ -671,7 +669,6 @@ function initialsFromUser(user) {
 function renderUserMenu(user) {
   document.body.classList.toggle('logged-in', !!user);
 
-  // Tampilkan link "Panel Admin" di menu garis 3 hanya untuk akun admin
   const ml = document.getElementById('mobileLinks');
   if (ml) {
     let adminLink = ml.querySelector('.admin-link');
@@ -834,6 +831,7 @@ window.handleEmailRegister = handleEmailRegister;
 // PANEL ADMIN + FIRESTORE VIDEO (TANPA STORAGE)
 // + Upload Thumbnail via ImgBB + Trigger GitHub Actions
 // + Auto-Ambil Metadata dari Embed URL
+// + Acak Views & Likes
 // ==========================================
 let remoteLoaded = false;
 
@@ -883,6 +881,43 @@ function clearAdminMsg() {
   const el = document.getElementById('adminMsg');
   if (el) el.classList.remove('show');
 }
+
+// ---------- Acak Views & Likes dengan logika aman ----------
+window.handleRandomMetrics = function(ev) {
+  const btn = ev?.currentTarget;
+  const viewsInput = document.getElementById('admViews');
+  const likesInput = document.getElementById('admLikes');
+
+  const MIN_VIEWS = 612;
+  const MAX_VIEWS = 98679;
+  const MIN_LIKES = 278;
+  const MAX_LIKES_LIMIT = 76526;
+
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+  }
+
+  // Views acak 612 - 98.679
+  const views = Math.floor(Math.random() * (MAX_VIEWS - MIN_VIEWS + 1)) + MIN_VIEWS;
+
+  // Likes maksimal 75% dari Views supaya jauh dari angka views
+  const maxAllowedLikes = Math.min(MAX_LIKES_LIMIT, Math.floor(views * 0.75));
+  const safeMaxLikes = Math.max(MIN_LIKES, maxAllowedLikes);
+  const likes = Math.floor(Math.random() * (safeMaxLikes - MIN_LIKES + 1)) + MIN_LIKES;
+
+  if (viewsInput) viewsInput.value = views;
+  if (likesInput) likesInput.value = likes;
+
+  showToast(`Acak: ${formatNumber(views)} tayangan • ${formatNumber(likes)} suka`);
+
+  if (btn) {
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-shuffle"></i> Acak';
+    }, 400);
+  }
+};
 
 // ---------- Helper Metadata Embed ----------
 function formatSeconds(sec) {
@@ -1030,7 +1065,6 @@ window.handleAutoFetchMeta = async function(ev) {
       const th = document.getElementById('admThumbUrl');
       if (th) { th.value = meta.thumbnail; filled.push('thumbnail'); }
 
-      // Auto upload thumbnail ke ImgBB kalau API Key sudah ada
       const imgbbKey = getAdminSetting(ADMIN_SETTINGS.imgbbKey);
       if (imgbbKey) {
         try {
@@ -1045,7 +1079,7 @@ window.handleAutoFetchMeta = async function(ev) {
             if (th) th.value = upData.data.url;
             filled.push('thumbnail (ImgBB)');
           }
-        } catch (e) { /* biarkan pakai URL asli */ }
+        } catch (e) {}
       }
     }
 
@@ -1272,13 +1306,23 @@ function renderAdminPage(userArg) {
         </div>
 
         <div class="auth-field">
-          <label>Jumlah Tayangan</label>
-          <input id="admViews" type="number" min="0" value="0">
+          <label>Jumlah Tayangan (612 – 98.679)</label>
+          <div style="display:flex; gap:8px">
+            <input id="admViews" type="number" min="0" value="0" style="flex:1">
+            <button type="button" class="secondary-btn" onclick="handleRandomMetrics(event)" title="Acak Views & Likes">
+              <i class="fa-solid fa-shuffle"></i> Acak
+            </button>
+          </div>
         </div>
 
         <div class="auth-field">
-          <label>Jumlah Suka</label>
-          <input id="admLikes" type="number" min="0" value="0">
+          <label>Jumlah Suka (278 – 76.526)</label>
+          <div style="display:flex; gap:8px">
+            <input id="admLikes" type="number" min="0" value="0" style="flex:1">
+            <button type="button" class="secondary-btn" onclick="handleRandomMetrics(event)" title="Acak Views & Likes">
+              <i class="fa-solid fa-shuffle"></i> Acak
+            </button>
+          </div>
         </div>
 
         <div class="auth-field">
@@ -1415,7 +1459,6 @@ async function handleAdminDeleteVideo(videoId) {
 window.handleAdminAddVideo = handleAdminAddVideo;
 window.handleAdminDeleteVideo = handleAdminDeleteVideo;
 
-  
 // ==========================================
 // FITUR: POPUP VERIFIKASI USIA 18+ (SEKALI SAJA)
 // ==========================================

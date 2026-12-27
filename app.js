@@ -876,23 +876,23 @@ function renderAdminPage(userArg) {
           <input id="admCategory" type="text" value="Lokal" required maxlength="40">
         </div>
         <div class="auth-field">
-          <label>Durasi (contoh: 4:05) *</label>
+          <label>Durasi *</label>
           <input id="admDuration" type="text" placeholder="4:05" required>
         </div>
         <div class="auth-field">
-          <label>Embed URL (tv1.indoav.app / iframe) *</label>
+          <label>Embed URL *</label>
           <input id="admEmbedUrl" type="url" placeholder="https://tv1.indoav.app/e/xxxxx" required>
         </div>
         <div class="auth-field">
-          <label>Thumbnail URL * (upload dulu ke folder <code>thumbs/</code> di GitHub, lalu tulis misal: /thumbs/vid-80.jpg)</label>
+          <label>Thumbnail URL *</label>
           <input id="admThumbUrl" type="text" placeholder="/thumbs/vid-80.jpg" required>
         </div>
         <div class="auth-field">
-          <label>Jumlah Tayangan / Views (opsional, default 0)</label>
+          <label>Jumlah Tayangan </label>
           <input id="admViews" type="number" min="0" value="0">
         </div>
         <div class="auth-field">
-          <label>Jumlah Suka / Likes (opsional, default 0)</label>
+          <label>Jumlah Suka </label>
           <input id="admLikes" type="number" min="0" value="0">
         </div>
         <div class="auth-field">

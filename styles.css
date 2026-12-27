@@ -1204,3 +1204,100 @@ body.social-minimized .social-edge-handle { display: flex; }
   .footer-links { grid-template-columns: 1fr 1fr; }
   .footer-links div:last-child { grid-column: 1/-1; }
 }
+
+/* ==========================================
+   🎨 AKSEN WARNA TUNGGAL (#ff2e55)
+   Override elemen penting agar menonjol
+========================================== */
+:root {
+  --accent-red: #ff2e55;
+  --accent-red-hover: #e02648;
+  --accent-red-soft: rgba(255, 46, 85, 0.15);
+  --accent-red-glow: rgba(255, 46, 85, 0.45);
+}
+
+/* --- Tombol "Putar Video" pada overlay --- */
+#videoOverlay > div {
+  background: linear-gradient(135deg, var(--accent-red), #ff6b7f) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 28px var(--accent-red-glow) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+#videoOverlay:hover > div {
+  transform: scale(1.04);
+  box-shadow: 0 10px 34px var(--accent-red-glow) !important;
+}
+
+/* --- Tombol Suka aktif (watch page) --- */
+.primary-btn.liked {
+  background: var(--accent-red) !important;
+  border-color: var(--accent-red) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 20px var(--accent-red-glow);
+}
+.primary-btn.liked:hover {
+  background: var(--accent-red-hover) !important;
+  border-color: var(--accent-red-hover) !important;
+}
+
+/* --- Ikon & teks like di kartu video (inline) --- */
+.like-inline.liked {
+  color: var(--accent-red) !important;
+}
+.like-inline.liked i {
+  color: var(--accent-red) !important;
+}
+
+/* --- Tab sort aktif di subnav --- */
+.subnav a.active {
+  border-color: var(--accent-red) !important;
+  color: #fff;
+}
+body.light .subnav a.active {
+  color: #111;
+}
+
+/* --- Halaman pagination aktif --- */
+.page-btn.active {
+  background: var(--accent-red) !important;
+  color: #fff !important;
+  border-color: var(--accent-red) !important;
+  box-shadow: 0 4px 14px var(--accent-red-glow);
+}
+.page-btn.active:hover {
+  background: var(--accent-red-hover) !important;
+  border-color: var(--accent-red-hover) !important;
+}
+
+/* --- Toggle grid/list view aktif --- */
+.view-btn.active {
+  background: var(--accent-red) !important;
+  color: #fff !important;
+  border-color: var(--accent-red) !important;
+}
+
+/* --- Tag pencarian saat hover --- */
+.video-tag:hover {
+  background: var(--accent-red) !important;
+  border-color: var(--accent-red) !important;
+  color: #fff !important;
+}
+
+/* --- Badge / titik notif di floating sosial --- */
+.social-fab::after {
+  background: var(--accent-red) !important;
+}
+
+/* --- Fokus keyboard yang lebih terlihat --- */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-red);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* --- Skeleton shimmer tetap netral, tidak diubah --- */

@@ -1014,6 +1014,122 @@ body.logged-in .guest-only { display: none !important; }
 .admin-remote-item button { padding: 8px 10px; }
 
 /* ==========================================
+   FLOATING GABUNG TELEGRAM / WHATSAPP
+   + bisa disembunyikan ke tepi kiri layar
+========================================== */
+.floating-social {
+  position: fixed;
+  left: 20px;
+  bottom: 24px;
+  z-index: 85;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  transition: transform .3s ease, opacity .3s ease;
+}
+body.social-minimized .floating-social {
+  transform: translateX(-160%);
+  opacity: 0;
+  pointer-events: none;
+}
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(.95);
+  transform-origin: bottom left;
+  transition: all .22s ease;
+}
+.floating-social.open .social-links {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+.social-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .45);
+  border: 1px solid rgba(255, 255, 255, .15);
+  white-space: nowrap;
+}
+.social-item i { font-size: 18px; }
+.social-item.tg { background: #229ed9; color: #fff; }
+.social-item.wa { background: #25d366; color: #042b0f; }
+
+.social-fab-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.social-fab,
+.social-minimize {
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: background .2s, transform .2s;
+  padding: 0;
+  position: relative;
+}
+.social-fab { width: 48px; height: 48px; font-size: 20px; }
+.social-minimize { width: 30px; height: 30px; font-size: 12px; opacity: .85; }
+.social-fab:hover,
+.social-minimize:hover { background: var(--soft); }
+.floating-social.open .social-fab { background: #fff; color: #111; }
+
+.social-fab::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff4757;
+  box-shadow: 0 0 0 2px var(--panel);
+}
+.floating-social.open .social-fab::after { display: none; }
+
+/* Tab kecil di tepi kiri saat disembunyikan */
+.social-edge-handle {
+  position: fixed;
+  left: 0;
+  bottom: 40px;
+  z-index: 84;
+  width: 26px;
+  height: 58px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 14px;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, .45);
+  padding: 0;
+  transition: background .2s;
+}
+.social-edge-handle:hover { background: var(--soft); }
+body.social-minimized .social-edge-handle { display: flex; }
+
+/* ==========================================
    RESPONSIVE
 ========================================== */
 @media (min-width: 1100px) {
@@ -1075,6 +1191,11 @@ body.logged-in .guest-only { display: none !important; }
   .skeleton-grid { gap: 11px; }
   .page-main-title { font-size: 16px; margin: 15px 0 10px; }
   #scrollTopBtn { bottom: 20px; right: 20px; width: 40px; height: 40px; font-size: 18px; }
+  .floating-social { left: 14px; bottom: 16px; }
+  .social-fab { width: 44px; height: 44px; font-size: 18px; }
+  .social-minimize { width: 26px; height: 26px; font-size: 11px; }
+  .social-item { padding: 9px 12px; font-size: 12px; }
+  .social-edge-handle { width: 22px; height: 52px; bottom: 30px; font-size: 13px; }
 }
 @media (max-width: 390px) {
   .video-grid { grid-template-columns: 1fr; }

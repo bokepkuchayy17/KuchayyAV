@@ -1,15 +1,17 @@
-// auth.js — Login Firebase untuk KuchayyAV
+// auth.js — Auth + Firestore KuchayyAV (tanpa Storage)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
   getAuth, onAuthStateChanged, signInWithPopup, signInWithRedirect,
   GoogleAuthProvider, signInWithEmailAndPassword,
   createUserWithEmailAndPassword, updateProfile, signOut
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {
+  getFirestore, collection, doc, setDoc, getDocs,
+  deleteDoc, query, orderBy, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-// ⬇️ GANTI BAGIAN INI DENGAN HASIL COPY DARI FIREBASE TADI
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyAwiYbBWDDHEOwVSwVMVsDxm65VlxUghs0",
+  apiKey: "AIzaSyAwiYbBWDHEOwVSwVMVsDxm65VlxUghs0",
   authDomain: "kuchayyav.firebaseapp.com",
   projectId: "kuchayyav",
   storageBucket: "kuchayyav.firebasestorage.app",
@@ -18,8 +20,14 @@ const firebaseConfig = {
   measurementId: "G-ZSXHDFBM1E"
 };
 
+const ADMIN_EMAILS = [
+  "fadhilhidayat171717@gmail.com",
+  "gamingpro88888@gmail.com"
+];
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
 
 let currentUser = null;
@@ -74,8 +82,58 @@ function getUser() {
   return currentUser;
 }
 
+function isAdmin(user = currentUser) {
+  if (!user || !user.email) return false;
+  return ADMIN_EMAILS.map(e => e.toLowerCase()).includes(user.email.toLowerCase());
+}
+
+// ===== FIRESTORE: VIDEO =====
+async function loadVideos() {
+  try {
+    const q = query(collection(db, "videos"), orderBy("createdAt", "desc"));
+    const snap = await getDocs(q);
+    const list = [];
+    snap.forEach(docSnap => {
+      const data = docSnap.data();
+      list.push({
+        id: docSnap.id,
+        title: data.title || "Tanpa Judul",
+        thumbnail: data.thumbnail || "",
+        duration: data.duration || "0:00",
+        views: data.views || 0,
+        likes: data.likes || 0,
+        category: data.category || "Lokal",
+        description: data.description || "",
+        embedUrl: data.embedUrl || ""
+      });
+    });
+    return list;
+  } catch (e) {
+    console.warn("Gagal load videos:", e);
+    return [];
+  }
+}
+
+async function addVideo(data) {
+  const id = data.id || `vid-${Date.now()}`;
+  await setDoc(doc(db, "videos", id), {
+    ...data,
+    id,
+    createdAt: serverTimestamp()
+  });
+  return id;
+}
+
+async function deleteVideo(videoId) {
+  await deleteDoc(doc(db, "videos", videoId));
+}
+
 window.KAuth = {
-  onChange, loginGoogle, loginEmail, registerEmail, logout, getUser
+  onChange, loginGoogle, loginEmail, registerEmail, logout, getUser, isAdmin
+};
+
+window.KDB = {
+  loadVideos, addVideo, deleteVideo
 };
 
 window.dispatchEvent(new Event('k-auth-ready'));

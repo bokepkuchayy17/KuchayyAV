@@ -16,11 +16,11 @@ let videos = [
     embedUrl: "https://tv1.indoav.app/e/exFSHcNkDijG"
   },
   {
-    id: "vid-1", title: "Jenny Ngewe di rekam sama Suaminya",
-    thumbnail: "https://ik.imagekit.io/7cynulshf/Thumbnail%20KuchayyAV/aHNCbHZKS0R1QkIvcXU1V0xtY2ZNQmxLZ0tEWDNkcldoTzVIUGpVWkE0YXhvUWlBK241TVNxOHJKNnhYRzVGWDo6Ex3m4zpaPp0zxyeZab3X+Q==.jpeg", 
-    duration: "22:34", views: 145, likes: 30,
+    id: "vid-1", title: "Fav banget kalau udh diulek begini",
+    thumbnail: "/thumbs/vid-1.jpg", 
+    duration: "1:34", views: 145, likes: 30,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
-    embedUrl: "https://tv1.indoav.app/e/KWkaJMlftROw"
+    embedUrl: "https://tv1.indoav.app/e/CQbfUTPIrXub"
   }
 ];
 

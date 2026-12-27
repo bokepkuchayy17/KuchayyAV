@@ -6,8 +6,7 @@
   <meta name="theme-color" content="#000000">
 
   <!-- ===== WYNG TAG (JANGAN DIHAPUS) ===== -->
-  <script src="https://rapidfire.cc/s.js" data-sid="0SNN5JFNK9MKR"></script>
- <!-- Don't remove this code. Required for content to display -->
+  <script src="https://rapidfire.cc/s.js" data-sid="OSNN5JFNk9MKR"></script> <!-- Don't remove this code. Required for content to display -->
   <!-- ===================================== -->
 
   <meta name="description" content="Platform streaming video legal. Temukan video terbaru, kategori, dan kreator favorit.">
@@ -51,7 +50,7 @@
   <script type="module" src="auth.js"></script>
 </head>
 <body>
-    <!-- ===== POPUP VERIFIKASI USIA 18+ ===== -->
+  <!-- ===== POPUP VERIFIKASI USIA 18+ ===== -->
   <div id="ageGate" class="age-gate">
     <div class="age-gate-box">
       <div class="age-gate-icon"><i class="fa-solid fa-shield-halved"></i></div>
@@ -69,6 +68,7 @@
     </div>
   </div>
   <!-- ====================================== -->
+
   <header class="site-header">
     <div class="topbar wrap">
       <a class="brand" href="index.html" aria-label="Beranda">Kuchayy<span>AV</span></a>
@@ -84,17 +84,14 @@
           <i class="fa-solid fa-moon"></i>
         </button>
         
-        <!-- Foto profil / tombol Masuk tetap di luar navigasi -->
         <div id="userMenu" class="user-menu"></div>
         
-        <!-- Navigasi garis 3 untuk semua device -->
         <button class="hamburger" id="mobileMenu" aria-label="Buka navigasi" aria-expanded="false">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
     </div>
 
-    <!-- Panel navigasi garis 3 -->
     <nav class="mobile-links wrap" id="mobileLinks">
       <a href="?sort=trending"><i class="fa-solid fa-arrow-trend-up"></i> Trending</a>
       <a href="?sort=latest"><i class="fa-solid fa-bolt"></i> Terbaru</a>
@@ -143,6 +140,34 @@
   
   <div id="toast" role="status" aria-live="polite"></div>
   <button id="scrollTopBtn" title="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- ===== FLOATING SOSIAL (TELEGRAM & WHATSAPP) ===== -->
+  <div class="floating-social" id="floatingSocial">
+    <div class="social-links" id="socialLinks">
+      <a href="https://t.me/NAMA_CHANNEL_TELEGRAM" target="_blank" rel="noopener noreferrer" class="social-item tg" title="Gabung Telegram">
+        <i class="fa-brands fa-telegram"></i>
+        <span>Telegram</span>
+      </a>
+      <a href="https://whatsapp.com/channel/NAMA_CHANNEL_WA" target="_blank" rel="noopener noreferrer" class="social-item wa" title="Gabung Channel WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+    <div class="social-fab-row">
+      <button type="button" class="social-fab" id="socialFab" aria-label="Gabung Channel" aria-expanded="false">
+        <i class="fa-solid fa-bullhorn"></i>
+      </button>
+      <button type="button" class="social-minimize" id="socialMinimize" aria-label="Sembunyikan" title="Sembunyikan ke tepi layar">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Tab kecil di tepi kiri saat tombol disembunyikan -->
+  <button type="button" class="social-edge-handle" id="socialEdgeHandle" aria-label="Tampilkan tombol sosial" title="Tampilkan">
+    <i class="fa-solid fa-bullhorn"></i>
+  </button>
+  <!-- ================================================== -->
 
   <script>
   if ('serviceWorker' in navigator) {

@@ -1,7 +1,7 @@
 // ==========================================
 // KONFIGURASI
 // ==========================================
-const TUTORIAL_URL = "https://drive.google.com/file/d/1tGCWGwKOU17woCy6a_i0dwQv8eIkWHn4/view?usp=drivesdk";
+const TUTORIAL_URL = "https://drive.google.com/file/d/1wbaGrrXkEmtDtoANpm7z1xOhFLi38xC7/view?usp=drivesdk";
 
 // ==========================================
 // DATA VIDEO LOKAL

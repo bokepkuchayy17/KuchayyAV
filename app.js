@@ -1809,3 +1809,247 @@ window.setAdsDisabled = function(disabled) {
   setTimeout(runAll, 500);
   setTimeout(runAll, 1500);
 })();
+
+// ==========================================
+// 🎮 ADMIN: PARTICLE GRID + CLICK SOUND
+// ==========================================
+(function initAdminParticlesAndSound() {
+  const params = new URLSearchParams(window.location.search);
+  const page = (params.get('page') || '').toLowerCase();
+  if (page !== 'admin') return;
+
+  document.body.classList.add('admin-page');
+
+  // ---------- 1. PARTICLE GRID ----------
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReduced) {
+    const canvas = document.createElement('canvas');
+    canvas.id = 'adminParticleGrid';
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId = null;
+    let mouse = { x: -9999, y: -9999 };
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initParticles();
+    };
+
+    const initParticles = () => {
+      particles = [];
+      const area = window.innerWidth * window.innerHeight;
+      const count = Math.min(70, Math.max(20, Math.floor(area / 30000)));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          r: Math.random() * 1.6 + 0.8,
+          alt: Math.random() > 0.6
+        });
+      }
+    };
+
+    const draw = () => {
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+      ctx.clearRect(0, 0, W, H);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+
+        const dx = p.x - mouse.x;
+        const dy = p.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 130 && dist > 0.1) {
+          const force = (130 - dist) / 130;
+          p.x += (dx / dist) * force * 1.7;
+          p.y += (dy / dist) * force * 1.7;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.alt ? 'rgba(139, 92, 246, 0.65)' : 'rgba(255, 46, 85, 0.6)';
+        ctx.fill();
+
+        if (p.alt) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(139, 92, 246, 0.09)';
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const d = Math.hypot(dx, dy);
+          if (d < 140) {
+            const opacity = (1 - d / 140) * 0.32;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = 'rgba(139, 92, 246, ' + opacity + ')';
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+
+      for (let i = 0; i < particles.length; i++) {
+        const dx = particles[i].x - mouse.x;
+        const dy = particles[i].y - mouse.y;
+        const d = Math.hypot(dx, dy);
+        if (d < 160 && d > 0.1) {
+          const opacity = (1 - d / 160) * 0.45;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = 'rgba(34, 211, 238, ' + opacity + ')';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+
+      animId = requestAnimationFrame(draw);
+    };
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (animId) { cancelAnimationFrame(animId); animId = null; }
+      } else if (!animId) {
+        draw();
+      }
+    });
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    window.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
+    window.addEventListener('touchmove', e => {
+      if (e.touches[0]) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }
+    }, { passive: true });
+    window.addEventListener('touchend', () => { mouse.x = -9999; mouse.y = -9999; });
+
+    resize();
+    draw();
+  }
+
+  // ---------- 2. CLICK SOUND (Web Audio, no files) ----------
+  const SOUND_KEY = 'kuchayy_admin_sound';
+  let soundEnabled = true;
+  try { soundEnabled = localStorage.getItem(SOUND_KEY) !== '0'; } catch (e) {}
+
+  let audioCtx = null;
+  function ensureAudioCtx() {
+    if (!audioCtx) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      } catch (e) { return null; }
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function playTone(type) {
+    if (!soundEnabled) return;
+    const ac = ensureAudioCtx();
+    if (!ac) return;
+    try {
+      const now = ac.currentTime;
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      const osc2 = ac.createOscillator();
+      const gain2 = ac.createGain();
+      osc.connect(gain); gain.connect(ac.destination);
+      osc2.connect(gain2); gain2.connect(ac.destination);
+
+      let f1, f2, dur, wtype;
+      switch (type) {
+        case 'submit':    f1 = 523.25; f2 = 783.99; dur = 0.12; wtype = 'triangle'; break;
+        case 'danger':    f1 = 220;    f2 = 165;    dur = 0.15; wtype = 'sawtooth'; break;
+        case 'random':    f1 = 1200;   f2 = 900;    dur = 0.05; wtype = 'square';   break;
+        case 'primary':   f1 = 740;    f2 = 550;    dur = 0.08; wtype = 'triangle'; break;
+        case 'secondary': f1 = 620;    f2 = 480;    dur = 0.07; wtype = 'sine';     break;
+        default:          f1 = 880;    f2 = 660;    dur = 0.06; wtype = 'sine';
+      }
+
+      osc.type = wtype;
+      osc.frequency.setValueAtTime(f1, now);
+      osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.start(now); osc.stop(now + dur + 0.03);
+
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(f1 * 2, now);
+      osc2.frequency.exponentialRampToValueAtTime(f2 * 2, now + dur);
+      gain2.gain.setValueAtTime(0.0001, now);
+      gain2.gain.exponentialRampToValueAtTime(0.025, now + 0.005);
+      gain2.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc2.start(now); osc2.stop(now + dur + 0.03);
+    } catch (e) {}
+  }
+
+  function classifyButton(btn) {
+    if (btn.id === 'admSubmitBtn') return 'submit';
+    if (btn.classList.contains('danger-btn')) return 'danger';
+    if (btn.classList.contains('adm-btn-random')) return 'random';
+    if (btn.classList.contains('adm-btn-meta') ||
+        btn.classList.contains('adm-btn-upload') ||
+        btn.classList.contains('adm-btn-share')) return 'primary';
+    if (btn.classList.contains('primary-btn')) return 'primary';
+    if (btn.classList.contains('secondary-btn')) return 'secondary';
+    return 'default';
+  }
+
+  function attachSounds() {
+    document.querySelectorAll('button').forEach(btn => {
+      if (btn.dataset.sndAttached) return;
+      btn.dataset.sndAttached = '1';
+      btn.addEventListener('click', () => playTone(classifyButton(btn)), true);
+    });
+  }
+  attachSounds();
+  new MutationObserver(attachSounds).observe(document.body, { childList: true, subtree: true });
+
+  // ---------- 3. SOUND TOGGLE BUTTON ----------
+  const toggle = document.createElement('button');
+  toggle.id = 'adminSoundToggle';
+  toggle.type = 'button';
+  toggle.title = soundEnabled ? 'Matikan suara klik' : 'Nyalakan suara klik';
+  toggle.innerHTML = soundEnabled
+    ? '<i class="fa-solid fa-volume-high"></i>'
+    : '<i class="fa-solid fa-volume-xmark"></i>';
+  if (!soundEnabled) toggle.classList.add('muted');
+
+  toggle.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    try { localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0'); } catch (e) {}
+    toggle.innerHTML = soundEnabled
+      ? '<i class="fa-solid fa-volume-high"></i>'
+      : '<i class="fa-solid fa-volume-xmark"></i>';
+    toggle.classList.toggle('muted', !soundEnabled);
+    toggle.title = soundEnabled ? 'Matikan suara klik' : 'Nyalakan suara klik';
+    if (soundEnabled) playTone('default');
+  });
+
+  document.body.appendChild(toggle);
+})();

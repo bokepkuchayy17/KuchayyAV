@@ -1300,4 +1300,5 @@ select:focus-visible {
   border-radius: 6px;
 }
 
-/* --- Skeleton shimmer tetap netral, tidak diubah --- */
+/* Anti-duplikat kotak kontrol iklan di Panel Admin */
+.adm-ads-control-box ~ .adm-ads-control-box { display: none !important; }

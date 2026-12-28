@@ -1302,3 +1302,426 @@ select:focus-visible {
 
 /* Anti-duplikat kotak kontrol iklan di Panel Admin */
 .adm-ads-control-box ~ .adm-ads-control-box { display: none !important; }
+
+/* ==========================================
+   🖤 ADMIN PANEL — "GANTENG" CYBERPUNK EDITION
+========================================== */
+.auth-panel {
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid #1e1e26;
+  background:
+    radial-gradient(1200px 400px at -10% -20%, rgba(255, 46, 85, .10), transparent 60%),
+    radial-gradient(1000px 500px at 120% 120%, rgba(59, 130, 246, .10), transparent 60%),
+    linear-gradient(180deg, #0b0b0f 0%, #07070a 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .02),
+    0 20px 60px rgba(0, 0, 0, .7),
+    inset 0 1px 0 rgba(255, 255, 255, .04);
+  padding: 26px;
+  overflow: hidden;
+}
+.auth-panel::before {
+  /* garis neon tepi kiri */
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #ff2e55, #ff6b7f 40%, #8b5cf6 75%, #22d3ee);
+  box-shadow: 0 0 18px rgba(255, 46, 85, .55);
+}
+.auth-panel::after {
+  /* grid halus */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.6), transparent 70%);
+}
+body.light .auth-panel {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f7fb 100%);
+  border-color: #e3e3ec;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .12);
+}
+body.light .auth-panel::after { display: none; }
+
+/* Judul panel */
+.auth-panel > h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px dashed #26262e;
+  color: #fff;
+  text-shadow: 0 0 18px rgba(255, 46, 85, .35);
+}
+.auth-panel > h1 i {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff2e55, #ff5c7a);
+  box-shadow: 0 0 0 1px rgba(255, 46, 85, .5), 0 8px 24px rgba(255, 46, 85, .5);
+  position: relative;
+}
+.auth-panel > h1 i::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 14px;
+  background: radial-gradient(circle, rgba(255, 46, 85, .35), transparent 70%);
+  filter: blur(6px);
+  z-index: -1;
+}
+.auth-panel:nth-of-type(2) > h1 i {
+  background: linear-gradient(135deg, #2563eb, #22d3ee);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, .5), 0 8px 24px rgba(34, 211, 238, .45);
+}
+
+/* Labels */
+.auth-field { margin-bottom: 15px; }
+.auth-field label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #b4b4c2;
+  margin-bottom: 8px;
+}
+.adm-label-ico {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 4px 12px rgba(0, 0, 0, .4);
+}
+.adm-ico-title { background: linear-gradient(135deg, #ff2e55, #ff6b7f); }
+.adm-ico-cat   { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+.adm-ico-dur   { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+.adm-ico-embed { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+.adm-ico-thumb { background: linear-gradient(135deg, #10b981, #34d399); }
+.adm-ico-views { background: linear-gradient(135deg, #06b6d4, #22d3ee); }
+.adm-ico-likes { background: linear-gradient(135deg, #ec4899, #f472b6); }
+.adm-ico-desc  { background: linear-gradient(135deg, #f97316, #fb923c); }
+
+/* Input — neon focus */
+#adminVideoForm .auth-field input[type="text"],
+#adminVideoForm .auth-field input[type="url"],
+#adminVideoForm .auth-field input[type="number"],
+#adminVideoForm .auth-field textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 10px;
+  border: 1px solid #23232b;
+  background: #0c0c11;
+  color: #f5f5f5;
+  font-size: 13.5px;
+  font-family: Inter, system-ui, sans-serif;
+  transition: border-color .18s, box-shadow .2s, background .18s;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .02);
+}
+#adminVideoForm .auth-field input:hover,
+#adminVideoForm .auth-field textarea:hover {
+  border-color: #33333e;
+}
+#adminVideoForm .auth-field input:focus,
+#adminVideoForm .auth-field textarea:focus {
+  outline: none;
+  border-color: #ff2e55;
+  background: #0f0f15;
+  box-shadow:
+    0 0 0 3px rgba(255, 46, 85, .18),
+    0 0 24px rgba(255, 46, 85, .18);
+}
+
+/* Tombol umum */
+.auth-panel .primary-btn,
+.auth-panel .secondary-btn,
+.auth-panel .danger-btn {
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: .3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform .12s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+}
+.auth-panel .primary-btn i,
+.auth-panel .secondary-btn i,
+.auth-panel .danger-btn i { margin-right: 0; }
+
+/* Ambil Metadata */
+#admFetchBtn {
+  background: linear-gradient(135deg, #6d28d9, #a855f7) !important;
+  border: 1px solid #8b5cf6 !important;
+  color: #fff !important;
+  box-shadow: 0 8px 22px rgba(139, 92, 246, .4);
+  height: auto;
+}
+#admFetchBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(139, 92, 246, .6);
+}
+
+/* Upload ImgBB */
+.adm-btn-upload {
+  background: linear-gradient(135deg, #0e7490, #06b6d4) !important;
+  border: 1px solid #22d3ee !important;
+  color: #04222a !important;
+  box-shadow: 0 8px 22px rgba(6, 182, 212, .4);
+}
+.adm-btn-upload:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(6, 182, 212, .6);
+}
+
+/* Acak */
+.adm-btn-random {
+  background: #101018 !important;
+  border: 1px solid #3a3a48 !important;
+  color: #fbbf24 !important;
+  min-width: 96px;
+  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, .08);
+}
+.adm-btn-random:hover {
+  border-color: #fbbf24 !important;
+  color: #fde68a !important;
+  box-shadow: 0 0 20px rgba(251, 191, 36, .35);
+  transform: translateY(-1px);
+}
+
+/* Simpan Video */
+#admSubmitBtn {
+  height: 50px;
+  font-size: 14.5px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff2e55 0%, #ff5c7a 50%, #ff8a5c 100%) !important;
+  background-size: 200% 100% !important;
+  border: 1px solid #ff5c7a !important;
+  color: #fff !important;
+  box-shadow: 0 10px 30px rgba(255, 46, 85, .5), inset 0 1px 0 rgba(255, 255, 255, .25);
+  position: relative;
+  overflow: hidden;
+  transition: transform .15s, box-shadow .25s, background-position .4s;
+}
+#admSubmitBtn:hover {
+  transform: translateY(-1px);
+  background-position: 100% 0 !important;
+  box-shadow: 0 14px 36px rgba(255, 46, 85, .65);
+}
+#admSubmitBtn:active { transform: translateY(0); }
+
+/* Update Share & Sitemap */
+.adm-btn-share {
+  background: linear-gradient(135deg, #1d4ed8, #3b82f6) !important;
+  border: 1px solid #60a5fa !important;
+  color: #fff !important;
+  box-shadow: 0 8px 22px rgba(59, 130, 246, .4);
+}
+.adm-btn-share:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(59, 130, 246, .6);
+}
+
+/* Details (Pengaturan Admin) */
+.auth-panel details {
+  border: 1px solid #1f1f28 !important;
+  border-radius: 12px !important;
+  background: #0a0a0f !important;
+  padding: 0 !important;
+  overflow: hidden;
+  margin-bottom: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03);
+}
+.auth-panel details summary {
+  padding: 14px 16px;
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  color: #dcdce6;
+}
+.auth-panel details summary::-webkit-details-marker { display: none; }
+.auth-panel details summary::after {
+  content: '\f078';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  margin-left: auto;
+  font-size: 10px;
+  color: #6b6b7b;
+  transition: transform .2s;
+}
+.auth-panel details[open] summary::after { transform: rotate(180deg); color: #ff2e55; }
+.auth-panel details[open] summary { color: #fff; border-bottom: 1px dashed #23232b; }
+.auth-panel details > *:not(summary) { padding-left: 16px; padding-right: 16px; }
+.auth-panel details > *:last-child { padding-bottom: 16px; }
+.auth-panel details > *:first-of-type { padding-top: 14px; }
+
+/* Kotak Kontrol Iklan Admin */
+.adm-ads-control-box {
+  position: relative;
+  border: 1px solid rgba(255, 46, 85, .35) !important;
+  border-radius: 12px !important;
+  background:
+    linear-gradient(135deg, rgba(255, 46, 85, .10), rgba(139, 92, 246, .10)),
+    #0a0a0f !important;
+  padding: 16px 18px !important;
+  margin-bottom: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 8px 24px rgba(0, 0, 0, .5);
+}
+.adm-ads-control-box::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  border-radius: 12px 0 0 12px;
+  background: linear-gradient(180deg, #ff2e55, #8b5cf6);
+  box-shadow: 0 0 14px rgba(255, 46, 85, .55);
+}
+.adm-ads-status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  margin-left: 4px;
+}
+.adm-ads-status-on {
+  background: rgba(34, 197, 94, .16);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, .45);
+  box-shadow: 0 0 14px rgba(34, 197, 94, .35);
+}
+.adm-ads-status-off {
+  background: rgba(239, 68, 68, .16);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, .45);
+  box-shadow: 0 0 14px rgba(239, 68, 68, .35);
+}
+
+/* Daftar Video Firestore */
+.admin-remote-list { display: grid; gap: 12px; }
+.admin-remote-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 13px;
+  border: 1px solid #1e1e26;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #0c0c11, #08080c);
+  transition: border-color .2s, transform .15s, box-shadow .2s;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03);
+}
+.admin-remote-item:hover {
+  border-color: rgba(255, 46, 85, .6);
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, .55),
+    0 0 24px rgba(255, 46, 85, .18);
+}
+.admin-remote-item img {
+  width: 104px;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 9px;
+  border: 1px solid #23232b;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .55);
+}
+.admin-remote-item strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: .1px;
+  color: #fff;
+  display: block;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.admin-remote-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.adm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #12121a;
+  color: #a1a1aa;
+  border: 1px solid #2a2a34;
+  text-transform: uppercase;
+}
+.adm-chip i { font-size: 9.5px; }
+.adm-chip-views { color: #22d3ee; border-color: rgba(34, 211, 238, .35); background: rgba(34, 211, 238, .08); }
+.adm-chip-likes { color: #f472b6; border-color: rgba(244, 114, 182, .35); background: rgba(244, 114, 182, .08); }
+
+.admin-remote-item .danger-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(239, 68, 68, .10);
+  border: 1px solid rgba(239, 68, 68, .35);
+  color: #f87171;
+  transition: all .2s;
+}
+.admin-remote-item .danger-btn:hover {
+  background: #ef4444;
+  color: #fff;
+  border-color: #ef4444;
+  box-shadow: 0 0 20px rgba(239, 68, 68, .55);
+  transform: translateY(-1px);
+}
+
+/* Anti-duplikat kotak kontrol iklan */
+.adm-ads-control-box ~ .adm-ads-control-box { display: none !important; }
+
+/* Responsive */
+@media (max-width: 680px) {
+  .auth-panel { padding: 18px; border-radius: 15px; }
+  .auth-panel > h1 { font-size: 16px; }
+  .auth-panel > h1 i { width: 34px; height: 34px; font-size: 13px; }
+  .admin-remote-item img { width: 82px; }
+  #admSubmitBtn { height: 46px; font-size: 13.5px; }
+}

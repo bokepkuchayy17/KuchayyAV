@@ -1,7 +1,7 @@
 // ==========================================
 // SERVICE WORKER — KuchayyAV (v23)
 // ==========================================
-const CACHE_NAME = 'kuchayy-v34';
+const CACHE_NAME = 'kuchayy-v35';
 
 const CORE_ASSETS = [
   '/',

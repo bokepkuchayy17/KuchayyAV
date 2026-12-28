@@ -1409,9 +1409,9 @@ function renderAdminPage(userArg) {
           </div>
         </div>
 
-        <div class="auth-field">
+                <div class="auth-field">
           <label>Deskripsi / Tag (pisahkan dengan koma)</label>
-          <textarea id="admDesc" style="min-height:70px" placeholder="abg, viral, terbaru"></textarea>
+          <textarea id="admDesc" style="min-height:70px" placeholder="abg, viral, terbaru">abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmax,</textarea>
         </div>
 
         <button type="submit" id="admSubmitBtn" class="primary-btn" style="width:100%">

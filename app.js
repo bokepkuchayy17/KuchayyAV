@@ -1308,7 +1308,7 @@ function renderAdminPage(userArg) {
     <div class="auth-panel" style="max-width:620px">
       <h1><i class="fa-solid fa-circle-plus"></i> Tambah Video Baru</h1>
 
-      <div style="margin-bottom:16px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--soft)">
+      <div class="adm-ads-control-box" style="margin-bottom:16px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--soft)">
         <div style="font-weight:600; font-size:13px; margin-bottom:6px">
           <i class="fa-solid fa-bullhorn"></i> Kontrol Iklan di Browser Ini (Admin)
         </div>

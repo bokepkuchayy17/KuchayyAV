@@ -1302,10 +1302,30 @@ function renderAdminPage(userArg) {
 
   const imgbbKey = getAdminSetting(ADMIN_SETTINGS.imgbbKey);
   const ghToken = getAdminSetting(ADMIN_SETTINGS.ghToken);
+  const adsDisabled = getAdminSetting('kuchayy_disable_ads') === '1';
 
   appContainer.innerHTML = `
     <div class="auth-panel" style="max-width:620px">
       <h1><i class="fa-solid fa-circle-plus"></i> Tambah Video Baru</h1>
+
+      <div style="margin-bottom:16px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--soft)">
+        <div style="font-weight:600; font-size:13px; margin-bottom:6px">
+          <i class="fa-solid fa-bullhorn"></i> Kontrol Iklan di Browser Ini (Admin)
+        </div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:10px">
+          Status: <strong>${adsDisabled ? 'IKLAN DIMATIKAN' : 'IKLAN AKTIF'}</strong>.
+          Halaman Admin/Login/Profil selalu bebas iklan. Klik tombol di bawah jika ingin mematikan iklan juga saat membuka Beranda / halaman nonton di browser ini.
+        </div>
+        ${
+          adsDisabled
+            ? `<button type="button" class="secondary-btn" onclick="setAdsDisabled(false)">
+                 <i class="fa-solid fa-toggle-off"></i> Aktifkan Iklan Lagi di Browser Ini
+               </button>`
+            : `<button type="button" class="secondary-btn" onclick="setAdsDisabled(true)">
+                 <i class="fa-solid fa-ban"></i> Matikan Iklan di Browser Ini
+               </button>`
+        }
+      </div>
 
       <details style="margin-bottom:16px; border:1px solid var(--line); border-radius:8px; padding:10px; background:var(--soft)">
         <summary style="cursor:pointer; font-weight:600; font-size:13px">⚙️ Pengaturan Admin (ImgBB &amp; GitHub Token)</summary>

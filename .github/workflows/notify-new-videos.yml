@@ -1,0 +1,44 @@
+name: Notify New Videos (Telegram)
+
+on:
+  schedule:
+    # Cek tiap 30 menit
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: notify-new-videos
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check & notify new videos
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/notify-new-videos.mjs
+
+      - name: Commit state jika berubah
+        run: |
+          if [ -n "$(git status --porcelain .state/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .state/
+            git commit -m "Auto: update notified videos state [skip ci]"
+            git push || true
+          else
+            echo "Tidak ada perubahan state."
+          fi

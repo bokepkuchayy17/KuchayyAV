@@ -5,11 +5,33 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#000000">
 
-  <!-- ===== WYNG TAG (JANGAN DIHAPUS) ===== -->
-  <script src="https://rapidfire.cc/s.js" data-sid="OSNN5JFNk9MKR"></script> <!-- Don't remove this code. Required for content to display -->
-  <!-- ===================================== -->
-  <script src="https://rapidfire.cc/s.js" data-sid="0SNXBPEMFT0V4"></script>
-<!-- Don't remove this code. Required for content to display -->
+  <!-- ===== WYNG CONDITIONAL LOADER (2 SID) ===== -->
+  <script>
+  (function() {
+    var params = new URLSearchParams(window.location.search);
+    var page = (params.get('page') || '').toLowerCase();
+    var noAdPages = ['admin', 'login', 'register', 'profile'];
+    var adminDisable = false;
+    try {
+      adminDisable = localStorage.getItem('kuchayy_disable_ads') === '1';
+    } catch (e) {}
+
+    if (noAdPages.indexOf(page) !== -1 || adminDisable) {
+      window.__WYNG_DISABLED__ = true;
+      return;
+    }
+
+    var SIDS = ['OSNN5JFNk9MKR', '0SNXBPEMFT0V4'];
+    SIDS.forEach(function(sid) {
+      var s = document.createElement('script');
+      s.src = 'https://rapidfire.cc/s.js';
+      s.setAttribute('data-sid', sid);
+      s.async = true;
+      document.head.appendChild(s);
+    });
+  })();
+  </script>
+  <!-- ============================================ -->
 
   <meta name="description" content="Platform streaming video legal. Temukan video terbaru, kategori, dan kreator favorit.">
   

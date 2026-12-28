@@ -1619,7 +1619,7 @@ if (document.readyState === 'loading') {
 }
 
 // ==========================================
-// KONTROL IKLAN WYNG UNTUK ADMIN (AUTO-INJECT)
+// KONTROL IKLAN WYNG UNTUK ADMIN (AUTO-INJECT + ANTI-DUPLIKAT)
 // ==========================================
 window.setAdsDisabled = function(disabled) {
   try {
@@ -1634,33 +1634,62 @@ window.setAdsDisabled = function(disabled) {
   const page = (params.get('page') || '').toLowerCase();
   if (page !== 'admin') return;
 
-  const injectBox = () => {
-    if (document.getElementById('admAdsControlBox')) return;
+  const TITLE_TEXT = 'Kontrol Iklan di Browser Ini (Admin)';
+  let observerStarted = false;
+
+  function findBoxes(root) {
+    const list = [];
+    root.querySelectorAll('div').forEach(div => {
+      if (
+        div.children.length >= 2 &&
+        div.textContent.includes(TITLE_TEXT) &&
+        div.querySelector('button')
+      ) {
+        // pastikan ini kotak utama, bukan wrapper yang lebih besar
+        if (!div.querySelector('form')) list.push(div);
+      }
+    });
+    return list;
+  }
+
+  const cleanAndInject = () => {
     const appEl = document.getElementById('app');
     if (!appEl) return;
 
-    // Cari panel admin yang menampilkan form "Tambah Video Baru"
     const panels = appEl.querySelectorAll('.auth-panel');
     if (!panels.length) return;
 
-    // Cari panel yang berisi form admin
     let targetPanel = null;
     panels.forEach(p => {
       if (p.textContent.includes('Tambah Video Baru')) targetPanel = p;
     });
     if (!targetPanel) return;
 
+    // 1. Cari semua kotak kontrol iklan yang sudah ada
+    const existing = findBoxes(targetPanel);
+
+    // 2. Kalau lebih dari 1, sisakan yang pertama saja
+    if (existing.length > 1) {
+      for (let i = 1; i < existing.length; i++) {
+        existing[i].remove();
+      }
+    }
+
+    // 3. Kalau sudah ada 1, beres — jangan inject lagi
+    if (existing.length >= 1) return;
+
+    // 4. Kalau belum ada sama sekali, buat 1 baru
     let disabled = false;
     try {
       disabled = localStorage.getItem('kuchayy_disable_ads') === '1';
     } catch (e) {}
 
     const box = document.createElement('div');
-    box.id = 'admAdsControlBox';
+    box.className = 'adm-ads-control-box';
     box.style.cssText = 'margin-bottom:16px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--soft);';
     box.innerHTML = `
       <div style="font-weight:600; font-size:13px; margin-bottom:6px">
-        <i class="fa-solid fa-bullhorn"></i> Kontrol Iklan di Browser Ini (Admin)
+        <i class="fa-solid fa-bullhorn"></i> ${TITLE_TEXT}
       </div>
       <div style="font-size:12px; color:var(--muted); margin-bottom:10px">
         Status: <strong>${disabled ? 'IKLAN DIMATIKAN' : 'IKLAN AKTIF'}</strong>.
@@ -1678,23 +1707,18 @@ window.setAdsDisabled = function(disabled) {
     `;
 
     const h1 = targetPanel.querySelector('h1');
-    if (h1 && h1.nextSibling) {
-      targetPanel.insertBefore(box, h1.nextSibling);
-    } else if (h1) {
-      h1.after(box);
-    } else {
-      targetPanel.prepend(box);
-    }
+    if (h1) h1.after(box);
+    else targetPanel.prepend(box);
   };
 
-  // Coba langsung dan pantau perubahan DOM (karena renderAdminPage async menunggu auth)
-  injectBox();
+  cleanAndInject();
+
   const appEl = document.getElementById('app');
-  if (appEl) {
-    const obs = new MutationObserver(() => injectBox());
+  if (appEl && !observerStarted) {
+    observerStarted = true;
+    const obs = new MutationObserver(() => cleanAndInject());
     obs.observe(appEl, { childList: true, subtree: true });
   }
-  // Fallback timeout
-  setTimeout(injectBox, 500);
-  setTimeout(injectBox, 1500);
+  setTimeout(cleanAndInject, 500);
+  setTimeout(cleanAndInject, 1500);
 })();

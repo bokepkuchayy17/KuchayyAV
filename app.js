@@ -1617,3 +1617,84 @@ if (document.readyState === 'loading') {
   initApp();
   bindAuthToApp();
 }
+
+// ==========================================
+// KONTROL IKLAN WYNG UNTUK ADMIN (AUTO-INJECT)
+// ==========================================
+window.setAdsDisabled = function(disabled) {
+  try {
+    if (disabled) localStorage.setItem('kuchayy_disable_ads', '1');
+    else localStorage.removeItem('kuchayy_disable_ads');
+  } catch (e) {}
+  window.location.reload();
+};
+
+(function initAdminAdControlBox() {
+  const params = new URLSearchParams(window.location.search);
+  const page = (params.get('page') || '').toLowerCase();
+  if (page !== 'admin') return;
+
+  const injectBox = () => {
+    if (document.getElementById('admAdsControlBox')) return;
+    const appEl = document.getElementById('app');
+    if (!appEl) return;
+
+    // Cari panel admin yang menampilkan form "Tambah Video Baru"
+    const panels = appEl.querySelectorAll('.auth-panel');
+    if (!panels.length) return;
+
+    // Cari panel yang berisi form admin
+    let targetPanel = null;
+    panels.forEach(p => {
+      if (p.textContent.includes('Tambah Video Baru')) targetPanel = p;
+    });
+    if (!targetPanel) return;
+
+    let disabled = false;
+    try {
+      disabled = localStorage.getItem('kuchayy_disable_ads') === '1';
+    } catch (e) {}
+
+    const box = document.createElement('div');
+    box.id = 'admAdsControlBox';
+    box.style.cssText = 'margin-bottom:16px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--soft);';
+    box.innerHTML = `
+      <div style="font-weight:600; font-size:13px; margin-bottom:6px">
+        <i class="fa-solid fa-bullhorn"></i> Kontrol Iklan di Browser Ini (Admin)
+      </div>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:10px">
+        Status: <strong>${disabled ? 'IKLAN DIMATIKAN' : 'IKLAN AKTIF'}</strong>.
+        Halaman Admin/Login/Profil selalu bebas iklan. Klik tombol di bawah jika ingin mematikan iklan juga saat membuka Beranda / halaman nonton di browser ini.
+      </div>
+      ${
+        disabled
+          ? `<button type="button" class="secondary-btn" onclick="setAdsDisabled(false)">
+               <i class="fa-solid fa-toggle-off"></i> Aktifkan Iklan Lagi di Browser Ini
+             </button>`
+          : `<button type="button" class="secondary-btn" onclick="setAdsDisabled(true)">
+               <i class="fa-solid fa-ban"></i> Matikan Iklan di Browser Ini
+             </button>`
+      }
+    `;
+
+    const h1 = targetPanel.querySelector('h1');
+    if (h1 && h1.nextSibling) {
+      targetPanel.insertBefore(box, h1.nextSibling);
+    } else if (h1) {
+      h1.after(box);
+    } else {
+      targetPanel.prepend(box);
+    }
+  };
+
+  // Coba langsung dan pantau perubahan DOM (karena renderAdminPage async menunggu auth)
+  injectBox();
+  const appEl = document.getElementById('app');
+  if (appEl) {
+    const obs = new MutationObserver(() => injectBox());
+    obs.observe(appEl, { childList: true, subtree: true });
+  }
+  // Fallback timeout
+  setTimeout(injectBox, 500);
+  setTimeout(injectBox, 1500);
+})();

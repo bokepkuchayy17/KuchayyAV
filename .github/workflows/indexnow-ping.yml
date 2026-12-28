@@ -1,0 +1,43 @@
+name: Ping Search Engines (IndexNow)
+
+on:
+  schedule:
+    # Jalan otomatis tiap hari jam 04:00 WIB (21:00 UTC)
+    - cron: '0 21 * * *'
+  workflow_run:
+    workflows: ["Generate Share Pages & Sitemap"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate key (jika perlu) + ping IndexNow
+        run: |
+          set -e
+          node scripts/indexnow-ping.mjs | tee ping.log
+
+          # Commit file key baru (jika baru dibuat)
+          NEW_FILES=$(grep -oP 'NEW_FILE:\s*\K.*' ping.log | tr '\n' ' ' || true)
+          if [ -n "$NEW_FILES" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add $NEW_FILES
+            git commit -m "Auto: add IndexNow key file [skip ci]"
+            git push || true
+          else
+            echo "Tidak ada file key baru."
+          fi

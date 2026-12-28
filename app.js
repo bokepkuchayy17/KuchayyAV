@@ -1722,3 +1722,90 @@ window.setAdsDisabled = function(disabled) {
   setTimeout(cleanAndInject, 500);
   setTimeout(cleanAndInject, 1500);
 })();
+
+// ==========================================
+// 🖤 ENHANCER ADMIN PANEL "GANTENG"
+// ==========================================
+(function initAdminUIEnhancer() {
+  const params = new URLSearchParams(window.location.search);
+  const page = (params.get('page') || '').toLowerCase();
+  if (page !== 'admin') return;
+
+  const LABEL_ICONS = [
+    { match: /judul/i,          cls: 'adm-ico-title', icon: 'fa-solid fa-film' },
+    { match: /kategori/i,       cls: 'adm-ico-cat',   icon: 'fa-solid fa-folder-open' },
+    { match: /durasi/i,         cls: 'adm-ico-dur',   icon: 'fa-solid fa-clock' },
+    { match: /embed/i,          cls: 'adm-ico-embed', icon: 'fa-solid fa-link' },
+    { match: /thumbnail/i,      cls: 'adm-ico-thumb', icon: 'fa-solid fa-image' },
+    { match: /tayangan|views/i, cls: 'adm-ico-views', icon: 'fa-solid fa-eye' },
+    { match: /suka|likes/i,     cls: 'adm-ico-likes', icon: 'fa-solid fa-heart' },
+    { match: /deskripsi|tag/i,  cls: 'adm-ico-desc',  icon: 'fa-solid fa-tags' }
+  ];
+
+  function enhanceLabels() {
+    document.querySelectorAll('#adminVideoForm .auth-field label').forEach(label => {
+      if (label.querySelector('.adm-label-ico')) return;
+      const found = LABEL_ICONS.find(x => x.match.test(label.textContent || ''));
+      if (!found) return;
+      const span = document.createElement('span');
+      span.className = 'adm-label-ico ' + found.cls;
+      span.innerHTML = `<i class="${found.icon}"></i>`;
+      label.prepend(span);
+    });
+  }
+
+  function enhanceButtons() {
+    document.querySelectorAll('button[onclick*="handleUploadThumb"]').forEach(b => b.classList.add('adm-btn-upload'));
+    document.querySelectorAll('button[onclick*="handleRandomMetrics"]').forEach(b => b.classList.add('adm-btn-random'));
+    document.querySelectorAll('button[onclick*="handleTriggerShare"]').forEach(b => b.classList.add('adm-btn-share'));
+  }
+
+  function enhanceAdBox() {
+    document.querySelectorAll('div').forEach(box => {
+      if (!box.textContent || !box.textContent.includes('Kontrol Iklan di Browser Ini')) return;
+      if (!box.querySelector('button')) return;
+      box.classList.add('adm-ads-control-box');
+      const statusEl = box.querySelector('strong');
+      if (statusEl && !statusEl.classList.contains('adm-ads-status-badge')) {
+        statusEl.classList.add('adm-ads-status-badge');
+        statusEl.classList.add(/DIMATIKAN/i.test(statusEl.textContent) ? 'adm-ads-status-off' : 'adm-ads-status-on');
+      }
+    });
+  }
+
+  function enhanceRemoteList() {
+    const list = document.getElementById('adminRemoteList');
+    if (!list) return;
+    list.querySelectorAll('.admin-remote-item').forEach(item => {
+      const div = item.querySelector('div');
+      if (!div || div.querySelector('.admin-remote-meta')) return;
+      const spans = Array.from(div.querySelectorAll('span'));
+      const metaLine = spans.find(s => /tayangan|suka/i.test(s.textContent || ''));
+      if (!metaLine) return;
+      const viewsM = metaLine.textContent.match(/([\d.,]+)\s*tayangan/i);
+      const likesM = metaLine.textContent.match(/([\d.,]+)\s*suka/i);
+      const chips = document.createElement('div');
+      chips.className = 'admin-remote-meta';
+      chips.innerHTML = `
+        ${viewsM ? `<span class="adm-chip adm-chip-views"><i class="fa-solid fa-eye"></i> ${viewsM[1]}</span>` : ''}
+        ${likesM ? `<span class="adm-chip adm-chip-likes"><i class="fa-solid fa-heart"></i> ${likesM[1]}</span>` : ''}
+      `;
+      metaLine.replaceWith(chips);
+    });
+  }
+
+  function runAll() {
+    enhanceLabels();
+    enhanceButtons();
+    enhanceAdBox();
+    enhanceRemoteList();
+  }
+
+  runAll();
+  const appEl = document.getElementById('app');
+  if (appEl) {
+    new MutationObserver(() => runAll()).observe(appEl, { childList: true, subtree: true });
+  }
+  setTimeout(runAll, 500);
+  setTimeout(runAll, 1500);
+})();

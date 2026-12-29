@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#000000">
 
-  <!-- ===== WYNG CONDITIONAL LOADER + ANTI-ADBLOCK ===== -->
+  <!-- ===== WYNG CONDITIONAL LOADER (2 SID) ===== -->
   <script>
   (function() {
     var params = new URLSearchParams(window.location.search);
@@ -21,13 +21,6 @@
       return;
     }
 
-    // 1) Anti-adblock + semua zone ID dalam 1 file lokal
-    var ab = document.createElement('script');
-    ab.src = '/j7xs8u.js';
-    ab.async = true;
-    document.head.appendChild(ab);
-
-    // 2) Fallback tag WYNG standar (kalau j7xs8u.js belum ter-generate)
     var SIDS = ['OSNN5JFNk9MKR', '0SNXBPEMFT0V4'];
     SIDS.forEach(function(sid) {
       var s = document.createElement('script');
@@ -38,8 +31,8 @@
     });
   })();
   </script>
-  <!-- ================================================== -->
-  
+  <!-- ============================================ -->
+
   <meta name="description" content="Platform streaming video legal. Temukan video terbaru, kategori, dan kreator favorit.">
   
   <link rel="icon" type="image/png" href="https://ik.imagekit.io/lojojcfmt/file_00000000425c8211abc08aabdcb08941.png">
@@ -147,7 +140,7 @@
     </nav>
   </header>
 
-    <!-- ===== WYNG DISPLAY AD (BANNER) ===== -->
+  <!-- ===== WYNG DISPLAY AD (BANNER) ===== -->
   <div class="wrap" id="wyngBannerWrap" style="margin: 14px auto; text-align: center; overflow: hidden;">
     <div data-bpid="0SNTACPHT0QBY"></div>
   </div>

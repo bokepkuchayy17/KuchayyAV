@@ -42,7 +42,7 @@ function renderComingSoon(page) {
   appContainer.innerHTML = `<div class="page-shell"><div class="text-panel" style="text-align:center;padding:60px 20px">
     <h1 class="page-title"><i class="fa-solid fa-screwdriver-wrench"></i> ${page.charAt(0).toUpperCase() + page.slice(1)}</h1>
     <p class="muted">Halaman ini sedang dalam pengembangan.</p>
-    <p style="margin-top:25px"><a href="?sort=trending" class="primary-btn" style="display:inline-block;text-decoration:none;padding:11px 24px"><i class="fa-solid fa-house"></i> Kembali ke Beranda</a></p>
+    <p style="margin-top:25px"><a href="?sort=latest" class="primary-btn" style="display:inline-block;text-decoration:none;padding:11px 24px"><i class="fa-solid fa-house"></i> Kembali ke Beranda</a></p>
   </div></div>`;
 }
 
@@ -52,7 +52,7 @@ function renderComingSoon(page) {
 const ITEMS_PER_PAGE = 12;
 const appContainer = document.getElementById('app');
 let currentSearch = '';
-let currentSort = 'trending';
+let currentSort = 'latest';
 let currentCategory = '';
 let viewMode = localStorage.getItem('viewMode') || 'grid';
 
@@ -556,18 +556,14 @@ function renderWatchPage(videoId) {
     return;
   }
 
-    const liked = isLiked(video.id);
+  const liked = isLiked(video.id);
 
   // ===== VIDEO TERKAIT: RANDOM DARI SEMUA VIDEO (TANPA KATEGORI) =====
   let related = videos.filter(v => v.id !== videoId);
-
-  // Acak seluruh daftar (Fisher-Yates shuffle)
   for (let i = related.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [related[i], related[j]] = [related[j], related[i]];
   }
-
-  // Ambil maksimal 12 video acak
   related = related.slice(0, 12);
 
   appContainer.innerHTML = `
@@ -625,10 +621,10 @@ function renderWatchPage(videoId) {
 function renderStaticPage(pageName) {
   const page = staticPages[pageName];
   if (!page) {
-    appContainer.innerHTML = `<div class="page-shell"><div class="text-panel" style="text-align:center;padding:60px 20px"><h1 style="font-size:60px;margin:0;color:var(--muted)"><i class="fa-solid fa-ghost"></i> 404</h1><h2 class="page-title" style="margin:10px 0 20px">Halaman Tidak Ditemukan</h2><p class="muted">Maaf, halaman yang Anda cari tidak tersedia.</p><p style="margin-top:25px"><a href="?sort=trending" class="primary-btn" style="display:inline-block;text-decoration:none;padding:11px 24px"><i class="fa-solid fa-house"></i> Kembali ke Beranda</a></p></div></div>`;
+    appContainer.innerHTML = `<div class="page-shell"><div class="text-panel" style="text-align:center;padding:60px 20px"><h1 style="font-size:60px;margin:0;color:var(--muted)"><i class="fa-solid fa-ghost"></i> 404</h1><h2 class="page-title" style="margin:10px 0 20px">Halaman Tidak Ditemukan</h2><p class="muted">Maaf, halaman yang Anda cari tidak tersedia.</p><p style="margin-top:25px"><a href="?sort=latest" class="primary-btn" style="display:inline-block;text-decoration:none;padding:11px 24px"><i class="fa-solid fa-house"></i> Kembali ke Beranda</a></p></div></div>`;
     return;
   }
-  appContainer.innerHTML = `<div class="page-shell"><div class="text-panel"><h1 class="page-title">${escapeHtml(page.title)}</h1><div style="line-height:1.8;color:var(--text)">${page.content}</div><p style="margin-top:30px;padding-top:20px;border-top:1px solid var(--line)"><a href="?sort=trending" style="color:var(--muted);text-decoration:underline"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</a></p></div></div>`;
+  appContainer.innerHTML = `<div class="page-shell"><div class="text-panel"><h1 class="page-title">${escapeHtml(page.title)}</h1><div style="line-height:1.8;color:var(--text)">${page.content}</div><p style="margin-top:30px;padding-top:20px;border-top:1px solid var(--line)"><a href="?sort=latest" style="color:var(--muted);text-decoration:underline"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</a></p></div></div>`;
 }
 
 // ==========================================

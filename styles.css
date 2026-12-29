@@ -1793,3 +1793,363 @@ body.light.admin-page .auth-panel {
   #adminSoundToggle { bottom: 16px; left: 16px; width: 42px; height: 42px; font-size: 15px; }
 }
 
+/* ==========================================================
+   🟢 ADMIN PANEL — TEMA WYNG (KUCHAYYAV)
+   Ubah tampilan saja. Semua fitur & tombol admin tetap.
+========================================================== */
+
+/* Latar halaman admin + header gelap navy */
+body.admin-page {
+  background: #0b0c15 !important;
+  color: #e8eaf6 !important;
+}
+body.admin-page .site-header {
+  background: #0d0f1a !important;
+  border-bottom: 1px solid #1c1f32 !important;
+}
+
+/* Nama situs → pil putih mirip logo WYNG */
+body.admin-page .brand {
+  background: #ffffff !important;
+  color: #111111 !important;
+  padding: 6px 15px !important;
+  border-radius: 999px !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.3px !important;
+  box-shadow: 0 0 18px rgba(199, 246, 107, 0.30) !important;
+}
+body.admin-page .brand span {
+  color: #111111 !important;
+  font-weight: 900 !important;
+}
+
+/* Hilangkan partikel canvas neon lama biar bersih ala WYNG */
+body.admin-page #adminParticleGrid {
+  display: none !important;
+}
+
+/* Kartu panel admin */
+body.admin-page .auth-panel {
+  background: linear-gradient(180deg, #121421 0%, #0e101a 100%) !important;
+  border: 1px solid #22253b !important;
+  border-radius: 18px !important;
+  padding: 26px 24px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65) !important;
+  color: #e8eaf6 !important;
+}
+body.admin-page .auth-panel::before { display: none !important; }
+body.admin-page .auth-panel::after  { display: none !important; }
+
+/* Judul panel */
+body.admin-page .auth-panel > h1 {
+  color: #ffffff !important;
+  text-shadow: none !important;
+  border-bottom: 1px solid #22253b !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.4px !important;
+  padding-bottom: 14px !important;
+  margin-bottom: 18px !important;
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+}
+body.admin-page .auth-panel > h1 i {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #c7f66b, #9be04a) !important;
+  color: #0d1007 !important;
+  box-shadow: 0 0 18px rgba(199, 246, 107, 0.4) !important;
+  font-size: 13px !important;
+}
+body.admin-page .auth-panel > h1 i::after { display: none !important; }
+
+/* Label field */
+body.admin-page .auth-field label,
+body.admin-page #adminVideoForm .auth-field label {
+  color: #8b90ab !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.6px !important;
+  text-transform: uppercase !important;
+}
+
+/* Ikon kecil di kiri label */
+body.admin-page .adm-label-ico {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 7px !important;
+  background: #1d2035 !important;
+  border: 1px solid #2a2e47 !important;
+  color: #c7f66b !important;
+  box-shadow: none !important;
+}
+body.admin-page .adm-ico-title { color: #c7f66b !important; }
+body.admin-page .adm-ico-cat   { color: #ffb84d !important; }
+body.admin-page .adm-ico-dur   { color: #7c9bff !important; }
+body.admin-page .adm-ico-embed { color: #b794f6 !important; }
+body.admin-page .adm-ico-thumb { color: #5eead4 !important; }
+body.admin-page .adm-ico-views { color: #67e8f9 !important; }
+body.admin-page .adm-ico-likes { color: #f9a8d4 !important; }
+body.admin-page .adm-ico-desc  { color: #fdba74 !important; }
+
+/* Input & textarea */
+body.admin-page #adminVideoForm .auth-field input,
+body.admin-page #adminVideoForm .auth-field textarea,
+body.admin-page .auth-panel .auth-field input,
+body.admin-page .auth-panel .auth-field textarea,
+body.admin-page .auth-panel .auth-field select {
+  background: #0f1120 !important;
+  border: 1px solid #2a2e47 !important;
+  color: #e8eaf6 !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02) !important;
+}
+body.admin-page #adminVideoForm .auth-field input:focus,
+body.admin-page #adminVideoForm .auth-field textarea:focus,
+body.admin-page .auth-panel .auth-field input:focus,
+body.admin-page .auth-panel .auth-field textarea:focus {
+  border-color: #c7f66b !important;
+  background: #12142a !important;
+  box-shadow: 0 0 0 3px rgba(199, 246, 107, 0.15) !important;
+  outline: none !important;
+}
+
+/* Tombol utama → lime pill ala WYNG */
+body.admin-page .primary-btn,
+body.admin-page #admSubmitBtn {
+  background: #c7f66b !important;
+  background-image: none !important;
+  border: 1px solid #c7f66b !important;
+  color: #0d1007 !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.3px !important;
+  box-shadow: 0 6px 22px rgba(199, 246, 107, 0.35) !important;
+  border-radius: 12px !important;
+}
+body.admin-page .primary-btn:hover,
+body.admin-page #admSubmitBtn:hover {
+  background: #b4e858 !important;
+  box-shadow: 0 8px 28px rgba(199, 246, 107, 0.55) !important;
+  transform: translateY(-1px);
+}
+
+/* Tombol sekunder → pill navy */
+body.admin-page .secondary-btn {
+  background: #141726 !important;
+  background-image: none !important;
+  border: 1px solid #2a2e47 !important;
+  color: #e8eaf6 !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2px !important;
+  box-shadow: none !important;
+  padding: 9px 16px !important;
+}
+body.admin-page .secondary-btn:hover {
+  background: #1a1d2f !important;
+  border-color: #3a3f5f !important;
+  color: #ffffff !important;
+}
+
+/* Tombol danger (hapus video) */
+body.admin-page .danger-btn {
+  background: rgba(255, 46, 85, 0.15) !important;
+  border: 1px solid rgba(255, 46, 85, 0.45) !important;
+  color: #ff8896 !important;
+}
+body.admin-page .danger-btn:hover {
+  background: #ff2e55 !important;
+  color: #ffffff !important;
+}
+
+/* Tombol khusus admin */
+body.admin-page #admFetchBtn {
+  background: #141726 !important;
+  background-image: none !important;
+  border: 1px solid #2a2e47 !important;
+  color: #c7f66b !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+}
+body.admin-page #admFetchBtn:hover {
+  border-color: #c7f66b !important;
+  box-shadow: 0 0 18px rgba(199, 246, 107, 0.35) !important;
+}
+
+body.admin-page .adm-btn-upload {
+  background: #141726 !important;
+  background-image: none !important;
+  border: 1px solid #2a2e47 !important;
+  color: #5eead4 !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+}
+body.admin-page .adm-btn-upload:hover {
+  border-color: #5eead4 !important;
+  box-shadow: 0 0 18px rgba(94, 234, 212, 0.35) !important;
+}
+
+body.admin-page .adm-btn-random {
+  background: #141726 !important;
+  background-image: none !important;
+  border: 1px solid #2a2e47 !important;
+  color: #ffb84d !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+}
+body.admin-page .adm-btn-random:hover {
+  border-color: #ffb84d !important;
+  color: #ffd28a !important;
+  box-shadow: 0 0 18px rgba(255, 184, 77, 0.35) !important;
+}
+
+body.admin-page .adm-btn-share {
+  background: #141726 !important;
+  background-image: none !important;
+  border: 1px solid #2a2e47 !important;
+  color: #7c9bff !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+}
+body.admin-page .adm-btn-share:hover {
+  border-color: #7c9bff !important;
+  box-shadow: 0 0 18px rgba(124, 155, 255, 0.35) !important;
+}
+
+/* Details Pengaturan Admin */
+body.admin-page .auth-panel details {
+  background: #0f1120 !important;
+  border: 1px solid #22253b !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+body.admin-page .auth-panel details summary {
+  color: #c7f66b !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  font-size: 12px !important;
+  padding: 14px 16px !important;
+  background: transparent !important;
+}
+body.admin-page .auth-panel details[open] summary {
+  border-bottom: 1px solid #22253b !important;
+}
+body.admin-page .auth-panel details summary::after {
+  color: #8b90ab !important;
+}
+body.admin-page .auth-panel details[open] summary::after {
+  color: #c7f66b !important;
+}
+
+/* Kotak Kontrol Iklan (tetap ada, hanya warnanya) */
+body.admin-page .adm-ads-control-box {
+  background: linear-gradient(135deg, #17192b, #20233a) !important;
+  border: 1px solid #272b45 !important;
+  border-radius: 14px !important;
+  padding: 14px 16px !important;
+  box-shadow: none !important;
+}
+body.admin-page .adm-ads-control-box::before { display: none !important; }
+body.admin-page .adm-ads-control-box > div:first-child {
+  color: #c7f66b !important;
+  font-weight: 800 !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+body.admin-page .adm-ads-control-box > div:nth-child(2) {
+  color: #8b90ab !important;
+  font-size: 12px !important;
+}
+body.admin-page .adm-ads-control-box strong {
+  color: #ffffff !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+/* Badge status iklan (aktif/nonaktif) */
+body.admin-page .adm-ads-status-badge {
+  border-radius: 999px !important;
+  padding: 2px 8px !important;
+  font-size: 10px !important;
+}
+body.admin-page .adm-ads-status-on {
+  background: rgba(199, 246, 107, 0.15) !important;
+  color: #c7f66b !important;
+  border: 1px solid rgba(199, 246, 107, 0.4) !important;
+  box-shadow: none !important;
+}
+body.admin-page .adm-ads-status-off {
+  background: rgba(255, 46, 85, 0.15) !important;
+  color: #ff8896 !important;
+  border: 1px solid rgba(255, 46, 85, 0.4) !important;
+  box-shadow: none !important;
+}
+
+/* Daftar video Firestore */
+body.admin-page .admin-remote-list { gap: 10px; }
+body.admin-page .admin-remote-item {
+  background: linear-gradient(135deg, #17192b, #20233a) !important;
+  border: 1px solid #272b45 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+body.admin-page .admin-remote-item:hover {
+  border-color: #c7f66b !important;
+  box-shadow: 0 0 22px rgba(199, 246, 107, 0.2) !important;
+}
+body.admin-page .admin-remote-item strong { color: #ffffff !important; }
+body.admin-page .admin-remote-item span  { color: #8b90ab !important; }
+
+body.admin-page .adm-chip {
+  background: #12142a !important;
+  border: 1px solid #2a2e47 !important;
+  color: #9aa0ba !important;
+}
+body.admin-page .adm-chip-views {
+  color: #7c9bff !important;
+  border-color: rgba(124, 155, 255, 0.35) !important;
+  background: rgba(124, 155, 255, 0.08) !important;
+}
+body.admin-page .adm-chip-likes {
+  color: #ffb84d !important;
+  border-color: rgba(255, 184, 77, 0.35) !important;
+  background: rgba(255, 184, 77, 0.08) !important;
+}
+
+/* Pesan error admin */
+body.admin-page .auth-error {
+  background: rgba(255, 46, 85, 0.12) !important;
+  border: 1px solid rgba(255, 46, 85, 0.35) !important;
+  color: #ffb4b4 !important;
+}
+
+/* Tombol suara klik admin → lime */
+body.admin-page #adminSoundToggle {
+  background: #121421 !important;
+  border-color: #2a2e47 !important;
+  color: #c7f66b !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+}
+body.admin-page #adminSoundToggle:hover {
+  border-color: #c7f66b !important;
+  box-shadow: 0 0 20px rgba(199, 246, 107, 0.4) !important;
+}
+body.admin-page #adminSoundToggle.muted {
+  color: #6b6b7b !important;
+}
+
+/* Tweak mobile */
+@media (max-width: 680px) {
+  body.admin-page .auth-panel { padding: 18px 16px !important; border-radius: 15px !important; }
+  body.admin-page .brand { font-size: 13px !important; padding: 5px 11px !important; }
+}

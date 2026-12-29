@@ -691,7 +691,7 @@ function initApp() {
 
   const subnav = document.getElementById('subnav');
 
-  setTimeout(async () => {
+  (async () => {
     await mergeRemoteVideos();
 
     if (pageParam === 'watch' && idParam) {
@@ -708,7 +708,7 @@ function initApp() {
     } else {
       renderHome(1);
     }
-  }, 300);
+  })();
 }
 
 window.changePage = function(page) {
@@ -898,24 +898,44 @@ window.handleEmailRegister = handleEmailRegister;
 // + Auto-Ambil Metadata dari Embed URL
 // + Acak Views & Likes
 // ==========================================
-let remoteLoaded = false;
+let remoteVideosLoaded = false;
+let remoteVideosLoading = null;
 
 async function mergeRemoteVideos() {
-  if (remoteLoaded) return;
-  if (!window.KDB) {
-    setTimeout(mergeRemoteVideos, 200);
-    return;
-  }
-  remoteLoaded = true;
-  const remoteVideos = await window.KDB.loadVideos();
-  if (remoteVideos && remoteVideos.length) {
-    const existingIds = new Set(videos.map(v => v.id));
-    remoteVideos.forEach(rv => {
-      if (!existingIds.has(rv.id)) {
-        videos.unshift(rv);
+  if (remoteVideosLoaded) return;
+  if (remoteVideosLoading) return remoteVideosLoading;
+
+  remoteVideosLoading = (async () => {
+    let tries = 0;
+    while (!window.KDB && tries < 40) {
+      await new Promise(r => setTimeout(r, 150));
+      tries++;
+    }
+    if (!window.KDB) {
+      remoteVideosLoading = null;
+      return;
+    }
+
+    try {
+      const remoteVideos = await window.KDB.loadVideos();
+      if (remoteVideos && remoteVideos.length) {
+        const existingIds = new Set(videos.map(v => v.id));
+        remoteVideos.forEach(rv => {
+          if (!existingIds.has(rv.id)) {
+            videos.unshift(rv);
+            existingIds.add(rv.id);
+          }
+        });
       }
-    });
-  }
+      remoteVideosLoaded = true;
+    } catch (e) {
+      console.warn('Gagal memuat video Firestore:', e);
+    } finally {
+      remoteVideosLoading = null;
+    }
+  })();
+
+  return remoteVideosLoading;
 }
 
 // ---------- Pengaturan Admin (disimpan di browser) ----------
@@ -965,7 +985,6 @@ window.handleRandomMetrics = function(ev) {
 
   const views = Math.floor(Math.random() * (MAX_VIEWS - MIN_VIEWS + 1)) + MIN_VIEWS;
 
-  // Likes maksimal 75% dari Views supaya jauh dari angka views
   const maxAllowedLikes = Math.min(MAX_LIKES_LIMIT, Math.floor(views * 0.75));
   const safeMaxLikes = Math.max(MIN_LIKES, maxAllowedLikes);
   const likes = Math.floor(Math.random() * (safeMaxLikes - MIN_LIKES + 1)) + MIN_LIKES;
@@ -1645,7 +1664,6 @@ window.setAdsDisabled = function(disabled) {
         div.textContent.includes(TITLE_TEXT) &&
         div.querySelector('button')
       ) {
-        // pastikan ini kotak utama, bukan wrapper yang lebih besar
         if (!div.querySelector('form')) list.push(div);
       }
     });
@@ -1665,20 +1683,16 @@ window.setAdsDisabled = function(disabled) {
     });
     if (!targetPanel) return;
 
-    // 1. Cari semua kotak kontrol iklan yang sudah ada
     const existing = findBoxes(targetPanel);
 
-    // 2. Kalau lebih dari 1, sisakan yang pertama saja
     if (existing.length > 1) {
       for (let i = 1; i < existing.length; i++) {
         existing[i].remove();
       }
     }
 
-    // 3. Kalau sudah ada 1, beres — jangan inject lagi
     if (existing.length >= 1) return;
 
-    // 4. Kalau belum ada sama sekali, buat 1 baru
     let disabled = false;
     try {
       disabled = localStorage.getItem('kuchayy_disable_ads') === '1';
@@ -1820,7 +1834,6 @@ window.setAdsDisabled = function(disabled) {
 
   document.body.classList.add('admin-page');
 
-  // ---------- 1. PARTICLE GRID ----------
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (!prefersReduced) {
@@ -1950,7 +1963,6 @@ window.setAdsDisabled = function(disabled) {
     draw();
   }
 
-  // ---------- 2. CLICK SOUND (Web Audio, no files) ----------
   const SOUND_KEY = 'kuchayy_admin_sound';
   let soundEnabled = true;
   try { soundEnabled = localStorage.getItem(SOUND_KEY) !== '0'; } catch (e) {}
@@ -2030,7 +2042,6 @@ window.setAdsDisabled = function(disabled) {
   attachSounds();
   new MutationObserver(attachSounds).observe(document.body, { childList: true, subtree: true });
 
-  // ---------- 3. SOUND TOGGLE BUTTON ----------
   const toggle = document.createElement('button');
   toggle.id = 'adminSoundToggle';
   toggle.type = 'button';
@@ -2053,4 +2064,3 @@ window.setAdsDisabled = function(disabled) {
 
   document.body.appendChild(toggle);
 })();
-

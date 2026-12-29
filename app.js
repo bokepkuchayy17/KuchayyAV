@@ -556,11 +556,18 @@ function renderWatchPage(videoId) {
     return;
   }
 
-  const liked = isLiked(video.id);
+    const liked = isLiked(video.id);
+
+  // ===== VIDEO TERKAIT: RANDOM DARI SEMUA VIDEO (TANPA KATEGORI) =====
   let related = videos.filter(v => v.id !== videoId);
-  if (video.category) {
-    related.sort((a, b) => (b.category === video.category ? 1 : 0) - (a.category === video.category ? 1 : 0));
+
+  // Acak seluruh daftar (Fisher-Yates shuffle)
+  for (let i = related.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [related[i], related[j]] = [related[j], related[i]];
   }
+
+  // Ambil maksimal 12 video acak
   related = related.slice(0, 12);
 
   appContainer.innerHTML = `

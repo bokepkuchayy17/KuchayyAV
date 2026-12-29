@@ -1,0 +1,51 @@
+name: Update WYNG Anti-Adblock
+
+on:
+  schedule:
+    # Jalan tiap 5 menit (sesuai interval WYNG)
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-anti-adblock:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Jalankan installer anti-adblock WYNG
+        run: |
+          curl -sSL -o anti-adblock.sh https://rapidfire.cc/anti-adblock.sh
+          chmod +x anti-adblock.sh
+          ./anti-adblock.sh --install ./ j7xs8u.js 5 0SNMKD3ATZS5 0SNN5JFNk9MKR,0SNXBPEMFT0V4 || true
+
+          # Kalau installer hanya membuat cron/updater, coba jalankan updaternya sekali
+          if [ ! -s j7xs8u.js ]; then
+            echo "Mencoba menjalankan updater manual..."
+            for f in anti-adblock-update.sh update-anti-adblock.sh; do
+              [ -f "$f" ] && bash "$f" || true
+            done
+            for f in ~/anti-adblock* ~/*.sh; do
+              [ -f "$f" ] && bash "$f" || true
+            done
+          fi
+
+          echo "=== Isi folder ==="
+          ls -la
+          echo "=== Cek j7xs8u.js ==="
+          head -c 400 j7xs8u.js || echo "j7xs8u.js belum ada"
+
+      - name: Commit & push perubahan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add j7xs8u.js anti-adblock.sh 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto: update WYNG anti-adblock j7xs8u.js [skip ci]"
+            git push
+          else
+            echo "Tidak ada perubahan file."
+          fi

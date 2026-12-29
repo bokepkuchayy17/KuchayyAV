@@ -1619,7 +1619,7 @@ if (document.readyState === 'loading') {
 }
 
 // ==========================================
-// KONTROL IKLAN WYNG UNTUK ADMIN (AUTO-INJECT + ANTI-DUPLIKAT)
+// KONTROL IKLAN WYNG UNTUK ADMIN (CLEAN)
 // ==========================================
 window.setAdsDisabled = function(disabled) {
   try {
@@ -1635,50 +1635,24 @@ window.setAdsDisabled = function(disabled) {
   if (page !== 'admin') return;
 
   const TITLE_TEXT = 'Kontrol Iklan di Browser Ini (Admin)';
-  let observerStarted = false;
 
-  function findBoxes(root) {
-    const list = [];
-    root.querySelectorAll('div').forEach(div => {
-      if (
-        div.children.length >= 2 &&
-        div.textContent.includes(TITLE_TEXT) &&
-        div.querySelector('button')
-      ) {
-        // pastikan ini kotak utama, bukan wrapper yang lebih besar
-        if (!div.querySelector('form')) list.push(div);
-      }
-    });
-    return list;
-  }
-
-  const cleanAndInject = () => {
+  function cleanAndInject() {
     const appEl = document.getElementById('app');
     if (!appEl) return;
 
     const panels = appEl.querySelectorAll('.auth-panel');
-    if (!panels.length) return;
-
     let targetPanel = null;
     panels.forEach(p => {
       if (p.textContent.includes('Tambah Video Baru')) targetPanel = p;
     });
     if (!targetPanel) return;
 
-    // 1. Cari semua kotak kontrol iklan yang sudah ada
-    const existing = findBoxes(targetPanel);
-
-    // 2. Kalau lebih dari 1, sisakan yang pertama saja
+    const existing = Array.from(targetPanel.querySelectorAll('.adm-ads-control-box'));
     if (existing.length > 1) {
-      for (let i = 1; i < existing.length; i++) {
-        existing[i].remove();
-      }
+      for (let i = 1; i < existing.length; i++) existing[i].remove();
     }
-
-    // 3. Kalau sudah ada 1, beres — jangan inject lagi
     if (existing.length >= 1) return;
 
-    // 4. Kalau belum ada sama sekali, buat 1 baru
     let disabled = false;
     try {
       disabled = localStorage.getItem('kuchayy_disable_ads') === '1';
@@ -1693,7 +1667,7 @@ window.setAdsDisabled = function(disabled) {
       </div>
       <div style="font-size:12px; color:var(--muted); margin-bottom:10px">
         Status: <strong>${disabled ? 'IKLAN DIMATIKAN' : 'IKLAN AKTIF'}</strong>.
-        Halaman Admin/Login/Profil selalu bebas iklan. Klik tombol di bawah jika ingin mematikan iklan juga saat membuka Beranda / halaman nonton di browser ini.
+        Halaman Admin/Login/Profil selalu bebas iklan. Klik tombol di bawah untuk mematikan iklan juga saat membuka Beranda / nonton di browser ini.
       </div>
       ${
         disabled
@@ -1709,15 +1683,12 @@ window.setAdsDisabled = function(disabled) {
     const h1 = targetPanel.querySelector('h1');
     if (h1) h1.after(box);
     else targetPanel.prepend(box);
-  };
+  }
 
   cleanAndInject();
-
   const appEl = document.getElementById('app');
-  if (appEl && !observerStarted) {
-    observerStarted = true;
-    const obs = new MutationObserver(() => cleanAndInject());
-    obs.observe(appEl, { childList: true, subtree: true });
+  if (appEl) {
+    new MutationObserver(cleanAndInject).observe(appEl, { childList: true, subtree: true });
   }
   setTimeout(cleanAndInject, 500);
   setTimeout(cleanAndInject, 1500);

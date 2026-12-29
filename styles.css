@@ -2216,3 +2216,512 @@ body.admin-page .admin-remote-item .danger-btn {
 body.admin-page .admin-remote-item .danger-btn::after {
   content: none !important; /* matikan teks Hapus kalau sebelumnya sempat ditambahkan */
 }
+
+/* ==========================================================
+   🟢 TEMA WYNG — BERANDA & HALAMAN TONTON (KUCHAYYAV)
+   Hanya tampilan. Semua fitur tetap jalan.
+========================================================== */
+
+/* ===== Latar & teks dasar ===== */
+body:not(.light):not(.admin-page) {
+  background: #0b0c15 !important;
+  color: #e8eaf6 !important;
+}
+
+/* ===== Header ===== */
+body:not(.light) .site-header {
+  background: #0d0f1a !important;
+  border-bottom: 1px solid #1c1f32 !important;
+}
+
+/* Nama situs jadi pil putih ala logo WYNG */
+body:not(.light) .brand {
+  background: #ffffff !important;
+  color: #111111 !important;
+  padding: 6px 15px !important;
+  border-radius: 999px !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.3px !important;
+  box-shadow: 0 0 18px rgba(199, 246, 107, 0.28) !important;
+}
+body:not(.light) .brand span {
+  color: #111111 !important;
+  font-weight: 900 !important;
+}
+
+/* Kotak pencarian */
+body:not(.light) .search-box {
+  background: #12141f !important;
+  border: 1px solid #242840 !important;
+  border-radius: 999px !important;
+  overflow: visible !important;
+}
+body:not(.light) .search-box input {
+  color: #e8eaf6 !important;
+  border-radius: 999px 0 0 999px !important;
+}
+body:not(.light) .search-box input::placeholder {
+  color: #7e84a0 !important;
+}
+body:not(.light) .search-box button {
+  background: #c7f66b !important;
+  color: #0d1007 !important;
+  border-radius: 0 999px 999px 0 !important;
+}
+body:not(.light) .search-suggestions {
+  background: #12141f !important;
+  border: 1px solid #242840 !important;
+  border-radius: 12px !important;
+}
+body:not(.light) .search-suggestions a {
+  color: #e8eaf6 !important;
+  border-bottom: 1px solid #1c1f32 !important;
+}
+body:not(.light) .search-suggestions a:hover {
+  background: #1a1d2f !important;
+}
+
+/* Tombol ikon header (tema, hamburger) */
+body:not(.light) .icon-button,
+body:not(.light) .hamburger {
+  background: #12141f !important;
+  border: 1px solid #242840 !important;
+  color: #c7f66b !important;
+  border-radius: 10px !important;
+}
+body:not(.light) .icon-button:hover,
+body:not(.light) .hamburger:hover {
+  border-color: #c7f66b !important;
+  box-shadow: 0 0 16px rgba(199, 246, 107, 0.3) !important;
+}
+
+/* Menu pengguna */
+body:not(.light) .user-menu a,
+body:not(.light) .user-menu button {
+  color: #e8eaf6 !important;
+  background: #12141f !important;
+  border: 1px solid #242840 !important;
+  border-radius: 999px !important;
+}
+body:not(.light) .user-menu a:hover,
+body:not(.light) .user-menu button:hover {
+  border-color: #c7f66b !important;
+  color: #c7f66b !important;
+}
+body:not(.light) .user-menu .avatar {
+  background: #c7f66b !important;
+  color: #0d1007 !important;
+  font-weight: 800 !important;
+}
+
+/* ===== Subnav (Trending, Terbaru, dst) ===== */
+body:not(.light) .subnav {
+  border-top: 1px solid #1c1f32 !important;
+}
+body:not(.light) .subnav a {
+  color: #8b90ab !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 10px 4px !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.4px !important;
+}
+body:not(.light) .subnav a:hover {
+  color: #e8eaf6 !important;
+}
+body:not(.light) .subnav a.active {
+  color: #c7f66b !important;
+  border-color: #c7f66b !important;
+}
+
+/* Menu mobile links */
+body:not(.light) .mobile-links {
+  background: #12141f !important;
+  border-top: 1px solid #1c1f32 !important;
+}
+body:not(.light) .mobile-links a {
+  background: #17192b !important;
+  border: 1px solid #242840 !important;
+  color: #e8eaf6 !important;
+  border-radius: 999px !important;
+}
+body:not(.light) .mobile-links a:hover {
+  border-color: #c7f66b !important;
+  color: #c7f66b !important;
+  background: #1a1d2f !important;
+}
+
+/* ===== Judul halaman ===== */
+body:not(.light) .page-main-title,
+body:not(.light) .section-heading {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.3px !important;
+}
+body:not(.light) .section-heading i {
+  color: #c7f66b !important;
+}
+
+/* ===== Tombol toggle grid/list ===== */
+body:not(.light) .view-btn {
+  background: #12141f !important;
+  border: 1px solid #242840 !important;
+  color: #8b90ab !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+}
+body:not(.light) .view-btn.active {
+  background: #c7f66b !important;
+  border-color: #c7f66b !important;
+  color: #0d1007 !important;
+}
+
+/* ===== Kartu video ===== */
+body:not(.light) .video-card {
+  background: linear-gradient(135deg, #17192b 0%, #20233a 100%) !important;
+  border: 1px solid #272b45 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+body:not(.light) .video-card:hover {
+  transform: translateY(-3px) !important;
+  border-color: #c7f66b !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(199, 246, 107, 0.18) !important;
+}
+body:not(.light) .thumb-link {
+  background: #0f1120 !important;
+}
+body:not(.light) .duration-pill {
+  background: rgba(11, 12, 21, 0.85) !important;
+  color: #e8eaf6 !important;
+  border: 1px solid #2a2e47 !important;
+  border-radius: 6px !important;
+  font-weight: 700 !important;
+  font-size: 10.5px !important;
+}
+body:not(.light) .video-title {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+body:not(.light) .video-title:hover {
+  color: #c7f66b !important;
+}
+body:not(.light) .card-meta {
+  color: #8b90ab !important;
+}
+body:not(.light) .like-inline {
+  color: #8b90ab !important;
+}
+body:not(.light) .like-inline.liked {
+  color: #ff8fa3 !important;
+}
+body:not(.light) .like-inline.liked i {
+  color: #ff8fa3 !important;
+}
+
+/* ===== Paginasi ===== */
+body:not(.light) .page-btn {
+  background: #12141f !important;
+  border: 1px solid #242840 !important;
+  color: #c4c9e0 !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+body:not(.light) .page-btn:hover:not(:disabled) {
+  border-color: #c7f66b !important;
+  color: #c7f66b !important;
+}
+body:not(.light) .page-btn.active {
+  background: #c7f66b !important;
+  border-color: #c7f66b !important;
+  color: #0d1007 !important;
+  box-shadow: 0 0 18px rgba(199, 246, 107, 0.35) !important;
+}
+
+/* ===== Riwayat tontonan ===== */
+body:not(.light) .history-item {
+  background: linear-gradient(135deg, #17192b 0%, #20233a 100%) !important;
+  border: 1px solid #272b45 !important;
+  border-radius: 12px !important;
+}
+body:not(.light) .history-item:hover {
+  border-color: #c7f66b !important;
+}
+body:not(.light) .history-item span {
+  color: #e8eaf6 !important;
+}
+
+/* ===== Halaman Tonton (watch) ===== */
+body:not(.light) .detail-layout {
+  color: #e8eaf6 !important;
+}
+body:not(.light) .detail-title {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.2px !important;
+}
+body:not(.light) .badge {
+  background: #17192b !important;
+  border: 1px solid #2a2e47 !important;
+  color: #c7f66b !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.3px !important;
+}
+body:not(.light) .stat-line {
+  color: #8b90ab !important;
+}
+
+/* Tag video */
+body:not(.light) .video-tag {
+  background: #17192b !important;
+  border: 1px solid #2a2e47 !important;
+  color: #c4c9e0 !important;
+  border-radius: 999px !important;
+}
+body:not(.light) .video-tag:hover {
+  background: #c7f66b !important;
+  border-color: #c7f66b !important;
+  color: #0d1007 !important;
+}
+
+/* Notifikasi error video */
+body:not(.light) .video-error-notice {
+  background: rgba(255, 184, 77, 0.1) !important;
+  border: 1px solid rgba(255, 184, 77, 0.35) !important;
+  border-left: 4px solid #ffb84d !important;
+  color: #e8eaf6 !important;
+  border-radius: 12px !important;
+}
+body:not(.light) .video-error-notice a {
+  color: #c7f66b !important;
+  background: rgba(199, 246, 107, 0.12) !important;
+}
+body:not(.light) .video-error-notice a:hover {
+  background: rgba(199, 246, 107, 0.22) !important;
+}
+
+/* Tombol aksi di halaman tonton */
+body:not(.light) .detail-actions .primary-btn {
+  background: #c7f66b !important;
+  border: 1px solid #c7f66b !important;
+  color: #0d1007 !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 22px rgba(199, 246, 107, 0.35) !important;
+}
+body:not(.light) .detail-actions .primary-btn:hover {
+  background: #b4e858 !important;
+}
+body:not(.light) .detail-actions .primary-btn.liked {
+  background: #ff5c7a !important;
+  border-color: #ff5c7a !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 22px rgba(255, 92, 122, 0.4) !important;
+}
+body:not(.light) .detail-actions .secondary-btn {
+  background: #141726 !important;
+  border: 1px solid #2a2e47 !important;
+  color: #e8eaf6 !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+body:not(.light) .detail-actions .secondary-btn:hover {
+  border-color: #c7f66b !important;
+  color: #c7f66b !important;
+  background: #1a1d2f !important;
+}
+
+/* Video terkait */
+body:not(.light) .related-item {
+  background: #12141f !important;
+  border: 1px solid #1e2135 !important;
+  border-radius: 12px !important;
+  padding: 8px !important;
+  transition: border-color 0.2s, transform 0.15s;
+}
+body:not(.light) .related-item:hover {
+  border-color: #c7f66b !important;
+  transform: translateY(-1px);
+}
+body:not(.light) .related-item img {
+  border-radius: 8px !important;
+}
+body:not(.light) .related-grid::-webkit-scrollbar-thumb {
+  background: #2a2e47 !important;
+}
+
+/* Komentar */
+body:not(.light) .comments-section {
+  border-top: 1px solid #1c1f32 !important;
+}
+body:not(.light) .comment-form {
+  background: #12141f !important;
+  border: 1px solid #242840 !important;
+  border-radius: 14px !important;
+}
+body:not(.light) .comment-form input,
+body:not(.light) .comment-form textarea {
+  background: #0f1120 !important;
+  border: 1px solid #2a2e47 !important;
+  color: #e8eaf6 !important;
+  border-radius: 10px !important;
+}
+body:not(.light) .comment-form input:focus,
+body:not(.light) .comment-form textarea:focus {
+  border-color: #c7f66b !important;
+  box-shadow: 0 0 0 3px rgba(199, 246, 107, 0.15) !important;
+  outline: none !important;
+}
+body:not(.light) .comment-form button {
+  background: #c7f66b !important;
+  border: 1px solid #c7f66b !important;
+  color: #0d1007 !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+  padding: 10px 20px !important;
+}
+body:not(.light) .comment-item {
+  background: linear-gradient(135deg, #17192b 0%, #20233a 100%) !important;
+  border: 1px solid #272b45 !important;
+  border-radius: 12px !important;
+}
+body:not(.light) .comment-avatar {
+  background: #c7f66b !important;
+  color: #0d1007 !important;
+  font-weight: 800 !important;
+}
+body:not(.light) .comment-name {
+  color: #ffffff !important;
+}
+body:not(.light) .comment-date {
+  color: #7e84a0 !important;
+}
+body:not(.light) .comment-text {
+  color: #c4c9e0 !important;
+}
+
+/* ===== Floating sosial & scroll top ===== */
+body:not(.light) .social-fab,
+body:not(.light) .social-minimize {
+  background: #12141f !important;
+  border: 1px solid #242840 !important;
+  color: #c7f66b !important;
+}
+body:not(.light) .social-fab:hover,
+body:not(.light) .social-minimize:hover {
+  border-color: #c7f66b !important;
+  box-shadow: 0 0 18px rgba(199, 246, 107, 0.35) !important;
+}
+body:not(.light) .social-fab::after {
+  background: #ffb84d !important;
+}
+body:not(.light) .social-edge-handle {
+  background: #12141f !important;
+  border: 1px solid #242840 !important;
+  border-left: 0 !important;
+  color: #c7f66b !important;
+}
+body:not(.light) #scrollTopBtn {
+  background: #12141f !important;
+  border: 1px solid #242840 !important;
+  color: #c7f66b !important;
+}
+body:not(.light) #scrollTopBtn:hover {
+  border-color: #c7f66b !important;
+  box-shadow: 0 0 18px rgba(199, 246, 107, 0.35) !important;
+}
+
+/* ===== Toast ===== */
+body:not(.light) #toast {
+  background: #c7f66b !important;
+  color: #0d1007 !important;
+  font-weight: 700 !important;
+  border-radius: 999px !important;
+}
+body:not(.light) #toast i {
+  color: #0d1007 !important;
+}
+
+/* ===== Footer ===== */
+body:not(.light) .site-footer {
+  border-top: 1px solid #1c1f32 !important;
+  color: #8b90ab !important;
+}
+body:not(.light) .footer-links {
+  border-top: 1px solid #1c1f32 !important;
+}
+body:not(.light) .footer-links a:hover {
+  color: #c7f66b !important;
+}
+body:not(.light) .feature-list {
+  color: #8b90ab !important;
+}
+body:not(.light) .copyright {
+  border-top: 1px solid #1c1f32 !important;
+  color: #7e84a0 !important;
+}
+
+/* ===== Empty state / loading ===== */
+body:not(.light) .empty-state,
+body:not(.light) .loading {
+  color: #8b90ab !important;
+}
+
+/* ===== Skeleton loader ===== */
+body:not(.light) .skeleton-card {
+  background: #12141f !important;
+  border: 1px solid #1c1f32 !important;
+}
+body:not(.light) .skeleton-img,
+body:not(.light) .skeleton-text {
+  background: #17192b !important;
+  background-image: linear-gradient(to right, #17192b 0%, #242840 20%, #17192b 40%, #17192b 100%) !important;
+}
+
+/* ===== Halaman statis (about, terms, dll) ===== */
+body:not(.light) .text-panel,
+body:not(.light) .form-panel,
+body:not(.light) .detail-panel {
+  background: linear-gradient(135deg, #17192b 0%, #20233a 100%) !important;
+  border: 1px solid #272b45 !important;
+  border-radius: 16px !important;
+  color: #e8eaf6 !important;
+}
+body:not(.light) .page-title {
+  color: #ffffff !important;
+}
+body:not(.light) .text-panel a {
+  color: #c7f66b !important;
+}
+
+/* ===== Age gate (18+) ===== */
+body:not(.light) .age-gate-box {
+  background: #121421 !important;
+  border: 1px solid #272b45 !important;
+  color: #e8eaf6 !important;
+}
+body:not(.light) .age-gate-box h2 {
+  color: #ffffff !important;
+}
+body:not(.light) .age-gate-icon {
+  background: #17192b !important;
+  border: 1px solid #2a2e47 !important;
+  color: #c7f66b !important;
+}
+body:not(.light) .age-gate-actions .primary-btn {
+  background: #c7f66b !important;
+  border-color: #c7f66b !important;
+  color: #0d1007 !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+}
+body:not(.light) .age-gate-actions .secondary-btn {
+  background: #141726 !important;
+  border: 1px solid #2a2e47 !important;
+  color: #e8eaf6 !important;
+  border-radius: 999px !important;
+}

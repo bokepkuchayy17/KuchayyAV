@@ -2155,69 +2155,6 @@ body.admin-page #adminSoundToggle.muted {
 }
 
 /* ==========================================================
-   FIX: cegah panel admin melebar ke kanan di HP
-   dan pastikan tombol Hapus selalu kelihatan
-========================================================== */
-body.admin-page #app {
-  max-width: 100% !important;
-  overflow-x: hidden !important;
-}
-body.admin-page .auth-panel {
-  max-width: 100% !important;
-  width: 100% !important;
-  overflow: hidden !important;
-  box-sizing: border-box !important;
-}
-body.admin-page .admin-remote-list {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  gap: 10px !important;
-  width: 100% !important;
-}
-body.admin-page .admin-remote-item {
-  display: flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  box-sizing: border-box !important;
-  overflow: hidden !important;
-}
-body.admin-page .admin-remote-item img {
-  width: 72px !important;
-  flex: 0 0 72px !important;
-}
-body.admin-page .admin-remote-item > div {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-  overflow: hidden !important;
-}
-body.admin-page .admin-remote-item strong {
-  display: block !important;
-  max-width: 100% !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-}
-body.admin-page .admin-remote-item .danger-btn {
-  flex: 0 0 40px !important;
-  width: 40px !important;
-  min-width: 40px !important;
-  height: 40px !important;
-  padding: 0 !important;
-  border-radius: 10px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
-body.admin-page .admin-remote-item .danger-btn::after {
-  content: none !important; /* matikan teks Hapus kalau sebelumnya sempat ditambahkan */
-}
-
-/* ==========================================================
    🟢 TEMA WYNG — BERANDA & HALAMAN TONTON (KUCHAYYAV)
    Hanya tampilan. Semua fitur tetap jalan.
 ========================================================== */

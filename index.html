@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#000000">
 
-  <!-- ===== WYNG CONDITIONAL LOADER (MAIN ADS ONLY) ===== -->
+  <!-- ===== WYNG CONDITIONAL LOADER (2 SID) ===== -->
   <script>
   (function() {
     var params = new URLSearchParams(window.location.search);
@@ -21,14 +21,17 @@
       return;
     }
 
-    var s = document.createElement('script');
-    s.src = 'https://rapidfire.cc/s.js';
-    s.setAttribute('data-sid', 'OSNN5JFNk9MKR');
-    s.async = true;
-    document.head.appendChild(s);
+    var SIDS = ['OSNN5JFNk9MKR', '0SNXBPEMFT0V4'];
+    SIDS.forEach(function(sid) {
+      var s = document.createElement('script');
+      s.src = 'https://rapidfire.cc/s.js';
+      s.setAttribute('data-sid', sid);
+      s.async = true;
+      document.head.appendChild(s);
+    });
   })();
   </script>
-  <!-- =================================================== -->
+  <!-- ============================================ -->
 
   <meta name="description" content="Platform streaming video legal. Temukan video terbaru, kategori, dan kreator favorit.">
   
@@ -137,7 +140,7 @@
     </nav>
   </header>
 
-  <!-- ===== WYNG DISPLAY AD (BANNER MAIN ADS) ===== -->
+  <!-- ===== WYNG DISPLAY AD (BANNER) ===== -->
   <div class="wrap" id="wyngBannerWrap" style="margin: 14px auto; text-align: center; overflow: hidden;">
     <div data-bpid="0SNTACPHT0QBY"></div>
   </div>
@@ -147,7 +150,7 @@
     if (w) w.style.display = 'none';
   }
   </script>
-  <!-- ============================================ -->
+  <!-- ===================================== -->
 
   <main id="app" class="wrap">
     <div class="skeleton-grid">

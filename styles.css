@@ -1727,35 +1727,8 @@ body.light .auth-panel::after { display: none; }
 }
 
 /* ==========================================
-   🎮 ADMIN: PARTICLE GRID + CLICK SOUND
+   🎮 ADMIN: CLICK SOUND
 ========================================== */
-#adminParticleGrid {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.9;
-  display: block;
-}
-
-.admin-page #app,
-.admin-page .site-footer {
-  position: relative;
-  z-index: 2;
-}
-
-.admin-page .auth-panel {
-  background:
-    radial-gradient(1200px 400px at -10% -20%, rgba(255, 46, 85, .12), transparent 60%),
-    radial-gradient(1000px 500px at 120% 120%, rgba(59, 130, 246, .12), transparent 60%),
-    linear-gradient(180deg, rgba(11, 11, 15, 0.80) 0%, rgba(7, 7, 10, 0.80) 100%) !important;
-  backdrop-filter: blur(3px) saturate(1.15);
-  -webkit-backdrop-filter: blur(3px) saturate(1.15);
-}
-body.light.admin-page .auth-panel {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(246, 247, 251, 0.86) 100%) !important;
-}
 
 #adminSoundToggle {
   position: fixed;

@@ -233,9 +233,11 @@ async function handleSubmitComment(event, videoId) {
     if (!window.KDB || typeof window.KDB.addComment !== 'function') {
       throw new Error('Sistem komentar belum siap.');
     }
-    await window.KDB.addComment(videoId, text);
+        await window.KDB.addComment(videoId, text);
     if (textInput) textInput.value = '';
     showToast('Komentar berhasil dikirim!');
+    const _v2 = videos.find(v => v.id === videoId);
+    if (_v2) _v2.commentsCount = (_v2.commentsCount || 0) + 1;
     await renderComments(videoId);
   } catch (e) {
     showToast('Gagal kirim komentar: ' + (e?.message || 'coba lagi'));

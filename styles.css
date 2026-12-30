@@ -1184,3 +1184,25 @@ body.light .brand span {
 @media (max-width: 680px) {
   #adminSoundToggle { bottom: 16px; left: 16px; width: 42px; height: 42px; font-size: 15px; }
 }
+
+/* ===== Jumlah komentar di kartu video ===== */
+.card-meta .comment-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.card-meta .comment-inline i {
+  font-size: 14px;
+  margin-right: 4px;
+}
+body:not(.light) .card-meta .comment-inline {
+  color: #8b90ab !important;
+}
+
+@media (max-width: 680px) {
+  .card-meta .comment-inline { font-size: 9px; gap: 3px; }
+  .card-meta .comment-inline i { font-size: 10.5px; margin-right: 1px; }
+  .meta-left { gap: 6px !important; }
+}

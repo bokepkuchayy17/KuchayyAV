@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kuchayy-v77';
+const CACHE_NAME = 'kuchayy-v78';
 
 const CORE_ASSETS = [
   '/',
@@ -41,6 +41,7 @@ self.addEventListener('fetch', (event) => {
   if (
     url.hostname.includes('rapidfire.cc') ||
     url.hostname.includes('wyng') ||
+    url.hostname.includes('magsrv.com') ||
     url.hostname.includes('allorigins.win') ||
     url.hostname.includes('codetabs.com') ||
     url.hostname.includes('corsproxy.io') ||
@@ -66,7 +67,7 @@ self.addEventListener('fetch', (event) => {
 
   const isCoreFile =
     event.request.headers.get('accept')?.includes('text/html') ||
-    /\.(?:js|css)(?:\?.*)?$/i.test(url.pathname) ||
+    /\.(?:js|css)(?:\?.*)?$/i.test(event.request.url) ||
     url.pathname === '/';
 
   if (isCoreFile) {

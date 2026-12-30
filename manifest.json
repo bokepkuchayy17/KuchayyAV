@@ -33,14 +33,14 @@
   ],
   "screenshots": [
     {
-      "src": "./screenshot-hp.png",
+      "src": "./screenshot-hp1.png",
       "sizes": "1080x1920",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Tampilan Beranda di HP"
     },
     {
-      "src": "./screenshot-laptop.png",
+      "src": "./screenshot-hp1.png",
       "sizes": "1920x1080",
       "type": "image/png",
       "form_factor": "wide",

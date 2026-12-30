@@ -102,6 +102,7 @@ async function loadVideos() {
         duration: data.duration || "0:00",
         views: data.views || 0,
         likes: data.likes || 0,
+        commentsCount: data.commentsCount || 0,
         category: data.category || "Lokal",
         description: data.description || "",
         embedUrl: data.embedUrl || ""
@@ -119,6 +120,7 @@ async function addVideo(data) {
   await setDoc(doc(db, "videos", id), {
     ...data,
     id,
+    commentsCount: 0,
     createdAt: serverTimestamp()
   });
   return id;
@@ -175,11 +177,26 @@ async function addComment(videoId, text) {
   };
 
   await setDoc(commentRef, payload);
+
+  // Update commentsCount di dokumen video (best-effort)
+  try {
+    await setDoc(doc(db, "videos", videoId), {
+      commentsCount: increment(1)
+    }, { merge: true });
+  } catch (e) {
+    // Diamkan jika rules tolak (misal video lokal belum ada di Firestore)
+  }
+
   return { id: commentRef.id, ...payload };
 }
 
 async function deleteComment(videoId, commentId) {
   await deleteDoc(doc(db, "videos", videoId, "comments", commentId));
+  try {
+    await setDoc(doc(db, "videos", videoId), {
+      commentsCount: increment(-1)
+    }, { merge: true });
+  } catch (e) {}
 }
 
 // ===== STATISTIK PENGUNJUNG =====

@@ -697,6 +697,14 @@ function initApp() {
   (async () => {
     await mergeRemoteVideos();
 
+    // Catat statistik pengunjung (kecuali halaman admin)
+    if (pageParam !== 'admin' && window.KDB && typeof window.KDB.trackVisit === 'function') {
+      let pageType = 'other';
+      if (!pageParam) pageType = 'home';
+      else if (pageParam === 'watch') pageType = 'watch';
+      window.KDB.trackVisit({ pageType, videoId: idParam || '' }).catch(() => {});
+    }
+
     if (pageParam === 'watch' && idParam) {
       renderWatchPage(idParam);
       if (subnav) subnav.style.display = 'none';
@@ -896,10 +904,7 @@ window.handleEmailLogin = handleEmailLogin;
 window.handleEmailRegister = handleEmailRegister;
 
 // ==========================================
-// PANEL ADMIN + FIRESTORE VIDEO (TANPA STORAGE)
-// + Upload Thumbnail via ImgBB + Trigger GitHub Actions
-// + Auto-Ambil Metadata dari Embed URL
-// + Acak Views & Likes
+// PANEL ADMIN + FIRESTORE VIDEO
 // ==========================================
 let remoteVideosLoaded = false;
 let remoteVideosLoading = null;
@@ -941,7 +946,6 @@ async function mergeRemoteVideos() {
   return remoteVideosLoading;
 }
 
-// ---------- Pengaturan Admin (disimpan di browser) ----------
 const ADMIN_SETTINGS = {
   imgbbKey: 'kuchayy_imgbb_key',
   ghToken: 'kuchayy_gh_token'
@@ -970,7 +974,6 @@ function clearAdminMsg() {
   if (el) el.classList.remove('show');
 }
 
-// ---------- Acak Views & Likes dengan logika aman ----------
 window.handleRandomMetrics = function(ev) {
   const btn = ev?.currentTarget;
   const viewsInput = document.getElementById('admViews');
@@ -987,7 +990,6 @@ window.handleRandomMetrics = function(ev) {
   }
 
   const views = Math.floor(Math.random() * (MAX_VIEWS - MIN_VIEWS + 1)) + MIN_VIEWS;
-
   const maxAllowedLikes = Math.min(MAX_LIKES_LIMIT, Math.floor(views * 0.75));
   const safeMaxLikes = Math.max(MIN_LIKES, maxAllowedLikes);
   const likes = Math.floor(Math.random() * (safeMaxLikes - MIN_LIKES + 1)) + MIN_LIKES;
@@ -1185,7 +1187,6 @@ window.handleAutoFetchMeta = async function(ev) {
   }
 };
 
-// ---------- Upload Thumbnail ke ImgBB ----------
 window.handleUploadThumb = async function(ev) {
   const btn = ev?.currentTarget;
   const fileInput = document.getElementById('admThumbFile');
@@ -1236,7 +1237,6 @@ window.handleUploadThumb = async function(ev) {
   }
 };
 
-// ---------- Trigger GitHub Actions (Share & Sitemap) ----------
 async function triggerShareWorkflow() {
   const token = getAdminSetting(ADMIN_SETTINGS.ghToken);
   if (!token) throw new Error('GitHub Token belum diisi');
@@ -1293,7 +1293,7 @@ window.handleTriggerShare = async function(ev) {
   }
 };
 
-// ---------- Panel Admin ----------
+// ---------- Panel Admin Baru ----------
 function renderAdminPage(userArg) {
   const subnav = document.getElementById('subnav');
   if (subnav) subnav.style.display = 'none';
@@ -1327,161 +1327,370 @@ function renderAdminPage(userArg) {
   const adsDisabled = getAdminSetting('kuchayy_disable_ads') === '1';
 
   appContainer.innerHTML = `
-    <div class="auth-panel" style="max-width:620px">
-      <h1><i class="fa-solid fa-circle-plus"></i> Tambah Video Baru</h1>
+    <div class="adm-layout">
+      <aside class="adm-sidebar">
+        <button type="button" class="adm-side-btn active" data-adm-view="stats" title="Statistik Pengunjung">
+          <i class="fa-solid fa-chart-line"></i><span>Statistik</span>
+        </button>
+        <button type="button" class="adm-side-btn" data-adm-view="videos" title="Daftar Video">
+          <i class="fa-solid fa-video"></i><span>Video</span>
+        </button>
+      </aside>
 
-      <div class="adm-ads-control-box" style="margin-bottom:16px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--soft)">
-        <div style="font-weight:600; font-size:13px; margin-bottom:6px">
-          <i class="fa-solid fa-bullhorn"></i> Kontrol Iklan di Browser Ini (Admin)
-        </div>
-        <div style="font-size:12px; color:var(--muted); margin-bottom:10px">
-          Status: <strong>${adsDisabled ? 'IKLAN DIMATIKAN' : 'IKLAN AKTIF'}</strong>.
-          Halaman Admin/Login/Profil selalu bebas iklan. Klik tombol di bawah jika ingin mematikan iklan juga saat membuka Beranda / halaman nonton di browser ini.
-        </div>
-        ${
-          adsDisabled
-            ? `<button type="button" class="secondary-btn" onclick="setAdsDisabled(false)">
-                 <i class="fa-solid fa-toggle-off"></i> Aktifkan Iklan Lagi di Browser Ini
-               </button>`
-            : `<button type="button" class="secondary-btn" onclick="setAdsDisabled(true)">
-                 <i class="fa-solid fa-ban"></i> Matikan Iklan di Browser Ini
-               </button>`
-        }
-      </div>
-
-      <details style="margin-bottom:16px; border:1px solid var(--line); border-radius:8px; padding:10px; background:var(--soft)">
-        <summary style="cursor:pointer; font-weight:600; font-size:13px">⚙️ Pengaturan Admin (ImgBB &amp; GitHub Token)</summary>
-
-        <div class="auth-field" style="margin-top:10px">
-          <label>API Key ImgBB (untuk upload thumbnail)</label>
-          <input id="admImgbbKey" type="text" placeholder="Tempel API Key ImgBB" value="${escapeHtml(imgbbKey)}">
-        </div>
-
-        <div class="auth-field">
-          <label>GitHub Token (Actions: Read and write)</label>
-          <input id="admGhToken" type="password" placeholder="github_pat_..." value="${escapeHtml(ghToken)}">
-        </div>
-
-        <button type="button" class="secondary-btn" onclick="saveAdminSettings()">Simpan Pengaturan (browser ini)</button>
-        <div style="font-size:11px;color:var(--muted);margin-top:6px">Disimpan di localStorage browser Anda. Jangan pakai di perangkat publik.</div>
-      </details>
-
-      <div id="adminMsg" class="auth-error"></div>
-
-      <form id="adminVideoForm" onsubmit="handleAdminAddVideo(event)">
-        <div class="auth-field">
-          <label>Judul Video *</label>
-          <input id="admTitle" type="text" required maxlength="120">
-        </div>
-
-        <div class="auth-field">
-          <label>Kategori *</label>
-          <input id="admCategory" type="text" value="Lokal" required maxlength="40">
-        </div>
-
-        <div class="auth-field">
-          <label>Durasi *</label>
-          <input id="admDuration" type="text" placeholder="4:05" required>
-        </div>
-
-        <div class="auth-field">
-          <label>Embed URL *</label>
-          <div style="display:flex; gap:8px; flex-wrap:wrap">
-            <input id="admEmbedUrl" type="url" placeholder="https://tv1.indoav.app/e/xxxxx" required
-              style="flex:1; min-width:180px"
-              onchange="handleAutoFetchMeta()"
-              onpaste="setTimeout(() => handleAutoFetchMeta(), 150)">
-            <button type="button" id="admFetchBtn" class="secondary-btn" onclick="handleAutoFetchMeta(event)">
-              <i class="fa-solid fa-wand-magic-sparkles"></i> Ambil Metadata
-            </button>
+      <div class="adm-main">
+        <section id="admStatsView" class="adm-view">
+          <div class="auth-panel">
+            <h1><i class="fa-solid fa-chart-line"></i> Statistik Pengunjung</h1>
+            <div id="adminStatsContent"><p class="muted">Memuat statistik...</p></div>
           </div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px">Tempel link embed → sistem otomatis mencoba mengambil judul, thumbnail, dan durasi.</div>
-        </div>
+        </section>
 
-        <div class="auth-field">
-          <label>Thumbnail URL *</label>
-          <input id="admThumbUrl" type="text" placeholder="/thumbs/vid-80.jpg atau https://..." required>
+        <section id="admVideosView" class="adm-view" style="display:none">
+          <div class="auth-panel">
+            <h1><i class="fa-solid fa-video"></i> Semua Video <span id="adminTotalVideoBadge" class="adm-total-badge">0</span></h1>
 
-          <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; align-items:center">
-            <input id="admThumbFile" type="file" accept="image/*" style="flex:1; min-width:180px">
-            <button type="button" class="secondary-btn" onclick="handleUploadThumb(event)">
-              <i class="fa-solid fa-cloud-arrow-up"></i> Upload ke ImgBB
-            </button>
-          </div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px">Upload gambar → URL otomatis terisi. Bisa juga tempel URL atau path /thumbs/...</div>
-        </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+              <button type="button" class="primary-btn" id="admToggleFormBtn">
+                <i class="fa-solid fa-plus"></i> Tambah Video Baru
+              </button>
+              <button type="button" class="secondary-btn" onclick="loadAdminVideoList()">
+                <i class="fa-solid fa-rotate"></i> Muat Ulang
+              </button>
+            </div>
 
-        <div class="auth-field">
-          <label>Jumlah Tayangan (612 – 98.679)</label>
-          <div style="display:flex; gap:8px">
-            <input id="admViews" type="number" min="0" value="0" style="flex:1">
-            <button type="button" class="secondary-btn" onclick="handleRandomMetrics(event)" title="Acak Views & Likes">
-              <i class="fa-solid fa-shuffle"></i> Acak
-            </button>
-          </div>
-        </div>
+            <div id="adminVideoFormWrap" style="display:none">
+              <div class="adm-ads-control-box" style="margin-bottom:16px">
+                <div style="font-weight:600; font-size:13px; margin-bottom:6px">
+                  <i class="fa-solid fa-bullhorn"></i> Kontrol Iklan di Browser Ini (Admin)
+                </div>
+                <div style="font-size:12px; color:var(--muted); margin-bottom:10px">
+                  Status: <strong>${adsDisabled ? 'IKLAN DIMATIKAN' : 'IKLAN AKTIF'}</strong>.
+                  Halaman Admin/Login/Profil selalu bebas iklan. Klik tombol di bawah jika ingin mematikan iklan juga saat membuka Beranda / halaman nonton di browser ini.
+                </div>
+                ${
+                  adsDisabled
+                    ? `<button type="button" class="secondary-btn" onclick="setAdsDisabled(false)">
+                         <i class="fa-solid fa-toggle-off"></i> Aktifkan Iklan Lagi di Browser Ini
+                       </button>`
+                    : `<button type="button" class="secondary-btn" onclick="setAdsDisabled(true)">
+                         <i class="fa-solid fa-ban"></i> Matikan Iklan di Browser Ini
+                       </button>`
+                }
+              </div>
 
-        <div class="auth-field">
-          <label>Jumlah Suka (278 – 76.526)</label>
-          <div style="display:flex; gap:8px">
-            <input id="admLikes" type="number" min="0" value="0" style="flex:1">
-            <button type="button" class="secondary-btn" onclick="handleRandomMetrics(event)" title="Acak Views & Likes">
-              <i class="fa-solid fa-shuffle"></i> Acak
-            </button>
-          </div>
-        </div>
+              <details style="margin-bottom:16px">
+                <summary>⚙️ Pengaturan Admin (ImgBB &amp; GitHub Token)</summary>
+                <div class="auth-field" style="margin-top:10px">
+                  <label>API Key ImgBB (untuk upload thumbnail)</label>
+                  <input id="admImgbbKey" type="text" placeholder="Tempel API Key ImgBB" value="${escapeHtml(imgbbKey)}">
+                </div>
+                <div class="auth-field">
+                  <label>GitHub Token (Actions: Read and write)</label>
+                  <input id="admGhToken" type="password" placeholder="github_pat_..." value="${escapeHtml(ghToken)}">
+                </div>
+                <button type="button" class="secondary-btn" onclick="saveAdminSettings()">Simpan Pengaturan (browser ini)</button>
+                <div style="font-size:11px;color:var(--muted);margin-top:6px">Disimpan di localStorage browser Anda. Jangan pakai di perangkat publik.</div>
+              </details>
+
+              <div id="adminMsg" class="auth-error"></div>
+
+              <form id="adminVideoForm" onsubmit="handleAdminAddVideo(event)">
+                <div class="auth-field">
+                  <label>Judul Video *</label>
+                  <input id="admTitle" type="text" required maxlength="120">
+                </div>
+                <div class="auth-field">
+                  <label>Kategori *</label>
+                  <input id="admCategory" type="text" value="Lokal" required maxlength="40">
+                </div>
+                <div class="auth-field">
+                  <label>Durasi *</label>
+                  <input id="admDuration" type="text" placeholder="4:05" required>
+                </div>
+                <div class="auth-field">
+                  <label>Embed URL *</label>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap">
+                    <input id="admEmbedUrl" type="url" placeholder="https://tv1.indoav.app/e/xxxxx" required
+                      style="flex:1; min-width:180px"
+                      onchange="handleAutoFetchMeta()"
+                      onpaste="setTimeout(() => handleAutoFetchMeta(), 150)">
+                    <button type="button" id="admFetchBtn" class="secondary-btn" onclick="handleAutoFetchMeta(event)">
+                      <i class="fa-solid fa-wand-magic-sparkles"></i> Ambil Metadata
+                    </button>
+                  </div>
+                  <div style="font-size:11px;color:var(--muted);margin-top:4px">Tempel link embed → sistem otomatis mencoba mengambil judul, thumbnail, dan durasi.</div>
+                </div>
 
                 <div class="auth-field">
-          <label>Deskripsi / Tag (pisahkan dengan koma)</label>
-          <textarea id="admDesc" style="min-height:70px" placeholder="abg, viral, terbaru">abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmax,</textarea>
+                  <label>Thumbnail URL *</label>
+                  <input id="admThumbUrl" type="text" placeholder="/thumbs/vid-80.jpg atau https://..." required>
+                  <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+                    <input id="admThumbFile" type="file" accept="image/*" style="flex:1; min-width:180px">
+                    <button type="button" class="secondary-btn" onclick="handleUploadThumb(event)">
+                      <i class="fa-solid fa-cloud-arrow-up"></i> Upload ke ImgBB
+                    </button>
+                  </div>
+                  <div style="font-size:11px;color:var(--muted);margin-top:4px">Upload gambar → URL otomatis terisi. Bisa juga tempel URL atau path /thumbs/...</div>
+                </div>
+
+                <div class="auth-field">
+                  <label>Jumlah Tayangan (612 – 98.679)</label>
+                  <div style="display:flex; gap:8px">
+                    <input id="admViews" type="number" min="0" value="0" style="flex:1">
+                    <button type="button" class="secondary-btn" onclick="handleRandomMetrics(event)" title="Acak Views & Likes">
+                      <i class="fa-solid fa-shuffle"></i> Acak
+                    </button>
+                  </div>
+                </div>
+
+                <div class="auth-field">
+                  <label>Jumlah Suka (278 – 76.526)</label>
+                  <div style="display:flex; gap:8px">
+                    <input id="admLikes" type="number" min="0" value="0" style="flex:1">
+                    <button type="button" class="secondary-btn" onclick="handleRandomMetrics(event)" title="Acak Views & Likes">
+                      <i class="fa-solid fa-shuffle"></i> Acak
+                    </button>
+                  </div>
+                </div>
+
+                <div class="auth-field">
+                  <label>Deskripsi / Tag (pisahkan dengan koma)</label>
+                  <textarea id="admDesc" style="min-height:70px" placeholder="abg, viral, terbaru">abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmax,</textarea>
+                </div>
+
+                <button type="submit" id="admSubmitBtn" class="primary-btn" style="width:100%">
+                  <i class="fa-solid fa-upload"></i> Simpan Video
+                </button>
+              </form>
+
+              <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap">
+                <button type="button" class="secondary-btn" onclick="handleTriggerShare(event)">
+                  <i class="fa-solid fa-rotate"></i> Update Share &amp; Sitemap
+                </button>
+              </div>
+            </div>
+
+            <div id="adminVideoListWrap" style="margin-top:18px">
+              <p class="muted">Memuat daftar video...</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>`;
+
+  document.querySelectorAll('.adm-side-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const view = btn.dataset.admView;
+      document.querySelectorAll('.adm-side-btn').forEach(b => b.classList.toggle('active', b === btn));
+      const statsView = document.getElementById('admStatsView');
+      const videosView = document.getElementById('admVideosView');
+      if (view === 'stats') {
+        statsView.style.display = '';
+        videosView.style.display = 'none';
+        loadAdminStats();
+      } else {
+        statsView.style.display = 'none';
+        videosView.style.display = '';
+        loadAdminVideoList();
+      }
+    });
+  });
+
+  const toggleBtn = document.getElementById('admToggleFormBtn');
+  const formWrap = document.getElementById('adminVideoFormWrap');
+  if (toggleBtn && formWrap) {
+    toggleBtn.addEventListener('click', () => {
+      const isHidden = formWrap.style.display === 'none' || !formWrap.style.display;
+      formWrap.style.display = isHidden ? '' : 'none';
+      toggleBtn.innerHTML = isHidden
+        ? '<i class="fa-solid fa-minus"></i> Tutup Form'
+        : '<i class="fa-solid fa-plus"></i> Tambah Video Baru';
+    });
+  }
+
+  loadAdminStats();
+  loadAdminVideoList();
+}
+
+async function loadAdminStats() {
+  const box = document.getElementById('adminStatsContent');
+  if (!box) return;
+
+  if (!window.KDB || typeof window.KDB.loadStats !== 'function') {
+    box.innerHTML = '<p class="muted">Statistik belum siap.</p>';
+    return;
+  }
+
+  box.innerHTML = '<p class="muted">Memuat statistik...</p>';
+
+  const stats = await window.KDB.loadStats();
+  const total = stats.total || {};
+  const today = stats.today || { views: 0, uniques: 0 };
+  const daily = stats.daily || [];
+
+  const topVideos = [...videos]
+    .sort((a, b) => (b.views || 0) - (a.views || 0))
+    .slice(0, 5);
+
+  const last7 = daily.slice(-7);
+  const maxViews = Math.max(1, ...last7.map(d => d.views || 0));
+
+  let chartHTML = '<div class="adm-chart-wrap">';
+  if (last7.length === 0) {
+    chartHTML += '<p class="muted" style="font-size:11px;margin:auto">Belum ada data harian.</p>';
+  } else {
+    last7.forEach(d => {
+      const v = d.views || 0;
+      const h = v > 0 ? Math.max(6, Math.round((v / maxViews) * 82)) : 2;
+      const label = (d.date || '').slice(5).replace('-', '/');
+      chartHTML += `
+        <div class="adm-chart-col">
+          <div class="adm-chart-val">${formatNumber(v)}</div>
+          <div class="adm-chart-bar ${v === 0 ? 'zero' : ''}" style="height:${h}px"></div>
+          <div class="adm-chart-day">${escapeHtml(label)}</div>
+        </div>`;
+    });
+  }
+  chartHTML += '</div>';
+
+  const devMobile = total.mobile || 0;
+  const devDesktop = total.desktop || 0;
+  const devTablet = total.tablet || 0;
+  const devTotal = Math.max(1, devMobile + devDesktop + devTablet);
+  const pct = (n) => Math.round((n / devTotal) * 100);
+
+  const devicesHTML = `
+    <div class="adm-device-list">
+      <div class="adm-device-row">
+        <span>📱 Mobile</span>
+        <div class="adm-device-bar-bg"><div class="adm-device-bar-fill" style="width:${pct(devMobile)}%"></div></div>
+        <span class="adm-device-count">${pct(devMobile)}%</span>
+      </div>
+      <div class="adm-device-row">
+        <span>💻 Desktop</span>
+        <div class="adm-device-bar-bg"><div class="adm-device-bar-fill blue" style="width:${pct(devDesktop)}%"></div></div>
+        <span class="adm-device-count">${pct(devDesktop)}%</span>
+      </div>
+      <div class="adm-device-row">
+        <span>📟 Tablet</span>
+        <div class="adm-device-bar-bg"><div class="adm-device-bar-fill amber" style="width:${pct(devTablet)}%"></div></div>
+        <span class="adm-device-count">${pct(devTablet)}%</span>
+      </div>
+    </div>`;
+
+  const topHTML = topVideos.map(v => `
+    <div class="adm-top-item">
+      <img src="${escapeHtml(v.thumbnail)}" alt="" onerror="this.style.display='none'">
+      <div class="adm-top-info">
+        <div class="adm-top-title">${escapeHtml(v.title)}</div>
+        <div class="adm-top-meta">
+          <i class="fa-regular fa-eye"></i> ${formatNumber(v.views || 0)} tayangan •
+          <i class="fa-regular fa-heart"></i> ${formatNumber(v.likes || 0)}
         </div>
+      </div>
+    </div>
+  `).join('') || '<p class="muted" style="font-size:11px">Belum ada video.</p>';
 
-        <button type="submit" id="admSubmitBtn" class="primary-btn" style="width:100%">
-          <i class="fa-solid fa-upload"></i> Simpan Video
-        </button>
-      </form>
-
-      <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap">
-        <button type="button" class="secondary-btn" onclick="handleTriggerShare(event)">
-          <i class="fa-solid fa-rotate"></i> Update Share &amp; Sitemap
-        </button>
+  box.innerHTML = `
+    <div class="adm-stats-grid">
+      <div class="adm-stat-card">
+        <div class="adm-stat-label">Total Kunjungan</div>
+        <div class="adm-stat-value lime">${formatNumber(total.views || 0)}</div>
+        <div class="adm-stat-sub">${formatNumber(total.watchViews || 0)} buka video • ${formatNumber(total.homeViews || 0)} beranda</div>
+      </div>
+      <div class="adm-stat-card">
+        <div class="adm-stat-label">Pengunjung Unik</div>
+        <div class="adm-stat-value">${formatNumber(total.uniques || 0)}</div>
+        <div class="adm-stat-sub">Berdasarkan browser</div>
+      </div>
+      <div class="adm-stat-card">
+        <div class="adm-stat-label">Hari Ini (WIB)</div>
+        <div class="adm-stat-value">${formatNumber(today.views || 0)}</div>
+        <div class="adm-stat-sub">${formatNumber(today.uniques || 0)} unik</div>
+      </div>
+      <div class="adm-stat-card">
+        <div class="adm-stat-label">7 Hari Terakhir</div>
+        <div class="adm-stat-value">${formatNumber(stats.views7d || 0)}</div>
+        <div class="adm-stat-sub">${formatNumber(stats.uniques7d || 0)} unik</div>
       </div>
     </div>
 
-    <div class="auth-panel" style="max-width:620px;margin-top:20px">
-      <h1><i class="fa-solid fa-list"></i> Video dari Firestore</h1>
-      <div id="adminRemoteList"><p class="muted">Memuat...</p></div>
-    </div>`;
+    <div class="adm-stats-section-title">
+      <span>Grafik 7 Hari Terakhir</span>
+      <span class="small">WIB / Asia/Jakarta</span>
+    </div>
+    ${chartHTML}
 
-  loadAdminRemoteList();
+    <div class="adm-stats-section-title"><span>Perangkat Pengunjung</span></div>
+    ${devicesHTML}
+
+    <div class="adm-stats-section-title"><span>Top 5 Video Terpopuler</span></div>
+    <div class="adm-top-list">${topHTML}</div>
+  `;
 }
 
-async function loadAdminRemoteList() {
-  const box = document.getElementById('adminRemoteList');
+async function loadAdminVideoList() {
+  const box = document.getElementById('adminVideoListWrap');
   if (!box) return;
-  if (!window.KDB) {
-    box.innerHTML = '<p class="muted">Firestore belum siap.</p>';
+
+  box.innerHTML = '<p class="muted">Memuat daftar video...</p>';
+
+  let remote = [];
+  try {
+    if (window.KDB) remote = await window.KDB.loadVideos();
+  } catch (e) {
+    console.warn('Gagal memuat video Firestore:', e);
+  }
+
+  if (remote && remote.length) {
+    const existingIds = new Set(videos.map(v => v.id));
+    remote.forEach(rv => {
+      if (!existingIds.has(rv.id)) {
+        videos.unshift(rv);
+        existingIds.add(rv.id);
+      }
+    });
+  }
+
+  const remoteIds = new Set((remote || []).map(v => v.id));
+  const localVideos = videos.filter(v => !remoteIds.has(v.id));
+  const all = [...remote, ...localVideos];
+  all.sort((a, b) => parseInt(String(b.id).replace('vid-', ''), 10) - parseInt(String(a.id).replace('vid-', ''), 10));
+
+  const badge = document.getElementById('adminTotalVideoBadge');
+  if (badge) badge.textContent = all.length;
+
+  if (!all.length) {
+    box.innerHTML = '<p class="muted">Belum ada video.</p>';
     return;
   }
-  const list = await window.KDB.loadVideos();
-  if (!list.length) {
-    box.innerHTML = '<p class="muted">Belum ada video yang ditambahkan lewat panel.</p>';
-    return;
-  }
-  box.innerHTML = `<div class="admin-remote-list">` + list.map(v => `
+
+  box.innerHTML = `<div class="admin-remote-list">` + all.map(v => {
+    const isRemote = remoteIds.has(v.id);
+    return `
     <div class="admin-remote-item">
-      <img src="${escapeHtml(v.thumbnail)}" alt="">
+      <img src="${escapeHtml(v.thumbnail)}" alt="" onerror="this.style.display='none'">
       <div>
         <strong>${escapeHtml(v.title)}</strong>
         <span>${escapeHtml(v.id)} • ${escapeHtml(v.duration)} • ${escapeHtml(v.category)}</span><br>
-        <span><i class="fa-regular fa-eye"></i> ${formatNumber(v.views || 0)} tayangan • <i class="fa-solid fa-heart"></i> ${formatNumber(v.likes || 0)} suka</span>
+        <div class="admin-remote-meta">
+          <span class="adm-chip adm-chip-views"><i class="fa-solid fa-eye"></i> ${formatNumber(v.views || 0)}</span>
+          <span class="adm-chip adm-chip-likes"><i class="fa-solid fa-heart"></i> ${formatNumber(v.likes || 0)}</span>
+          ${isRemote
+            ? `<span class="adm-chip adm-chip-firestore">Firestore</span>`
+            : `<span class="adm-chip adm-chip-local">Lokal</span>`}
+        </div>
       </div>
-      <button class="danger-btn" onclick="handleAdminDeleteVideo('${escapeHtml(v.id)}')" title="Hapus">
-        <i class="fa-solid fa-trash"></i>
-      </button>
+      ${isRemote
+        ? `<button class="danger-btn" onclick="handleAdminDeleteVideo('${escapeHtml(v.id)}')" title="Hapus">
+             <i class="fa-solid fa-trash"></i>
+           </button>`
+        : `<span class="adm-local-lock" title="Video lokal bawaan"><i class="fa-solid fa-lock"></i></span>`}
     </div>
-  `).join('') + `</div>`;
+    `;
+  }).join('') + `</div>`;
 }
+window.loadAdminVideoList = loadAdminVideoList;
 
 function showAdminMsg(msg) {
   const el = document.getElementById('adminMsg');
@@ -1552,7 +1761,7 @@ async function handleAdminDeleteVideo(videoId) {
     await window.KDB.deleteVideo(videoId);
     videos = videos.filter(v => v.id !== videoId);
     showToast('Video dihapus.');
-    loadAdminRemoteList();
+    loadAdminVideoList();
 
     if (getAdminSetting(ADMIN_SETTINGS.ghToken)) {
       triggerShareWorkflow().catch(err => console.warn('Auto trigger share gagal:', err));
@@ -1566,7 +1775,7 @@ window.handleAdminAddVideo = handleAdminAddVideo;
 window.handleAdminDeleteVideo = handleAdminDeleteVideo;
 
 // ==========================================
-// FITUR: POPUP VERIFIKASI USIA 18+ (SEKALI SAJA)
+// FITUR: POPUP VERIFIKASI USIA 18+
 // ==========================================
 function initAgeGate() {
   const gate = document.getElementById('ageGate');
@@ -1641,7 +1850,7 @@ if (document.readyState === 'loading') {
 }
 
 // ==========================================
-// KONTROL IKLAN WYNG UNTUK ADMIN (AUTO-INJECT + ANTI-DUPLIKAT)
+// KONTROL IKLAN WYNG UNTUK ADMIN
 // ==========================================
 window.setAdsDisabled = function(disabled) {
   try {
@@ -1703,7 +1912,6 @@ window.setAdsDisabled = function(disabled) {
 
     const box = document.createElement('div');
     box.className = 'adm-ads-control-box';
-    box.style.cssText = 'margin-bottom:16px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--soft);';
     box.innerHTML = `
       <div style="font-weight:600; font-size:13px; margin-bottom:6px">
         <i class="fa-solid fa-bullhorn"></i> ${TITLE_TEXT}
@@ -1741,7 +1949,7 @@ window.setAdsDisabled = function(disabled) {
 })();
 
 // ==========================================
-// 🖤 ENHANCER ADMIN PANEL "GANTENG"
+// ENHANCER ADMIN PANEL
 // ==========================================
 (function initAdminUIEnhancer() {
   const params = new URLSearchParams(window.location.search);
@@ -1778,10 +1986,7 @@ window.setAdsDisabled = function(disabled) {
   }
 
   function enhanceAdBox() {
-    document.querySelectorAll('div').forEach(box => {
-      if (!box.textContent || !box.textContent.includes('Kontrol Iklan di Browser Ini')) return;
-      if (!box.querySelector('button')) return;
-      box.classList.add('adm-ads-control-box');
+    document.querySelectorAll('.adm-ads-control-box').forEach(box => {
       const statusEl = box.querySelector('strong');
       if (statusEl && !statusEl.classList.contains('adm-ads-status-badge')) {
         statusEl.classList.add('adm-ads-status-badge');
@@ -1790,32 +1995,10 @@ window.setAdsDisabled = function(disabled) {
     });
   }
 
-  function enhanceRemoteList() {
-    const list = document.getElementById('adminRemoteList');
-    if (!list) return;
-    list.querySelectorAll('.admin-remote-item').forEach(item => {
-      const div = item.querySelector('div');
-      if (!div || div.querySelector('.admin-remote-meta')) return;
-      const spans = Array.from(div.querySelectorAll('span'));
-      const metaLine = spans.find(s => /tayangan|suka/i.test(s.textContent || ''));
-      if (!metaLine) return;
-      const viewsM = metaLine.textContent.match(/([\d.,]+)\s*tayangan/i);
-      const likesM = metaLine.textContent.match(/([\d.,]+)\s*suka/i);
-      const chips = document.createElement('div');
-      chips.className = 'admin-remote-meta';
-      chips.innerHTML = `
-        ${viewsM ? `<span class="adm-chip adm-chip-views"><i class="fa-solid fa-eye"></i> ${viewsM[1]}</span>` : ''}
-        ${likesM ? `<span class="adm-chip adm-chip-likes"><i class="fa-solid fa-heart"></i> ${likesM[1]}</span>` : ''}
-      `;
-      metaLine.replaceWith(chips);
-    });
-  }
-
   function runAll() {
     enhanceLabels();
     enhanceButtons();
     enhanceAdBox();
-    enhanceRemoteList();
   }
 
   runAll();
@@ -1828,7 +2011,7 @@ window.setAdsDisabled = function(disabled) {
 })();
 
 // ==========================================
-// 🎮 ADMIN: PARTICLE GRID + CLICK SOUND
+// ADMIN: CLICK SOUND
 // ==========================================
 (function initAdminParticlesAndSound() {
   const params = new URLSearchParams(window.location.search);
@@ -1836,135 +2019,6 @@ window.setAdsDisabled = function(disabled) {
   if (page !== 'admin') return;
 
   document.body.classList.add('admin-page');
-
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (!prefersReduced) {
-    const canvas = document.createElement('canvas');
-    canvas.id = 'adminParticleGrid';
-    document.body.appendChild(canvas);
-
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    let animId = null;
-    let mouse = { x: -9999, y: -9999 };
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const W = window.innerWidth;
-      const H = window.innerHeight;
-      canvas.width = W * dpr;
-      canvas.height = H * dpr;
-      canvas.style.width = W + 'px';
-      canvas.style.height = H + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initParticles();
-    };
-
-    const initParticles = () => {
-      particles = [];
-      const area = window.innerWidth * window.innerHeight;
-      const count = Math.min(70, Math.max(20, Math.floor(area / 30000)));
-      for (let i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * window.innerWidth,
-          y: Math.random() * window.innerHeight,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: (Math.random() - 0.5) * 0.4,
-          r: Math.random() * 1.6 + 0.8,
-          alt: Math.random() > 0.6
-        });
-      }
-    };
-
-    const draw = () => {
-      const W = window.innerWidth;
-      const H = window.innerHeight;
-      ctx.clearRect(0, 0, W, H);
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > W) p.vx *= -1;
-        if (p.y < 0 || p.y > H) p.vy *= -1;
-
-        const dx = p.x - mouse.x;
-        const dy = p.y - mouse.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 130 && dist > 0.1) {
-          const force = (130 - dist) / 130;
-          p.x += (dx / dist) * force * 1.7;
-          p.y += (dy / dist) * force * 1.7;
-        }
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.alt ? 'rgba(139, 92, 246, 0.65)' : 'rgba(255, 46, 85, 0.6)';
-        ctx.fill();
-
-        if (p.alt) {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(139, 92, 246, 0.09)';
-          ctx.fill();
-        }
-      }
-
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const d = Math.hypot(dx, dy);
-          if (d < 140) {
-            const opacity = (1 - d / 140) * 0.32;
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = 'rgba(139, 92, 246, ' + opacity + ')';
-            ctx.lineWidth = 0.6;
-            ctx.stroke();
-          }
-        }
-      }
-
-      for (let i = 0; i < particles.length; i++) {
-        const dx = particles[i].x - mouse.x;
-        const dy = particles[i].y - mouse.y;
-        const d = Math.hypot(dx, dy);
-        if (d < 160 && d > 0.1) {
-          const opacity = (1 - d / 160) * 0.45;
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = 'rgba(34, 211, 238, ' + opacity + ')';
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
-        }
-      }
-
-      animId = requestAnimationFrame(draw);
-    };
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        if (animId) { cancelAnimationFrame(animId); animId = null; }
-      } else if (!animId) {
-        draw();
-      }
-    });
-
-    window.addEventListener('resize', resize);
-    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-    window.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
-    window.addEventListener('touchmove', e => {
-      if (e.touches[0]) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }
-    }, { passive: true });
-    window.addEventListener('touchend', () => { mouse.x = -9999; mouse.y = -9999; });
-
-    resize();
-    draw();
-  }
 
   const SOUND_KEY = 'kuchayy_admin_sound';
   let soundEnabled = true;

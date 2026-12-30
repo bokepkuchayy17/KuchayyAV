@@ -1,7 +1,4 @@
-// ==========================================
-// SERVICE WORKER — KuchayyAV (v23)
-// ==========================================
-const CACHE_NAME = 'kuchayy-v69';
+const CACHE_NAME = 'kuchayy-v70';
 
 const CORE_ASSETS = [
   '/',
@@ -10,6 +7,7 @@ const CORE_ASSETS = [
   '/auth.js',
   '/styles.css',
   '/manifest.json',
+  '/favicon.png',
 ];
 
 self.addEventListener('install', (event) => {

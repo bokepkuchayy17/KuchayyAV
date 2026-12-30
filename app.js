@@ -178,6 +178,9 @@ async function renderComments(videoId) {
 
   count.textContent = comments.length;
 
+const _v = videos.find(v => v.id === videoId);
+if (_v) _v.commentsCount = comments.length;
+
   if (comments.length === 0) {
     list.innerHTML = `<p class="muted" style="text-align:center;font-size:13px;padding:20px 0"><i class="fa-regular fa-comment-dots"></i> Belum ada komentar. Jadilah yang pertama!</p>`;
     return;

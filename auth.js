@@ -1,4 +1,4 @@
-// auth.js — Auth + Firestore KuchayyAV (tanpa Storage) + Statistik + Komentar Global
+// auth.js — Auth + Firestore KuchayyAV (tanpa Storage) + Statistik + Komentar Global + Views/Likes + Edit Video
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
   getAuth, onAuthStateChanged, signInWithPopup, signInWithRedirect,
@@ -7,7 +7,8 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import {
   getFirestore, collection, doc, setDoc, getDocs, getDoc,
-  deleteDoc, query, orderBy, serverTimestamp, increment, limit
+  deleteDoc, query, orderBy, serverTimestamp, increment, limit,
+  runTransaction
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -126,6 +127,18 @@ async function addVideo(data) {
   return id;
 }
 
+async function updateVideo(videoId, data) {
+  if (!videoId) throw new Error('Video ID wajib diisi.');
+  const clean = {};
+  const allowed = ['title','thumbnail','duration','category','description','embedUrl','views','likes','commentsCount'];
+  allowed.forEach(k => {
+    if (data[k] !== undefined) clean[k] = data[k];
+  });
+  clean.updatedAt = serverTimestamp();
+  await setDoc(doc(db, 'videos', videoId), clean, { merge: true });
+  return { id: videoId, ...clean };
+}
+
 async function deleteVideo(videoId) {
   await deleteDoc(doc(db, "videos", videoId));
 }
@@ -178,14 +191,11 @@ async function addComment(videoId, text) {
 
   await setDoc(commentRef, payload);
 
-  // Update commentsCount di dokumen video (best-effort)
   try {
     await setDoc(doc(db, "videos", videoId), {
       commentsCount: increment(1)
     }, { merge: true });
-  } catch (e) {
-    // Diamkan jika rules tolak (misal video lokal belum ada di Firestore)
-  }
+  } catch (e) {}
 
   return { id: commentRef.id, ...payload };
 }
@@ -337,14 +347,131 @@ async function loadStats() {
   }
 }
 
+// ===== PERSISTENSI VIEWS & LIKES =====
+async function incrementVideoViews(videoId, videoData = {}) {
+  if (!videoId) return;
+  const ref = doc(db, 'videos', videoId);
+
+  try {
+    await runTransaction(db, async (tx) => {
+      const snap = await tx.get(ref);
+      if (snap.exists()) {
+        const cur = snap.data();
+        const newViews = (Number(cur.views) || 0) + 1;
+        tx.set(ref, { views: newViews, updatedAt: serverTimestamp() }, { merge: true });
+      } else {
+        const baseViews = Number(videoData.views) || 0;
+        tx.set(ref, {
+          id: videoId,
+          title: videoData.title || 'Tanpa Judul',
+          thumbnail: videoData.thumbnail || '',
+          duration: videoData.duration || '0:00',
+          category: videoData.category || 'Lokal',
+          description: videoData.description || '',
+          embedUrl: videoData.embedUrl || '',
+          views: baseViews + 1,
+          likes: Number(videoData.likes) || 0,
+          commentsCount: Number(videoData.commentsCount) || 0,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+      }
+    });
+  } catch (e) {
+    console.warn('incrementVideoViews gagal:', e);
+  }
+}
+
+async function toggleVideoLike(videoId, videoData = {}, nowLiked = true) {
+  const user = auth.currentUser;
+  if (!user) throw new Error('Harus login untuk menyimpan suka.');
+  const uid = user.uid;
+
+  const videoRef = doc(db, 'videos', videoId);
+  const likeRef = doc(db, 'videos', videoId, 'likes', uid);
+  const userLikeRef = doc(db, 'users', uid, 'likedVideos', videoId);
+
+  let finalLikes = Number(videoData.likes) || 0;
+  const targetLiked = !!nowLiked;
+
+  await runTransaction(db, async (tx) => {
+    const vSnap = await tx.get(videoRef);
+    const likeSnap = await tx.get(likeRef);
+    const currentlyLiked = likeSnap.exists();
+
+    if (vSnap.exists()) {
+      const curLikes = Number(vSnap.data().likes) || 0;
+      let changed = false;
+
+      if (targetLiked && !currentlyLiked) {
+        finalLikes = curLikes + 1;
+        changed = true;
+      } else if (!targetLiked && currentlyLiked) {
+        finalLikes = Math.max(0, curLikes - 1);
+        changed = true;
+      } else {
+        finalLikes = curLikes;
+      }
+
+      if (changed) {
+        tx.set(videoRef, { likes: finalLikes, updatedAt: serverTimestamp() }, { merge: true });
+      }
+    } else {
+      const baseLikes = Number(videoData.likes) || 0;
+      if (targetLiked && !currentlyLiked) finalLikes = baseLikes + 1;
+      else if (!targetLiked && currentlyLiked) finalLikes = Math.max(0, baseLikes - 1);
+      else finalLikes = baseLikes;
+
+      tx.set(videoRef, {
+        id: videoId,
+        title: videoData.title || 'Tanpa Judul',
+        thumbnail: videoData.thumbnail || '',
+        duration: videoData.duration || '0:00',
+        category: videoData.category || 'Lokal',
+        description: videoData.description || '',
+        embedUrl: videoData.embedUrl || '',
+        views: Number(videoData.views) || 0,
+        likes: finalLikes,
+        commentsCount: Number(videoData.commentsCount) || 0,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+    }
+
+    if (targetLiked && !currentlyLiked) {
+      tx.set(likeRef, { uid, createdAt: serverTimestamp() });
+      tx.set(userLikeRef, { videoId, createdAt: serverTimestamp() });
+    } else if (!targetLiked && currentlyLiked) {
+      tx.delete(likeRef);
+      tx.delete(userLikeRef);
+    }
+  });
+
+  return { ok: true, nowLiked: targetLiked, likes: finalLikes };
+}
+
+async function loadUserLikes(uid) {
+  if (!uid) return [];
+  try {
+    const snap = await getDocs(collection(db, 'users', uid, 'likedVideos'));
+    const ids = [];
+    snap.forEach(d => ids.push(d.id));
+    return ids;
+  } catch (e) {
+    console.warn('loadUserLikes gagal:', e);
+    return [];
+  }
+}
+
 window.KAuth = {
   onChange, loginGoogle, loginEmail, registerEmail, logout, getUser, isAdmin
 };
 
 window.KDB = {
-  loadVideos, addVideo, deleteVideo,
+  loadVideos, addVideo, updateVideo, deleteVideo,
   loadComments, addComment, deleteComment,
-  trackVisit, loadStats
+  trackVisit, loadStats,
+  incrementVideoViews, toggleVideoLike, loadUserLikes
 };
 
 window.dispatchEvent(new Event('k-auth-ready'));

@@ -1,4 +1,4 @@
-// auth.js — Auth + Firestore KuchayyAV (tanpa Storage)
+// auth.js — Auth + Firestore KuchayyAV (tanpa Storage) + Statistik Pengunjung
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
   getAuth, onAuthStateChanged, signInWithPopup, signInWithRedirect,
@@ -6,11 +6,10 @@ import {
   createUserWithEmailAndPassword, updateProfile, signOut
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import {
-  getFirestore, collection, doc, setDoc, getDocs,
-  deleteDoc, query, orderBy, serverTimestamp
+  getFirestore, collection, doc, setDoc, getDocs, getDoc,
+  deleteDoc, query, orderBy, serverTimestamp, increment, limit
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyAwiYbBWDDHEOwVSwVMVsDxm65VlxUghs0",
   authDomain: "kuchayyav.firebaseapp.com",
@@ -129,12 +128,150 @@ async function deleteVideo(videoId) {
   await deleteDoc(doc(db, "videos", videoId));
 }
 
+// ===== STATISTIK PENGUNJUNG =====
+function getTodayKey() {
+  try {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
+  } catch (e) {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+}
+
+function detectDevice() {
+  const ua = navigator.userAgent || '';
+  if (/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablet';
+  if (/Mobi|Android|iPhone|iPod/i.test(ua)) return 'mobile';
+  return 'desktop';
+}
+
+async function trackVisit(opts = {}) {
+  try {
+    const today = getTodayKey();
+    const device = detectDevice();
+    const pageType = opts.pageType || 'home';
+    const isWatch = pageType === 'watch';
+    const isHome = pageType === 'home';
+
+    let visitorId = '';
+    let isNewVisitor = false;
+    try {
+      visitorId = localStorage.getItem('kav_visitor_id') || '';
+      if (!visitorId) {
+        visitorId = 'v_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        localStorage.setItem('kav_visitor_id', visitorId);
+        isNewVisitor = true;
+      }
+    } catch (e) {}
+
+    let isNewToday = false;
+    try {
+      const dayFlag = 'kav_seen_' + today;
+      if (!localStorage.getItem(dayFlag)) {
+        localStorage.setItem(dayFlag, '1');
+        isNewToday = true;
+      }
+    } catch (e) {}
+
+    const dailyRef = doc(db, 'stats_daily', today);
+    const dailyData = {
+      date: today,
+      views: increment(1),
+      updatedAt: serverTimestamp()
+    };
+    if (isNewToday) dailyData.uniques = increment(1);
+    if (isHome) dailyData.homeViews = increment(1);
+    if (isWatch) dailyData.watchViews = increment(1);
+    dailyData[device] = increment(1);
+    await setDoc(dailyRef, dailyData, { merge: true });
+
+    const totalRef = doc(db, 'stats_total', 'global');
+    const totalData = {
+      views: increment(1),
+      updatedAt: serverTimestamp()
+    };
+    if (isNewVisitor) totalData.uniques = increment(1);
+    if (isHome) totalData.homeViews = increment(1);
+    if (isWatch) totalData.watchViews = increment(1);
+    totalData[device] = increment(1);
+    await setDoc(totalRef, totalData, { merge: true });
+
+  } catch (e) {
+    console.warn('trackVisit gagal:', e);
+  }
+}
+
+async function loadStats() {
+  try {
+    let total = { views: 0, uniques: 0, homeViews: 0, watchViews: 0, mobile: 0, desktop: 0, tablet: 0 };
+    try {
+      const snap = await getDoc(doc(db, 'stats_total', 'global'));
+      if (snap.exists()) {
+        const d = snap.data();
+        total = {
+          views: d.views || 0,
+          uniques: d.uniques || 0,
+          homeViews: d.homeViews || 0,
+          watchViews: d.watchViews || 0,
+          mobile: d.mobile || 0,
+          desktop: d.desktop || 0,
+          tablet: d.tablet || 0
+        };
+      }
+    } catch (e) {}
+
+    let daily = [];
+    try {
+      const q = query(collection(db, 'stats_daily'), orderBy('date', 'desc'), limit(14));
+      const snap = await getDocs(q);
+      snap.forEach(ds => {
+        const d = ds.data();
+        daily.push({
+          date: d.date || ds.id,
+          views: d.views || 0,
+          uniques: d.uniques || 0,
+          homeViews: d.homeViews || 0,
+          watchViews: d.watchViews || 0,
+          mobile: d.mobile || 0,
+          desktop: d.desktop || 0,
+          tablet: d.tablet || 0
+        });
+      });
+      daily.sort((a, b) => a.date.localeCompare(b.date));
+    } catch (e) {}
+
+    const todayKey = getTodayKey();
+    const todayDoc = daily.find(x => x.date === todayKey) || { views: 0, uniques: 0 };
+
+    const last7 = daily.slice(-7);
+    const views7d = last7.reduce((s, x) => s + x.views, 0);
+    const uniques7d = last7.reduce((s, x) => s + x.uniques, 0);
+
+    return {
+      total,
+      today: todayDoc,
+      daily,
+      views7d,
+      uniques7d
+    };
+  } catch (e) {
+    console.warn('loadStats gagal:', e);
+    return {
+      total: { views: 0, uniques: 0, homeViews: 0, watchViews: 0, mobile: 0, desktop: 0, tablet: 0 },
+      today: { views: 0, uniques: 0 },
+      daily: [],
+      views7d: 0,
+      uniques7d: 0
+    };
+  }
+}
+
 window.KAuth = {
   onChange, loginGoogle, loginEmail, registerEmail, logout, getUser, isAdmin
 };
 
 window.KDB = {
-  loadVideos, addVideo, deleteVideo
+  loadVideos, addVideo, deleteVideo, trackVisit, loadStats
 };
 
 window.dispatchEvent(new Event('k-auth-ready'));

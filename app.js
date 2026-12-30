@@ -1329,6 +1329,9 @@ function renderAdminPage(userArg) {
   appContainer.innerHTML = `
     <div class="adm-layout">
       <aside class="adm-sidebar">
+        <button type="button" class="adm-side-btn" data-adm-view="add" title="Tambah Video Baru">
+          <i class="fa-solid fa-circle-plus"></i><span>Tambah</span>
+        </button>
         <button type="button" class="adm-side-btn active" data-adm-view="stats" title="Statistik Pengunjung">
           <i class="fa-solid fa-chart-line"></i><span>Statistik</span>
         </button>
@@ -1338,6 +1341,124 @@ function renderAdminPage(userArg) {
       </aside>
 
       <div class="adm-main">
+        <!-- ===== VIEW 1: TAMBAH VIDEO ===== -->
+        <section id="admAddView" class="adm-view" style="display:none">
+          <div class="auth-panel">
+            <h1><i class="fa-solid fa-circle-plus"></i> Tambah Video Baru</h1>
+
+            <div class="adm-ads-control-box" style="margin-bottom:16px">
+              <div style="font-weight:600; font-size:13px; margin-bottom:6px">
+                <i class="fa-solid fa-bullhorn"></i> Kontrol Iklan di Browser Ini (Admin)
+              </div>
+              <div style="font-size:12px; color:var(--muted); margin-bottom:10px">
+                Status: <strong>${adsDisabled ? 'IKLAN DIMATIKAN' : 'IKLAN AKTIF'}</strong>.
+                Halaman Admin/Login/Profil selalu bebas iklan. Klik tombol di bawah jika ingin mematikan iklan juga saat membuka Beranda / halaman nonton di browser ini.
+              </div>
+              ${
+                adsDisabled
+                  ? `<button type="button" class="secondary-btn" onclick="setAdsDisabled(false)">
+                       <i class="fa-solid fa-toggle-off"></i> Aktifkan Iklan Lagi di Browser Ini
+                     </button>`
+                  : `<button type="button" class="secondary-btn" onclick="setAdsDisabled(true)">
+                       <i class="fa-solid fa-ban"></i> Matikan Iklan di Browser Ini
+                     </button>`
+              }
+            </div>
+
+            <details style="margin-bottom:16px">
+              <summary>⚙️ Pengaturan Admin (ImgBB &amp; GitHub Token)</summary>
+              <div class="auth-field" style="margin-top:10px">
+                <label>API Key ImgBB (untuk upload thumbnail)</label>
+                <input id="admImgbbKey" type="text" placeholder="Tempel API Key ImgBB" value="${escapeHtml(imgbbKey)}">
+              </div>
+              <div class="auth-field">
+                <label>GitHub Token (Actions: Read and write)</label>
+                <input id="admGhToken" type="password" placeholder="github_pat_..." value="${escapeHtml(ghToken)}">
+              </div>
+              <button type="button" class="secondary-btn" onclick="saveAdminSettings()">Simpan Pengaturan (browser ini)</button>
+              <div style="font-size:11px;color:var(--muted);margin-top:6px">Disimpan di localStorage browser Anda. Jangan pakai di perangkat publik.</div>
+            </details>
+
+            <div id="adminMsg" class="auth-error"></div>
+
+            <form id="adminVideoForm" onsubmit="handleAdminAddVideo(event)">
+              <div class="auth-field">
+                <label>Judul Video *</label>
+                <input id="admTitle" type="text" required maxlength="120">
+              </div>
+              <div class="auth-field">
+                <label>Kategori *</label>
+                <input id="admCategory" type="text" value="Lokal" required maxlength="40">
+              </div>
+              <div class="auth-field">
+                <label>Durasi *</label>
+                <input id="admDuration" type="text" placeholder="4:05" required>
+              </div>
+              <div class="auth-field">
+                <label>Embed URL *</label>
+                <div style="display:flex; gap:8px; flex-wrap:wrap">
+                  <input id="admEmbedUrl" type="url" placeholder="https://tv1.indoav.app/e/xxxxx" required
+                    style="flex:1; min-width:180px"
+                    onchange="handleAutoFetchMeta()"
+                    onpaste="setTimeout(() => handleAutoFetchMeta(), 150)">
+                  <button type="button" id="admFetchBtn" class="secondary-btn" onclick="handleAutoFetchMeta(event)">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Ambil Metadata
+                  </button>
+                </div>
+                <div style="font-size:11px;color:var(--muted);margin-top:4px">Tempel link embed → sistem otomatis mencoba mengambil judul, thumbnail, dan durasi.</div>
+              </div>
+
+              <div class="auth-field">
+                <label>Thumbnail URL *</label>
+                <input id="admThumbUrl" type="text" placeholder="/thumbs/vid-80.jpg atau https://..." required>
+                <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+                  <input id="admThumbFile" type="file" accept="image/*" style="flex:1; min-width:180px">
+                  <button type="button" class="secondary-btn" onclick="handleUploadThumb(event)">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload ke ImgBB
+                  </button>
+                </div>
+                <div style="font-size:11px;color:var(--muted);margin-top:4px">Upload gambar → URL otomatis terisi. Bisa juga tempel URL atau path /thumbs/...</div>
+              </div>
+
+              <div class="auth-field">
+                <label>Jumlah Tayangan (612 – 98.679)</label>
+                <div style="display:flex; gap:8px">
+                  <input id="admViews" type="number" min="0" value="0" style="flex:1">
+                  <button type="button" class="secondary-btn" onclick="handleRandomMetrics(event)" title="Acak Views & Likes">
+                    <i class="fa-solid fa-shuffle"></i> Acak
+                  </button>
+                </div>
+              </div>
+
+              <div class="auth-field">
+                <label>Jumlah Suka (278 – 76.526)</label>
+                <div style="display:flex; gap:8px">
+                  <input id="admLikes" type="number" min="0" value="0" style="flex:1">
+                  <button type="button" class="secondary-btn" onclick="handleRandomMetrics(event)" title="Acak Views & Likes">
+                    <i class="fa-solid fa-shuffle"></i> Acak
+                  </button>
+                </div>
+              </div>
+
+              <div class="auth-field">
+                <label>Deskripsi / Tag (pisahkan dengan koma)</label>
+                <textarea id="admDesc" style="min-height:70px" placeholder="abg, viral, terbaru">abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmax,</textarea>
+              </div>
+
+              <button type="submit" id="admSubmitBtn" class="primary-btn" style="width:100%">
+                <i class="fa-solid fa-upload"></i> Simpan Video
+              </button>
+            </form>
+
+            <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap">
+              <button type="button" class="secondary-btn" onclick="handleTriggerShare(event)">
+                <i class="fa-solid fa-rotate"></i> Update Share &amp; Sitemap
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== VIEW 2: STATISTIK ===== -->
         <section id="admStatsView" class="adm-view">
           <div class="auth-panel">
             <h1><i class="fa-solid fa-chart-line"></i> Statistik Pengunjung</h1>
@@ -1345,12 +1466,13 @@ function renderAdminPage(userArg) {
           </div>
         </section>
 
+        <!-- ===== VIEW 3: DAFTAR VIDEO ===== -->
         <section id="admVideosView" class="adm-view" style="display:none">
           <div class="auth-panel">
             <h1><i class="fa-solid fa-video"></i> Semua Video <span id="adminTotalVideoBadge" class="adm-total-badge">0</span></h1>
 
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
-              <button type="button" class="primary-btn" id="admToggleFormBtn">
+              <button type="button" class="primary-btn" onclick="switchAdminView('add')">
                 <i class="fa-solid fa-plus"></i> Tambah Video Baru
               </button>
               <button type="button" class="secondary-btn" onclick="loadAdminVideoList()">
@@ -1358,119 +1480,7 @@ function renderAdminPage(userArg) {
               </button>
             </div>
 
-            <div id="adminVideoFormWrap" style="display:none">
-              <div class="adm-ads-control-box" style="margin-bottom:16px">
-                <div style="font-weight:600; font-size:13px; margin-bottom:6px">
-                  <i class="fa-solid fa-bullhorn"></i> Kontrol Iklan di Browser Ini (Admin)
-                </div>
-                <div style="font-size:12px; color:var(--muted); margin-bottom:10px">
-                  Status: <strong>${adsDisabled ? 'IKLAN DIMATIKAN' : 'IKLAN AKTIF'}</strong>.
-                  Halaman Admin/Login/Profil selalu bebas iklan. Klik tombol di bawah jika ingin mematikan iklan juga saat membuka Beranda / halaman nonton di browser ini.
-                </div>
-                ${
-                  adsDisabled
-                    ? `<button type="button" class="secondary-btn" onclick="setAdsDisabled(false)">
-                         <i class="fa-solid fa-toggle-off"></i> Aktifkan Iklan Lagi di Browser Ini
-                       </button>`
-                    : `<button type="button" class="secondary-btn" onclick="setAdsDisabled(true)">
-                         <i class="fa-solid fa-ban"></i> Matikan Iklan di Browser Ini
-                       </button>`
-                }
-              </div>
-
-              <details style="margin-bottom:16px">
-                <summary>⚙️ Pengaturan Admin (ImgBB &amp; GitHub Token)</summary>
-                <div class="auth-field" style="margin-top:10px">
-                  <label>API Key ImgBB (untuk upload thumbnail)</label>
-                  <input id="admImgbbKey" type="text" placeholder="Tempel API Key ImgBB" value="${escapeHtml(imgbbKey)}">
-                </div>
-                <div class="auth-field">
-                  <label>GitHub Token (Actions: Read and write)</label>
-                  <input id="admGhToken" type="password" placeholder="github_pat_..." value="${escapeHtml(ghToken)}">
-                </div>
-                <button type="button" class="secondary-btn" onclick="saveAdminSettings()">Simpan Pengaturan (browser ini)</button>
-                <div style="font-size:11px;color:var(--muted);margin-top:6px">Disimpan di localStorage browser Anda. Jangan pakai di perangkat publik.</div>
-              </details>
-
-              <div id="adminMsg" class="auth-error"></div>
-
-              <form id="adminVideoForm" onsubmit="handleAdminAddVideo(event)">
-                <div class="auth-field">
-                  <label>Judul Video *</label>
-                  <input id="admTitle" type="text" required maxlength="120">
-                </div>
-                <div class="auth-field">
-                  <label>Kategori *</label>
-                  <input id="admCategory" type="text" value="Lokal" required maxlength="40">
-                </div>
-                <div class="auth-field">
-                  <label>Durasi *</label>
-                  <input id="admDuration" type="text" placeholder="4:05" required>
-                </div>
-                <div class="auth-field">
-                  <label>Embed URL *</label>
-                  <div style="display:flex; gap:8px; flex-wrap:wrap">
-                    <input id="admEmbedUrl" type="url" placeholder="https://tv1.indoav.app/e/xxxxx" required
-                      style="flex:1; min-width:180px"
-                      onchange="handleAutoFetchMeta()"
-                      onpaste="setTimeout(() => handleAutoFetchMeta(), 150)">
-                    <button type="button" id="admFetchBtn" class="secondary-btn" onclick="handleAutoFetchMeta(event)">
-                      <i class="fa-solid fa-wand-magic-sparkles"></i> Ambil Metadata
-                    </button>
-                  </div>
-                  <div style="font-size:11px;color:var(--muted);margin-top:4px">Tempel link embed → sistem otomatis mencoba mengambil judul, thumbnail, dan durasi.</div>
-                </div>
-
-                <div class="auth-field">
-                  <label>Thumbnail URL *</label>
-                  <input id="admThumbUrl" type="text" placeholder="/thumbs/vid-80.jpg atau https://..." required>
-                  <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; align-items:center">
-                    <input id="admThumbFile" type="file" accept="image/*" style="flex:1; min-width:180px">
-                    <button type="button" class="secondary-btn" onclick="handleUploadThumb(event)">
-                      <i class="fa-solid fa-cloud-arrow-up"></i> Upload ke ImgBB
-                    </button>
-                  </div>
-                  <div style="font-size:11px;color:var(--muted);margin-top:4px">Upload gambar → URL otomatis terisi. Bisa juga tempel URL atau path /thumbs/...</div>
-                </div>
-
-                <div class="auth-field">
-                  <label>Jumlah Tayangan (612 – 98.679)</label>
-                  <div style="display:flex; gap:8px">
-                    <input id="admViews" type="number" min="0" value="0" style="flex:1">
-                    <button type="button" class="secondary-btn" onclick="handleRandomMetrics(event)" title="Acak Views & Likes">
-                      <i class="fa-solid fa-shuffle"></i> Acak
-                    </button>
-                  </div>
-                </div>
-
-                <div class="auth-field">
-                  <label>Jumlah Suka (278 – 76.526)</label>
-                  <div style="display:flex; gap:8px">
-                    <input id="admLikes" type="number" min="0" value="0" style="flex:1">
-                    <button type="button" class="secondary-btn" onclick="handleRandomMetrics(event)" title="Acak Views & Likes">
-                      <i class="fa-solid fa-shuffle"></i> Acak
-                    </button>
-                  </div>
-                </div>
-
-                <div class="auth-field">
-                  <label>Deskripsi / Tag (pisahkan dengan koma)</label>
-                  <textarea id="admDesc" style="min-height:70px" placeholder="abg, viral, terbaru">abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmax,</textarea>
-                </div>
-
-                <button type="submit" id="admSubmitBtn" class="primary-btn" style="width:100%">
-                  <i class="fa-solid fa-upload"></i> Simpan Video
-                </button>
-              </form>
-
-              <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap">
-                <button type="button" class="secondary-btn" onclick="handleTriggerShare(event)">
-                  <i class="fa-solid fa-rotate"></i> Update Share &amp; Sitemap
-                </button>
-              </div>
-            </div>
-
-            <div id="adminVideoListWrap" style="margin-top:18px">
+            <div id="adminVideoListWrap">
               <p class="muted">Memuat daftar video...</p>
             </div>
           </div>
@@ -1478,38 +1488,30 @@ function renderAdminPage(userArg) {
       </div>
     </div>`;
 
+  window.switchAdminView = function(view) {
+    const map = {
+      add: document.getElementById('admAddView'),
+      stats: document.getElementById('admStatsView'),
+      videos: document.getElementById('admVideosView')
+    };
+    Object.keys(map).forEach(k => {
+      if (map[k]) map[k].style.display = (k === view) ? '' : 'none';
+    });
+    document.querySelectorAll('.adm-side-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.admView === view);
+    });
+    if (view === 'stats') loadAdminStats();
+    if (view === 'videos') loadAdminVideoList();
+  };
+
   document.querySelectorAll('.adm-side-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const view = btn.dataset.admView;
-      document.querySelectorAll('.adm-side-btn').forEach(b => b.classList.toggle('active', b === btn));
-      const statsView = document.getElementById('admStatsView');
-      const videosView = document.getElementById('admVideosView');
-      if (view === 'stats') {
-        statsView.style.display = '';
-        videosView.style.display = 'none';
-        loadAdminStats();
-      } else {
-        statsView.style.display = 'none';
-        videosView.style.display = '';
-        loadAdminVideoList();
-      }
+      window.switchAdminView(btn.dataset.admView);
     });
   });
 
-  const toggleBtn = document.getElementById('admToggleFormBtn');
-  const formWrap = document.getElementById('adminVideoFormWrap');
-  if (toggleBtn && formWrap) {
-    toggleBtn.addEventListener('click', () => {
-      const isHidden = formWrap.style.display === 'none' || !formWrap.style.display;
-      formWrap.style.display = isHidden ? '' : 'none';
-      toggleBtn.innerHTML = isHidden
-        ? '<i class="fa-solid fa-minus"></i> Tutup Form'
-        : '<i class="fa-solid fa-plus"></i> Tambah Video Baru';
-    });
-  }
-
-  loadAdminStats();
-  loadAdminVideoList();
+  // Default: Statistik aktif (bisa ubah ke 'add' jika ingin form dulu)
+  window.switchAdminView('stats');
 }
 
 async function loadAdminStats() {

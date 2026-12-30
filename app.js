@@ -9,14 +9,14 @@ const TUTORIAL_URL = "https://drive.google.com/file/d/1wbaGrrXkEmtDtoANpm7z1xOhF
 let videos = [
   {
     id: "vid-2", title: "Cantik banget pacar orang",
-    thumbnail: "/thumbs/vid-2.jpg", 
+    thumbnail: "/thumbs/vid-2.jpg",
     duration: "1:23", views: 9754, likes: 764,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/JTdBbBivPr8P"
   },
   {
     id: "vid-1", title: "Fav banget kalau udh diulek begini",
-    thumbnail: "/thumbs/vid-1.jpg", 
+    thumbnail: "/thumbs/vid-1.jpg",
     duration: "1:34", views: 145, likes: 30,
     category: "Lokal", description: "abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmex. KESUSAHAN MENONTON VIDEO? KLIK KOLOM TUTORIAL NONTON DIBAWAH!! ",
     embedUrl: "https://tv1.indoav.app/e/CQbfUTPIrXub"
@@ -178,8 +178,8 @@ async function renderComments(videoId) {
 
   count.textContent = comments.length;
 
-const _v = videos.find(v => v.id === videoId);
-if (_v) _v.commentsCount = comments.length;
+  const _v = videos.find(v => v.id === videoId);
+  if (_v) _v.commentsCount = comments.length;
 
   if (comments.length === 0) {
     list.innerHTML = `<p class="muted" style="text-align:center;font-size:13px;padding:20px 0"><i class="fa-regular fa-comment-dots"></i> Belum ada komentar. Jadilah yang pertama!</p>`;
@@ -233,7 +233,7 @@ async function handleSubmitComment(event, videoId) {
     if (!window.KDB || typeof window.KDB.addComment !== 'function') {
       throw new Error('Sistem komentar belum siap.');
     }
-        await window.KDB.addComment(videoId, text);
+    await window.KDB.addComment(videoId, text);
     if (textInput) textInput.value = '';
     showToast('Komentar berhasil dikirim!');
     const _v2 = videos.find(v => v.id === videoId);
@@ -348,27 +348,75 @@ function initFloatingSocial() {
 // LIKE & TEMA
 // ==========================================
 function getLikedVideos() { try { return JSON.parse(localStorage.getItem('likedVideos') || '[]'); } catch (e) { return []; } }
+function setLikedVideos(arr) { try { localStorage.setItem('likedVideos', JSON.stringify(arr)); } catch (e) {} }
 function isLiked(videoId) { return getLikedVideos().includes(videoId); }
-function getDisplayLikes(video) { return (video.likes || 0) + (isLiked(video.id) ? 1 : 0); }
-function toggleLike(videoId) {
-  const liked = getLikedVideos();
-  const idx = liked.indexOf(videoId);
-  if (idx > -1) liked.splice(idx, 1); else liked.push(videoId);
-  localStorage.setItem('likedVideos', JSON.stringify(liked));
-  return idx === -1;
+
+function getDisplayLikes(video) {
+  const base = Number(video.likes) || 0;
+  if (window.KAuth?.getUser()) {
+    return base;
+  }
+  return base + (isLiked(video.id) ? 1 : 0);
 }
-function handleLikeClick(event, videoId) {
-  event.preventDefault(); event.stopPropagation();
-  const nowLiked = toggleLike(videoId);
+
+async function toggleLike(videoId) {
+  const user = window.KAuth?.getUser();
   const video = videos.find(v => v.id === videoId);
+  const likedNow = isLiked(videoId);
+  const targetLiked = !likedNow;
+
+  if (!user) {
+    const arr = getLikedVideos();
+    if (targetLiked) {
+      if (!arr.includes(videoId)) arr.push(videoId);
+    } else {
+      const i = arr.indexOf(videoId);
+      if (i > -1) arr.splice(i, 1);
+    }
+    setLikedVideos(arr);
+    return { ok: true, nowLiked: targetLiked };
+  }
+
+  if (!window.KDB?.toggleVideoLike) {
+    showToast('Fitur suka belum siap.');
+    return { ok: false, nowLiked: likedNow };
+  }
+
+  try {
+    const res = await window.KDB.toggleVideoLike(videoId, video || {}, targetLiked);
+    const arr = getLikedVideos();
+    if (res.nowLiked) {
+      if (!arr.includes(videoId)) arr.push(videoId);
+    } else {
+      const i = arr.indexOf(videoId);
+      if (i > -1) arr.splice(i, 1);
+    }
+    setLikedVideos(arr);
+    if (video) video.likes = res.likes;
+    return res;
+  } catch (e) {
+    showToast('Gagal menyimpan suka: ' + (e?.message || 'coba lagi'));
+    return { ok: false, nowLiked: likedNow };
+  }
+}
+
+async function handleLikeClick(event, videoId) {
+  event.preventDefault(); event.stopPropagation();
   const btn = event.currentTarget;
+  const video = videos.find(v => v.id === videoId);
+  const res = await toggleLike(videoId);
+  if (!res?.ok) return;
+  const nowLiked = res.nowLiked;
   btn.classList.toggle('liked', nowLiked);
   btn.innerHTML = `<i class="${nowLiked ? 'fa-solid' : 'fa-regular'} fa-heart"></i> ${formatNumber(getDisplayLikes(video))}`;
 }
-function handleWatchLike(videoId) {
-  const nowLiked = toggleLike(videoId);
+
+async function handleWatchLike(videoId) {
   const btn = document.getElementById('likeBtn');
   const video = videos.find(v => v.id === videoId);
+  const res = await toggleLike(videoId);
+  if (!res?.ok) return;
+  const nowLiked = res.nowLiked;
   if (btn) {
     btn.classList.toggle('liked', nowLiked);
     btn.innerHTML = `<i class="${nowLiked ? 'fa-solid' : 'fa-regular'} fa-heart"></i> ${nowLiked ? 'Disukai' : 'Suka'}`;
@@ -501,16 +549,43 @@ function handleVideoClick(event, videoId) {
   window.location.href = `?page=watch&id=${encodeURIComponent(videoId)}`;
 }
 
+function canCountView(videoId) {
+  try {
+    const key = 'view_counted_' + videoId;
+    const last = parseInt(localStorage.getItem(key) || '0', 10);
+    const now = Date.now();
+    if (now - last < 30 * 60 * 1000) return false;
+    localStorage.setItem(key, String(now));
+    return true;
+  } catch (e) {
+    return true;
+  }
+}
+
 function handlePlayClick(videoId) {
   const player = document.getElementById('videoIframe');
   if (!player) return;
   player.src = player.getAttribute('data-src');
   const overlay = document.getElementById('videoOverlay');
   if (overlay) overlay.style.display = 'none';
+
   const video = videos.find(v => v.id === videoId);
   if (video) {
-    video.views = (video.views || 0) + 1;
     saveToHistory(videoId);
+
+    if (canCountView(videoId)) {
+      const prevViews = Number(video.views) || 0;
+      video.views = prevViews + 1;
+
+      const statLine = document.querySelector('.stat-line');
+      if (statLine) {
+        statLine.innerHTML = `<i class="fa-regular fa-eye"></i> ${formatNumber(video.views || 0)} tayangan &bull; <i class="fa-solid fa-heart" style="color:var(--muted)"></i> ${formatNumber(getDisplayLikes(video))} suka`;
+      }
+
+      if (window.KDB?.incrementVideoViews) {
+        window.KDB.incrementVideoViews(video.id, { ...video, views: prevViews }).catch(() => {});
+      }
+    }
   }
 }
 
@@ -543,7 +618,7 @@ function getProcessedVideos() {
     case 'likes':
       result.sort((a, b) => getDisplayLikes(b) - getDisplayLikes(a));
       break;
-        case 'comments':
+    case 'comments':
       result.sort((a, b) => (b.commentsCount || 0) - (a.commentsCount || 0));
       break;
     case 'duration':
@@ -643,7 +718,6 @@ function renderWatchPage(videoId) {
 
   const liked = isLiked(video.id);
 
-  // ===== VIDEO TERKAIT: RANDOM DARI SEMUA VIDEO (TANPA KATEGORI) =====
   let related = videos.filter(v => v.id !== videoId);
   for (let i = related.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -1008,11 +1082,21 @@ async function mergeRemoteVideos() {
     try {
       const remoteVideos = await window.KDB.loadVideos();
       if (remoteVideos && remoteVideos.length) {
-        const existingIds = new Set(videos.map(v => v.id));
         remoteVideos.forEach(rv => {
-          if (!existingIds.has(rv.id)) {
+          const idx = videos.findIndex(v => v.id === rv.id);
+          if (idx > -1) {
+            const local = videos[idx];
+            videos[idx] = {
+              ...local,
+              ...rv,
+              title: (rv.title && rv.title !== 'Tanpa Judul') ? rv.title : local.title,
+              thumbnail: rv.thumbnail || local.thumbnail,
+              duration: (rv.duration && rv.duration !== '0:00') ? rv.duration : local.duration,
+              description: rv.description || local.description,
+              embedUrl: rv.embedUrl || local.embedUrl
+            };
+          } else {
             videos.unshift(rv);
-            existingIds.add(rv.id);
           }
         });
       }
@@ -1726,6 +1810,9 @@ async function loadAdminVideoList() {
       if (!existingIds.has(rv.id)) {
         videos.unshift(rv);
         existingIds.add(rv.id);
+      } else {
+        const idx = videos.findIndex(v => v.id === rv.id);
+        if (idx > -1) videos[idx] = { ...videos[idx], ...rv };
       }
     });
   }
@@ -1760,15 +1847,167 @@ async function loadAdminVideoList() {
         </div>
       </div>
       ${isRemote
-        ? `<button class="danger-btn" onclick="handleAdminDeleteVideo('${escapeHtml(v.id)}')" title="Hapus">
-             <i class="fa-solid fa-trash"></i>
-           </button>`
+        ? `<div style="display:flex;gap:6px;flex:0 0 auto;">
+             <button type="button" onclick="openEditVideoModal('${escapeHtml(v.id)}')" title="Edit Video"
+               style="width:40px;height:40px;min-width:40px;padding:0;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(199,246,107,0.15);border:1px solid rgba(199,246,107,0.45);color:#c7f66b;">
+               <i class="fa-solid fa-pen"></i>
+             </button>
+             <button class="danger-btn" onclick="handleAdminDeleteVideo('${escapeHtml(v.id)}')" title="Hapus">
+               <i class="fa-solid fa-trash"></i>
+             </button>
+           </div>`
         : `<span class="adm-local-lock" title="Video lokal bawaan"><i class="fa-solid fa-lock"></i></span>`}
     </div>
     `;
   }).join('') + `</div>`;
 }
 window.loadAdminVideoList = loadAdminVideoList;
+
+// ==========================================
+// EDIT VIDEO MODAL (ADMIN)
+// ==========================================
+window.openEditVideoModal = function(videoId) {
+  const video = videos.find(v => v.id === videoId);
+  if (!video) { showToast('Video tidak ditemukan.'); return; }
+
+  const existing = document.getElementById('admEditModal');
+  if (existing) existing.remove();
+
+  const labelStyle = 'display:block;color:#8b90ab;font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;margin-bottom:6px;';
+  const inputStyle = 'width:100%;padding:10px 12px;border-radius:10px;border:1px solid #2a2e47;background:#0f1120;color:#e8eaf6;font-size:13px;box-sizing:border-box;';
+
+  const modal = document.createElement('div');
+  modal.id = 'admEditModal';
+  modal.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.85);display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;';
+  modal.innerHTML = `
+    <div style="width:100%;max-width:600px;background:linear-gradient(180deg,#121421 0%,#0e101a 100%);border:1px solid #22253b;border-radius:18px;padding:20px 18px;color:#e8eaf6;box-shadow:0 20px 60px rgba(0,0,0,0.65);margin:auto;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #22253b;">
+        <h2 style="margin:0;font-size:15px;font-weight:800;letter-spacing:0.4px;color:#fff;text-transform:uppercase;">
+          <i class="fa-solid fa-pen-to-square" style="color:#c7f66b;margin-right:8px;"></i> Edit Video
+        </h2>
+        <button type="button" onclick="closeEditVideoModal()" style="background:transparent;border:1px solid #2a2e47;color:#c7f66b;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:14px;">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="admEditMsg" style="display:none;background:rgba(255,46,85,0.12);border:1px solid rgba(255,46,85,0.35);color:#ffb4b4;padding:10px 12px;border-radius:10px;font-size:12.5px;margin-bottom:14px;"></div>
+      <form onsubmit="handleAdminEditVideo(event, '${escapeHtml(videoId)}')">
+        <div style="margin-bottom:12px;">
+          <label style="${labelStyle}">Judul *</label>
+          <input id="editTitle" type="text" required maxlength="120" value="${escapeHtml(video.title || '')}" style="${inputStyle}">
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="${labelStyle}">Kategori *</label>
+          <input id="editCategory" type="text" required maxlength="40" value="${escapeHtml(video.category || 'Lokal')}" style="${inputStyle}">
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="${labelStyle}">Durasi *</label>
+          <input id="editDuration" type="text" required placeholder="4:05" value="${escapeHtml(video.duration || '')}" style="${inputStyle}">
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="${labelStyle}">Embed URL *</label>
+          <input id="editEmbedUrl" type="url" required value="${escapeHtml(video.embedUrl || '')}" style="${inputStyle}">
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="${labelStyle}">Thumbnail URL *</label>
+          <input id="editThumbUrl" type="text" required value="${escapeHtml(video.thumbnail || '')}" style="${inputStyle}">
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <div style="flex:1;">
+            <label style="${labelStyle}">Tayangan</label>
+            <input id="editViews" type="number" min="0" value="${video.views || 0}" style="${inputStyle}">
+          </div>
+          <div style="flex:1;">
+            <label style="${labelStyle}">Suka</label>
+            <input id="editLikes" type="number" min="0" value="${video.likes || 0}" style="${inputStyle}">
+          </div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="${labelStyle}">Deskripsi / Tag</label>
+          <textarea id="editDesc" style="${inputStyle}min-height:80px;resize:vertical;font-family:inherit;">${escapeHtml(video.description || '')}</textarea>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" onclick="closeEditVideoModal()" style="flex:1;background:#141726;border:1px solid #2a2e47;color:#e8eaf6;border-radius:999px;font-weight:700;padding:11px 16px;cursor:pointer;font-size:12.5px;">
+            <i class="fa-solid fa-xmark"></i> Batal
+          </button>
+          <button type="submit" id="editSubmitBtn" style="flex:1;background:#c7f66b;border:1px solid #c7f66b;color:#0d1007;border-radius:999px;font-weight:800;padding:11px 16px;cursor:pointer;font-size:12.5px;">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan
+          </button>
+        </div>
+      </form>
+    </div>`;
+  document.body.appendChild(modal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeEditVideoModal();
+  });
+
+  document.addEventListener('keydown', function escHandler(ev) {
+    if (ev.key === 'Escape') {
+      closeEditVideoModal();
+      document.removeEventListener('keydown', escHandler);
+    }
+  });
+};
+
+window.closeEditVideoModal = function() {
+  const m = document.getElementById('admEditModal');
+  if (m) m.remove();
+};
+
+window.handleAdminEditVideo = async function(event, videoId) {
+  event.preventDefault();
+  const msg = document.getElementById('admEditMsg');
+  if (msg) { msg.style.display = 'none'; msg.textContent = ''; }
+
+  const title = document.getElementById('editTitle').value.trim();
+  const category = document.getElementById('editCategory').value.trim() || 'Lokal';
+  const duration = document.getElementById('editDuration').value.trim();
+  const embedUrl = document.getElementById('editEmbedUrl').value.trim();
+  const thumbUrl = document.getElementById('editThumbUrl').value.trim();
+  const views = parseInt(document.getElementById('editViews').value, 10) || 0;
+  const likes = parseInt(document.getElementById('editLikes').value, 10) || 0;
+  const description = document.getElementById('editDesc').value.trim();
+
+  if (!title || !duration || !embedUrl || !thumbUrl) {
+    if (msg) { msg.textContent = 'Judul, durasi, Embed URL, dan Thumbnail URL wajib diisi.'; msg.style.display = 'block'; }
+    return;
+  }
+
+  const btn = document.getElementById('editSubmitBtn');
+  if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...'; }
+
+  try {
+    if (!window.KDB?.updateVideo) throw new Error('Fitur edit belum siap.');
+
+    const updates = {
+      title, category, duration, embedUrl,
+      thumbnail: thumbUrl, views, likes, description
+    };
+    await window.KDB.updateVideo(videoId, updates);
+
+    const idx = videos.findIndex(v => v.id === videoId);
+    if (idx > -1) {
+      videos[idx] = { ...videos[idx], ...updates };
+    }
+
+    showToast('Video berhasil diperbarui!');
+    closeEditVideoModal();
+
+    if (typeof loadAdminVideoList === 'function') {
+      try { loadAdminVideoList(); } catch (e) {}
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('page') === 'watch' && params.get('id') === videoId) {
+      renderWatchPage(videoId);
+    }
+  } catch (e) {
+    if (msg) { msg.textContent = 'Gagal: ' + (e?.message || 'coba lagi'); msg.style.display = 'block'; }
+    console.error(e);
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan'; }
+  }
+};
 
 function showAdminMsg(msg) {
   const el = document.getElementById('adminMsg');
@@ -1894,6 +2133,72 @@ function initAgeGate() {
 }
 
 // ==========================================
+// SINKRONISASI LIKE USER LOGIN
+// ==========================================
+async function syncUserLikesOnLogin(user) {
+  if (!user || !window.KDB?.loadUserLikes) return;
+  try {
+    await mergeRemoteVideos();
+
+    const storedUid = localStorage.getItem('kuchayy_liked_uid');
+    const localLikes = getLikedVideos();
+    const isGuestLikes = !storedUid;
+
+    const remoteIds = await window.KDB.loadUserLikes(user.uid);
+    const remoteSet = new Set(remoteIds);
+
+    if (isGuestLikes && localLikes.length) {
+      const toAdd = localLikes.filter(id => !remoteSet.has(id));
+      for (const vid of toAdd) {
+        const video = videos.find(v => v.id === vid);
+        if (video) {
+          try {
+            await window.KDB.toggleVideoLike(vid, video, true);
+          } catch (e) {}
+        }
+      }
+    }
+
+    const finalIds = await window.KDB.loadUserLikes(user.uid);
+    setLikedVideos(finalIds);
+    localStorage.setItem('kuchayy_liked_uid', user.uid);
+  } catch (e) {
+    console.warn('syncUserLikesOnLogin gagal:', e);
+  }
+}
+
+function refreshLikeButtons() {
+  document.querySelectorAll('.like-inline').forEach(btn => {
+    const onclick = btn.getAttribute('onclick') || '';
+    const m = onclick.match(/handleLikeClick\(event,\s*'([^']+)'\)/);
+    if (!m) return;
+    const vid = m[1];
+    const video = videos.find(v => v.id === vid);
+    if (!video) return;
+    const liked = isLiked(vid);
+    btn.classList.toggle('liked', liked);
+    btn.innerHTML = `<i class="${liked ? 'fa-solid' : 'fa-regular'} fa-heart"></i> ${formatNumber(getDisplayLikes(video))}`;
+  });
+
+  const watchBtn = document.getElementById('likeBtn');
+  if (watchBtn) {
+    const onclick = watchBtn.getAttribute('onclick') || '';
+    const m = onclick.match(/handleWatchLike\('([^']+)'\)/);
+    if (m) {
+      const vid = m[1];
+      const video = videos.find(v => v.id === vid);
+      const liked = isLiked(vid);
+      watchBtn.classList.toggle('liked', liked);
+      watchBtn.innerHTML = `<i class="${liked ? 'fa-solid' : 'fa-regular'} fa-heart"></i> ${liked ? 'Disukai' : 'Suka'}`;
+      const statLine = document.querySelector('.stat-line');
+      if (video && statLine) {
+        statLine.innerHTML = `<i class="fa-regular fa-eye"></i> ${formatNumber(video.views || 0)} tayangan &bull; <i class="fa-solid fa-heart" style="color:var(--muted)"></i> ${formatNumber(getDisplayLikes(video))} suka`;
+      }
+    }
+  }
+}
+
+// ==========================================
 // BIND AUTH + INISIALISASI
 // ==========================================
 function bindAuthToApp() {
@@ -1904,8 +2209,21 @@ function bindAuthToApp() {
 
   const params = new URLSearchParams(window.location.search);
   const page = params.get('page');
+  let lastAuthUser;
 
-  window.KAuth.onChange((user) => {
+  window.KAuth.onChange(async (user) => {
+    const prev = lastAuthUser;
+    lastAuthUser = user;
+
+    if (user) {
+      await syncUserLikesOnLogin(user);
+    } else if (prev) {
+      try {
+        localStorage.removeItem('likedVideos');
+        localStorage.removeItem('kuchayy_liked_uid');
+      } catch (e) {}
+    }
+
     renderUserMenu(user);
     if (page === 'profile') renderProfilePage(user);
     if (page === 'admin') renderAdminPage(user);
@@ -1915,6 +2233,8 @@ function bindAuthToApp() {
         renderCommentFormArea(vid);
       }
     }
+
+    refreshLikeButtons();
   });
 
   if (page === 'login') renderLoginPage();

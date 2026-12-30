@@ -3614,3 +3614,154 @@ body.admin-page .adm-main .auth-panel {
   .adm-stats-grid { grid-template-columns: 1fr; }
   .adm-chart-wrap { height: 100px; }
 }
+
+/* ==========================================================
+   🧭 SIDEBAR ADMIN — FLOATING DOCK (BEDA DARI MENU LAIN)
+========================================================== */
+body.admin-page .adm-layout {
+  display: flex;
+  gap: 18px;
+  max-width: 960px;
+  margin: 0 auto;
+  align-items: flex-start;
+  padding-bottom: 44px;
+}
+
+body.admin-page .adm-sidebar {
+  flex: 0 0 78px;
+  width: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 8px;
+  position: sticky;
+  top: 88px;
+
+  /* Bentuk dock kaca gelap membulat — beda dari kartu/tombol lain */
+  background:
+    linear-gradient(180deg, rgba(27, 29, 53, 0.92) 0%, rgba(15, 17, 32, 0.96) 100%);
+  border: 1px solid rgba(199, 246, 107, 0.28);
+  border-radius: 26px;
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.65),
+    0 0 24px rgba(199, 246, 107, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Garis aksen vertikal di dalam dock */
+body.admin-page .adm-sidebar::before {
+  content: '';
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c7f66b, #5ce1e6);
+  box-shadow: 0 0 12px rgba(199, 246, 107, 0.65);
+  margin-bottom: 2px;
+}
+
+body.admin-page .adm-side-btn {
+  position: relative;
+  width: 60px;
+  height: 66px;
+  padding: 8px 4px;
+  border-radius: 18px;
+  border: 1px solid rgba(42, 46, 71, 0.9);
+  background: rgba(15, 17, 32, 0.88);
+  color: #8b90ab;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.admin-page .adm-side-btn i {
+  font-size: 19px;
+  transition: transform 0.18s ease;
+}
+
+body.admin-page .adm-side-btn:hover {
+  border-color: rgba(199, 246, 107, 0.65);
+  color: #c7f66b;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 16px rgba(199, 246, 107, 0.22);
+}
+body.admin-page .adm-side-btn:hover i {
+  transform: scale(1.08);
+}
+
+body.admin-page .adm-side-btn.active {
+  background: linear-gradient(135deg, #c7f66b 0%, #9be04a 100%);
+  border-color: #c7f66b;
+  color: #0d1007;
+  box-shadow:
+    0 10px 26px rgba(199, 246, 107, 0.42),
+    0 0 0 2px rgba(199, 246, 107, 0.22);
+  transform: translateY(-1px);
+}
+
+/* Titik indikator kecil saat aktif */
+body.admin-page .adm-side-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  width: 16px;
+  height: 3px;
+  border-radius: 999px;
+  background: #0d1007;
+  opacity: 0.75;
+}
+
+body.admin-page .adm-main {
+  flex: 1;
+  min-width: 0;
+}
+body.admin-page .adm-main .auth-panel {
+  max-width: 100% !important;
+  margin: 0 0 18px !important;
+}
+
+/* Responsif HP: dock jadi horizontal di atas konten */
+@media (max-width: 680px) {
+  body.admin-page .adm-layout {
+    flex-direction: column;
+    gap: 14px;
+  }
+  body.admin-page .adm-sidebar {
+    width: 100%;
+    flex: 0 0 auto;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 20px;
+    position: static;
+    gap: 10px;
+  }
+  body.admin-page .adm-sidebar::before {
+    display: none;
+  }
+  body.admin-page .adm-side-btn {
+    flex: 1;
+    width: auto;
+    max-width: 96px;
+    height: 54px;
+    border-radius: 15px;
+    font-size: 9px;
+  }
+  body.admin-page .adm-side-btn i {
+    font-size: 16px;
+  }
+  body.admin-page .adm-side-btn.active::after {
+    display: none;
+  }
+}

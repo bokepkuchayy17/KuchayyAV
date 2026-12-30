@@ -35,7 +35,7 @@ const staticPages = {
   partners: { title: "Mitra", content: "<p>Hubungi <strong>admin@kuchayyav.web.id</strong> untuk kerja sama.</p>" },
   report: { title: "Laporkan Konten", content: "<p>Laporkan konten melanggar ke <strong>admin@kuchayyav.web.id</strong>.</p>" },
   dmca: { title: "Hak Cipta / DMCA", content: "<p>Kirim pemberitahuan DMCA ke <strong>admin@kuchayyav.web.id</strong>.</p>" },
-  privacy: { title: "Kebijakan Privasi", content: "<p>Data komentar dan riwayat disimpan lokal di browser Anda (localStorage).</p>" }
+  privacy: { title: "Kebijakan Privasi", content: "<p>Data komentar dan riwayat disimpan di server (Firestore) serta lokal di browser Anda.</p>" }
 };
 
 function renderComingSoon(page) {
@@ -115,28 +115,87 @@ function renderHistory() {
 }
 
 // ==========================================
-// KOMENTAR (lokal per browser)
+// KOMENTAR GLOBAL (FIRESTORE, KHUSUS USER LOGIN)
 // ==========================================
-function getComments(videoId) {
-  try { return JSON.parse(localStorage.getItem('comments_' + videoId) || '[]'); } catch (e) { return []; }
+function renderCommentFormArea(videoId) {
+  const area = document.getElementById('commentFormArea');
+  if (!area) return;
+
+  const user = window.KAuth?.getUser();
+
+  if (!user) {
+    area.innerHTML = `
+      <div class="comment-login-notice">
+        <div class="cln-text">
+          <i class="fa-solid fa-lock"></i>
+          <span>Masuk atau daftar terlebih dahulu untuk ikut berkomentar.</span>
+        </div>
+        <div class="cln-actions">
+          <a href="?page=login" class="primary-btn" style="text-decoration:none">
+            <i class="fa-solid fa-right-to-bracket"></i> Masuk
+          </a>
+          <a href="?page=register" class="secondary-btn" style="text-decoration:none">
+            <i class="fa-solid fa-user-plus"></i> Daftar
+          </a>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const name = user.displayName || (user.email ? user.email.split('@')[0] : 'Pengguna');
+  const initial = escapeHtml((name || 'U').charAt(0).toUpperCase());
+  const avatarHtml = user.photoURL
+    ? `<img class="comment-avatar comment-avatar-img" src="${escapeHtml(user.photoURL)}" alt="">`
+    : `<span class="comment-avatar">${initial}</span>`;
+
+  area.innerHTML = `
+    <form class="comment-form" onsubmit="handleSubmitComment(event, '${escapeHtml(videoId)}')">
+      <div class="comment-as-user">
+        ${avatarHtml}
+        <div>
+          <strong>${escapeHtml(name)}</strong>
+          <div style="font-size:11px;color:var(--muted)">Komentar akan tampil untuk semua pengunjung</div>
+        </div>
+      </div>
+      <textarea id="commentText" placeholder="Tulis komentar Anda di sini..." required maxlength="500"></textarea>
+      <button type="submit" id="commentSubmitBtn" class="primary-btn">
+        <i class="fa-solid fa-paper-plane"></i> Kirim
+      </button>
+    </form>`;
 }
 
-function renderComments(videoId) {
+async function renderComments(videoId) {
   const list = document.getElementById('commentList');
   const count = document.getElementById('commentCount');
   if (!list || !count) return;
-  const comments = getComments(videoId);
+
+  list.innerHTML = `<p class="muted" style="text-align:center;font-size:12px;padding:16px 0"><i class="fa-solid fa-spinner fa-spin"></i> Memuat komentar...</p>`;
+
+  let comments = [];
+  if (window.KDB && typeof window.KDB.loadComments === 'function') {
+    comments = await window.KDB.loadComments(videoId);
+  }
+
   count.textContent = comments.length;
+
   if (comments.length === 0) {
     list.innerHTML = `<p class="muted" style="text-align:center;font-size:13px;padding:20px 0"><i class="fa-regular fa-comment-dots"></i> Belum ada komentar. Jadilah yang pertama!</p>`;
     return;
   }
+
   list.innerHTML = comments.map(c => {
     const initial = escapeHtml((c.name || 'A').charAt(0).toUpperCase());
-    const dateStr = new Date(c.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const dateStr = new Date(c.date).toLocaleDateString('id-ID', {
+      day: 'numeric', month: 'short', year: 'numeric',
+      hour: '2-digit', minute: '2-digit'
+    });
+    const avatarHtml = c.photoURL
+      ? `<img class="comment-avatar comment-avatar-img" src="${escapeHtml(c.photoURL)}" alt="">`
+      : `<div class="comment-avatar">${initial}</div>`;
+
     return `
       <div class="comment-item">
-        <div class="comment-avatar">${initial}</div>
+        ${avatarHtml}
         <div class="comment-content">
           <div class="comment-header">
             <span class="comment-name">${escapeHtml(c.name)}</span>
@@ -148,20 +207,41 @@ function renderComments(videoId) {
   }).join('');
 }
 
-function handleSubmitComment(event, videoId) {
+async function handleSubmitComment(event, videoId) {
   event.preventDefault();
-  const nameInput = document.getElementById('commentName');
+
+  const user = window.KAuth?.getUser();
+  if (!user) {
+    showToast('Silakan masuk terlebih dahulu untuk berkomentar.');
+    return;
+  }
+
   const textInput = document.getElementById('commentText');
-  const currentUser = window.KAuth?.getUser();
-  const name = nameInput.value.trim() || currentUser?.displayName || 'Anonim';
-  const text = textInput.value.trim();
+  const text = textInput ? textInput.value.trim() : '';
   if (!text) return;
-  const comments = getComments(videoId);
-  comments.unshift({ name, text, date: new Date().toISOString() });
-  localStorage.setItem('comments_' + videoId, JSON.stringify(comments));
-  textInput.value = '';
-  showToast('Komentar berhasil dikirim!');
-  renderComments(videoId);
+
+  const btn = document.getElementById('commentSubmitBtn');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
+  }
+
+  try {
+    if (!window.KDB || typeof window.KDB.addComment !== 'function') {
+      throw new Error('Sistem komentar belum siap.');
+    }
+    await window.KDB.addComment(videoId, text);
+    if (textInput) textInput.value = '';
+    showToast('Komentar berhasil dikirim!');
+    await renderComments(videoId);
+  } catch (e) {
+    showToast('Gagal kirim komentar: ' + (e?.message || 'coba lagi'));
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim';
+    }
+  }
 }
 
 // ==========================================
@@ -592,12 +672,8 @@ function renderWatchPage(videoId) {
           </div>
           <div class="comments-section">
             <h3 class="section-heading" style="margin-top:0"><i class="fa-regular fa-comments"></i> Komentar (<span id="commentCount">0</span>)</h3>
-            <form class="comment-form" onsubmit="handleSubmitComment(event, '${escapeHtml(video.id)}')">
-              <input type="text" id="commentName" placeholder="Nama Anda (opsional)" maxlength="30">
-              <textarea id="commentText" placeholder="Tulis komentar Anda di sini..." required maxlength="500"></textarea>
-              <button type="submit" class="primary-btn"><i class="fa-solid fa-paper-plane"></i> Kirim</button>
-            </form>
-            <div id="commentList" class="comment-list"></div>
+            <div id="commentFormArea"></div>
+            <div id="commentList" class="comment-list"><p class="muted" style="font-size:12px">Memuat komentar...</p></div>
           </div>
         </div>
         <div class="related-grid">
@@ -615,6 +691,7 @@ function renderWatchPage(videoId) {
       </div>
     </div>`;
 
+  renderCommentFormArea(video.id);
   renderComments(video.id);
 }
 
@@ -697,7 +774,6 @@ function initApp() {
   (async () => {
     await mergeRemoteVideos();
 
-    // Catat statistik pengunjung (kecuali halaman admin)
     if (pageParam !== 'admin' && window.KDB && typeof window.KDB.trackVisit === 'function') {
       let pageType = 'other';
       if (!pageParam) pageType = 'home';
@@ -1007,7 +1083,6 @@ window.handleRandomMetrics = function(ev) {
   }
 };
 
-// ---------- Helper Metadata Embed ----------
 function formatSeconds(sec) {
   if (!sec || isNaN(sec)) return '';
   sec = Math.round(sec);
@@ -1293,7 +1368,7 @@ window.handleTriggerShare = async function(ev) {
   }
 };
 
-// ---------- Panel Admin Baru ----------
+// ---------- Panel Admin ----------
 function renderAdminPage(userArg) {
   const subnav = document.getElementById('subnav');
   if (subnav) subnav.style.display = 'none';
@@ -1341,7 +1416,6 @@ function renderAdminPage(userArg) {
       </aside>
 
       <div class="adm-main">
-        <!-- ===== VIEW 1: TAMBAH VIDEO ===== -->
         <section id="admAddView" class="adm-view" style="display:none">
           <div class="auth-panel">
             <h1><i class="fa-solid fa-circle-plus"></i> Tambah Video Baru</h1>
@@ -1458,7 +1532,6 @@ function renderAdminPage(userArg) {
           </div>
         </section>
 
-        <!-- ===== VIEW 2: STATISTIK ===== -->
         <section id="admStatsView" class="adm-view">
           <div class="auth-panel">
             <h1><i class="fa-solid fa-chart-line"></i> Statistik Pengunjung</h1>
@@ -1466,7 +1539,6 @@ function renderAdminPage(userArg) {
           </div>
         </section>
 
-        <!-- ===== VIEW 3: DAFTAR VIDEO ===== -->
         <section id="admVideosView" class="adm-view" style="display:none">
           <div class="auth-panel">
             <h1><i class="fa-solid fa-video"></i> Semua Video <span id="adminTotalVideoBadge" class="adm-total-badge">0</span></h1>
@@ -1510,7 +1582,6 @@ function renderAdminPage(userArg) {
     });
   });
 
-  // Default: Statistik aktif (bisa ubah ke 'add' jika ingin form dulu)
   window.switchAdminView('stats');
 }
 
@@ -1833,6 +1904,12 @@ function bindAuthToApp() {
     renderUserMenu(user);
     if (page === 'profile') renderProfilePage(user);
     if (page === 'admin') renderAdminPage(user);
+    if (page === 'watch') {
+      const vid = new URLSearchParams(window.location.search).get('id');
+      if (vid && document.getElementById('commentFormArea')) {
+        renderCommentFormArea(vid);
+      }
+    }
   });
 
   if (page === 'login') renderLoginPage();
@@ -1861,94 +1938,6 @@ window.setAdsDisabled = function(disabled) {
   } catch (e) {}
   window.location.reload();
 };
-
-(function initAdminAdControlBox() {
-  const params = new URLSearchParams(window.location.search);
-  const page = (params.get('page') || '').toLowerCase();
-  if (page !== 'admin') return;
-
-  const TITLE_TEXT = 'Kontrol Iklan di Browser Ini (Admin)';
-  let observerStarted = false;
-
-  function findBoxes(root) {
-    const list = [];
-    root.querySelectorAll('div').forEach(div => {
-      if (
-        div.children.length >= 2 &&
-        div.textContent.includes(TITLE_TEXT) &&
-        div.querySelector('button')
-      ) {
-        if (!div.querySelector('form')) list.push(div);
-      }
-    });
-    return list;
-  }
-
-  const cleanAndInject = () => {
-    const appEl = document.getElementById('app');
-    if (!appEl) return;
-
-    const panels = appEl.querySelectorAll('.auth-panel');
-    if (!panels.length) return;
-
-    let targetPanel = null;
-    panels.forEach(p => {
-      if (p.textContent.includes('Tambah Video Baru')) targetPanel = p;
-    });
-    if (!targetPanel) return;
-
-    const existing = findBoxes(targetPanel);
-
-    if (existing.length > 1) {
-      for (let i = 1; i < existing.length; i++) {
-        existing[i].remove();
-      }
-    }
-
-    if (existing.length >= 1) return;
-
-    let disabled = false;
-    try {
-      disabled = localStorage.getItem('kuchayy_disable_ads') === '1';
-    } catch (e) {}
-
-    const box = document.createElement('div');
-    box.className = 'adm-ads-control-box';
-    box.innerHTML = `
-      <div style="font-weight:600; font-size:13px; margin-bottom:6px">
-        <i class="fa-solid fa-bullhorn"></i> ${TITLE_TEXT}
-      </div>
-      <div style="font-size:12px; color:var(--muted); margin-bottom:10px">
-        Status: <strong>${disabled ? 'IKLAN DIMATIKAN' : 'IKLAN AKTIF'}</strong>.
-        Halaman Admin/Login/Profil selalu bebas iklan. Klik tombol di bawah jika ingin mematikan iklan juga saat membuka Beranda / halaman nonton di browser ini.
-      </div>
-      ${
-        disabled
-          ? `<button type="button" class="secondary-btn" onclick="setAdsDisabled(false)">
-               <i class="fa-solid fa-toggle-off"></i> Aktifkan Iklan Lagi di Browser Ini
-             </button>`
-          : `<button type="button" class="secondary-btn" onclick="setAdsDisabled(true)">
-               <i class="fa-solid fa-ban"></i> Matikan Iklan di Browser Ini
-             </button>`
-      }
-    `;
-
-    const h1 = targetPanel.querySelector('h1');
-    if (h1) h1.after(box);
-    else targetPanel.prepend(box);
-  };
-
-  cleanAndInject();
-
-  const appEl = document.getElementById('app');
-  if (appEl && !observerStarted) {
-    observerStarted = true;
-    const obs = new MutationObserver(() => cleanAndInject());
-    obs.observe(appEl, { childList: true, subtree: true });
-  }
-  setTimeout(cleanAndInject, 500);
-  setTimeout(cleanAndInject, 1500);
-})();
 
 // ==========================================
 // ENHANCER ADMIN PANEL

@@ -1,4 +1,4 @@
-// auth.js — Auth + Firestore KuchayyAV (tanpa Storage) + Statistik Pengunjung
+// auth.js — Auth + Firestore KuchayyAV (tanpa Storage) + Statistik + Komentar Global
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
   getAuth, onAuthStateChanged, signInWithPopup, signInWithRedirect,
@@ -126,6 +126,60 @@ async function addVideo(data) {
 
 async function deleteVideo(videoId) {
   await deleteDoc(doc(db, "videos", videoId));
+}
+
+// ===== KOMENTAR GLOBAL (FIRESTORE) =====
+async function loadComments(videoId) {
+  try {
+    const q = query(
+      collection(db, "videos", videoId, "comments"),
+      orderBy("createdAt", "desc"),
+      limit(50)
+    );
+    const snap = await getDocs(q);
+    const list = [];
+    snap.forEach(docSnap => {
+      const d = docSnap.data();
+      list.push({
+        id: docSnap.id,
+        uid: d.uid || "",
+        name: d.name || "Pengguna",
+        photoURL: d.photoURL || "",
+        text: d.text || "",
+        date: d.date || new Date().toISOString()
+      });
+    });
+    return list;
+  } catch (e) {
+    console.warn("Gagal load komentar:", e);
+    return [];
+  }
+}
+
+async function addComment(videoId, text) {
+  if (!currentUser) throw new Error("Silakan masuk terlebih dahulu.");
+  const cleanText = String(text || "").trim();
+  if (!cleanText) throw new Error("Komentar tidak boleh kosong.");
+  if (cleanText.length > 500) throw new Error("Komentar maksimal 500 karakter.");
+
+  const displayName = currentUser.displayName || (currentUser.email ? currentUser.email.split("@")[0] : "Pengguna");
+  const commentRef = doc(collection(db, "videos", videoId, "comments"));
+
+  const payload = {
+    uid: currentUser.uid,
+    name: displayName,
+    photoURL: currentUser.photoURL || "",
+    text: cleanText,
+    date: new Date().toISOString(),
+    createdAt: serverTimestamp()
+  };
+
+  await setDoc(commentRef, payload);
+  return { id: commentRef.id, ...payload };
+}
+
+async function deleteComment(videoId, commentId) {
+  await deleteDoc(doc(db, "videos", videoId, "comments", commentId));
 }
 
 // ===== STATISTIK PENGUNJUNG =====
@@ -271,7 +325,9 @@ window.KAuth = {
 };
 
 window.KDB = {
-  loadVideos, addVideo, deleteVideo, trackVisit, loadStats
+  loadVideos, addVideo, deleteVideo,
+  loadComments, addComment, deleteComment,
+  trackVisit, loadStats
 };
 
 window.dispatchEvent(new Event('k-auth-ready'));

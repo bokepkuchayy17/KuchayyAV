@@ -611,9 +611,9 @@ function renderHome(page = 1) {
               <button class="like-inline ${liked ? 'liked' : ''}" onclick="handleLikeClick(event, '${escapeHtml(video.id)}')">
                 <i class="${liked ? 'fa-solid' : 'fa-regular'} fa-heart"></i> ${formatNumber(getDisplayLikes(video))}
               </button>
+              <span class="comment-inline"><i class="fa-regular fa-comment-dots"></i> ${formatNumber(video.commentsCount || 0)}</span>
             </div>
           </div>
-        </div>
       </article>`;
   });
   gridHTML += `</div>`;

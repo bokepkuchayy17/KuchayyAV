@@ -230,6 +230,54 @@
     });
   }
   </script>
+
+  <script>
+/* Auto-fit banner iklan agar tidak melebar di HP */
+(function () {
+  function fitBox(box) {
+    if (!box) return;
+    var boxW = box.clientWidth || box.getBoundingClientRect().width;
+    if (!boxW) return;
+
+    var els = box.querySelectorAll('iframe, ins, div, img');
+    var widest = null, maxW = 0;
+
+    els.forEach(function (el) {
+      if (el === box) return;
+      if (!el.dataset.adOrigW) {
+        var w = el.offsetWidth || parseInt(el.getAttribute('width') || '0', 10);
+        if (w > 0) el.dataset.adOrigW = w;
+      }
+      var origW = parseFloat(el.dataset.adOrigW) || 0;
+      if (origW > maxW) { maxW = origW; widest = el; }
+    });
+
+    if (!widest || maxW <= 0) return;
+
+    if (maxW > boxW + 2) {
+      widest.style.zoom = (boxW / maxW);
+    } else {
+      widest.style.zoom = 1;
+    }
+  }
+
+  function run() {
+    ['magsrvWrap1', 'magsrvWrap2', 'wyngBannerWrap'].forEach(function (id) {
+      fitBox(document.getElementById(id));
+    });
+  }
+
+  window.addEventListener('load', run);
+  window.addEventListener('resize', run);
+  document.addEventListener('DOMContentLoaded', run);
+
+  var n = 0;
+  var timer = setInterval(function () {
+    run();
+    if (++n > 24) clearInterval(timer);
+  }, 500);
+})();
+</script>
   
 </body>
 </html>

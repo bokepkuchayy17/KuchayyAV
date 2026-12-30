@@ -538,8 +538,8 @@ function getProcessedVideos() {
     case 'likes':
       result.sort((a, b) => getDisplayLikes(b) - getDisplayLikes(a));
       break;
-    case 'comments':
-      result.sort((a, b) => getComments(b.id).length - getComments(a.id).length);
+        case 'comments':
+      result.sort((a, b) => (b.commentsCount || 0) - (a.commentsCount || 0));
       break;
     case 'duration':
       result.sort((a, b) => parseDurationToSeconds(b.duration) - parseDurationToSeconds(a.duration));

@@ -7,7 +7,7 @@ const CORE_ASSETS = [
   '/auth.js',
   '/styles.css',
   '/manifest.json',
-  '/favicon.png',
+  '/favicon1.png',
 ];
 
 self.addEventListener('install', (event) => {

@@ -1769,3 +1769,129 @@ img, iframe, video, ins {
   .adm-country-row { grid-template-columns: 90px 1fr 38px; font-size: 10px; }
   .adm-country-name { font-size: 10px; }
 }
+
+/* ==========================================================
+   🆕 BADGE "BARU" — KARTU VIDEO (#18)
+========================================================== */
+.badge-new {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: linear-gradient(135deg, #c7f66b 0%, #9be04a 100%);
+  color: #0d1007;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(199, 246, 107, 0.4);
+  z-index: 2;
+  pointer-events: none;
+}
+@media (max-width: 680px) {
+  .badge-new { font-size: 8px; padding: 2px 5px; top: 5px; left: 5px; }
+}
+
+/* ==========================================================
+   ⏳ SKELETON HALAMAN WATCH (#12)
+========================================================== */
+.skeleton-watch-player {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 9px;
+  background: var(--soft);
+  background-image: linear-gradient(to right, var(--soft) 0%, var(--line) 20%, var(--soft) 40%, var(--soft) 100%);
+  background-repeat: no-repeat;
+  background-size: 800px 104px;
+  animation: shimmer 1.5s infinite linear;
+}
+.skeleton-watch-actions {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+.skeleton-watch-actions::before,
+.skeleton-watch-actions::after {
+  content: '';
+  height: 38px;
+  border-radius: 999px;
+  background: var(--soft);
+  background-image: linear-gradient(to right, var(--soft) 0%, var(--line) 20%, var(--soft) 40%, var(--soft) 100%);
+  background-repeat: no-repeat;
+  background-size: 800px 104px;
+  animation: shimmer 1.5s infinite linear;
+}
+.skeleton-watch-actions::before { flex: 1; }
+.skeleton-watch-actions::after { flex: 2; }
+
+.skeleton-related {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+body:not(.light) .skeleton-watch-player,
+body:not(.light) .skeleton-watch-actions::before,
+body:not(.light) .skeleton-watch-actions::after {
+  background: #17192b !important;
+  background-image: linear-gradient(to right, #17192b 0%, #242840 20%, #17192b 40%, #17192b 100%) !important;
+}
+
+/* ==========================================================
+   😔 EMPTY STATE KONTEKSTUAL (#16)
+========================================================== */
+.empty-state-rich {
+  text-align: center;
+  padding: 60px 24px;
+  max-width: 480px;
+  margin: 30px auto;
+}
+.empty-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  color: var(--muted);
+}
+.empty-state-rich h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: var(--text);
+}
+.empty-state-rich p.muted {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 22px;
+}
+.empty-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.empty-actions a {
+  border-radius: 999px !important;
+  font-weight: 700;
+  font-size: 13px;
+}
+body:not(.light) .empty-icon {
+  background: #17192b !important;
+  border: 1px solid #2a2e47 !important;
+  color: #c7f66b !important;
+}
+body:not(.light) .empty-state-rich h3 { color: #ffffff !important; }
+@media (max-width: 680px) {
+  .empty-state-rich { padding: 40px 18px; margin: 20px auto; }
+  .empty-icon { width: 58px; height: 58px; font-size: 24px; margin-bottom: 14px; }
+  .empty-state-rich h3 { font-size: 15px; }
+  .empty-state-rich p.muted { font-size: 12px; }
+  .empty-actions a { font-size: 12px !important; padding: 9px 15px !important; }
+}

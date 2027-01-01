@@ -756,8 +756,9 @@ function renderHome(page = 1) {
     const liked = isLiked(video.id);
     gridHTML += `
       <article class="video-card">
-        <a href="?page=watch&id=${encodeURIComponent(video.id)}" class="thumb-link" onclick="handleVideoClick(event, '${escapeHtml(video.id)}')">
+                <a href="?page=watch&id=${encodeURIComponent(video.id)}" class="thumb-link" onclick="handleVideoClick(event, '${escapeHtml(video.id)}')">
           <img src="${escapeHtml(video.thumbnail)}" alt="${escapeHtml(video.title)}" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/400x225?text=No+Thumbnail'">
+          ${isNewVideo(video) ? '<span class="badge-new">BARU</span>' : ''}
           <span class="duration-pill">${escapeHtml(video.duration || '0:00')}</span>
         </a>
         <div class="card-body">

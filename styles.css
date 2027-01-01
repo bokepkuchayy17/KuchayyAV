@@ -1728,3 +1728,44 @@ img, iframe, video, ins {
   .adm-tpl-save-btn { font-size: 10px; padding: 4px 10px; }
   .adm-tpl-chip-del { padding: 4px 7px; font-size: 9px; }
 }
+
+/* ==========================================================
+   🌍 NEGARA PENGUNJUNG — STATISTIK ADMIN
+========================================================== */
+.adm-country-list { display: grid; gap: 8px; }
+.adm-country-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 42px;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #c4c9e0;
+}
+.adm-country-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.adm-country-bar-bg {
+  height: 7px;
+  background: #0f1120;
+  border: 1px solid #22253b;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.adm-country-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #c7f66b, #8bd43c);
+  border-radius: 999px;
+}
+.adm-country-count {
+  text-align: right;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 10.5px;
+}
+@media (max-width: 680px) {
+  .adm-country-row { grid-template-columns: 90px 1fr 38px; font-size: 10px; }
+  .adm-country-name { font-size: 10px; }
+}

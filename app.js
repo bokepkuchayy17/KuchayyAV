@@ -654,6 +654,24 @@ function initTheme() {
     localStorage.setItem('theme', isLight ? 'light' : 'dark');
   });
 }
+// ==========================================
+// #8 HEADER MENgecil SAAT SCROLL
+// ==========================================
+function initHeaderShrink() {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+
+  let shrunk = false;
+  function update() {
+    const shouldShrink = window.scrollY > 80;
+    if (shouldShrink !== shrunk) {
+      shrunk = shouldShrink;
+      header.classList.toggle('header-shrunk', shouldShrink);
+    }
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
 
 function initMobileMenu() {
   const btn = document.getElementById('mobileMenu');

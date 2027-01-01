@@ -1914,11 +1914,13 @@ async function loadAdminStats() {
     </div>
     ${chartHTML}
 
-    <div class="adm-stats-section-title"><span>Perangkat Pengunjung</span></div>
+        <div class="adm-stats-section-title"><span>Perangkat Pengunjung</span></div>
     ${devicesHTML}
 
+    <div class="adm-stats-section-title"><span>Negara / Wilayah Pengunjung</span></div>
+    ${countriesHTML}
+
     <div class="adm-stats-section-title"><span>Top 5 Video Terpopuler</span></div>
-    <div class="adm-top-list">${topHTML}</div>
   `;
 }
 

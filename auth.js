@@ -254,6 +254,19 @@ async function trackVisit(opts = {}) {
       }
     } catch (e) {}
 
+    // ===== Ambil kode negara (API gratis, tanpa Key) =====
+    let countryCode = '';
+    try {
+      const geoRes = await fetch('https://ipapi.co/json/', { cache: 'no-store' });
+      if (geoRes.ok) {
+        const geoData = await geoRes.json();
+        countryCode = (geoData.country_code || '').toUpperCase();
+      }
+    } catch (e) {
+      // Gagal geolokasi — abaikan, tidak mengganggu statistik utama
+    }
+    // ====================================================
+
     const dailyRef = doc(db, 'stats_daily', today);
     const dailyData = {
       date: today,
@@ -276,6 +289,19 @@ async function trackVisit(opts = {}) {
     if (isWatch) totalData.watchViews = increment(1);
     totalData[device] = increment(1);
     await setDoc(totalRef, totalData, { merge: true });
+
+    // ===== Tulis ke koleksi statistik negara =====
+    if (countryCode) {
+      const countryRef = doc(db, 'stats_countries', countryCode);
+      const countryData = {
+        countryCode,
+        views: increment(1),
+        updatedAt: serverTimestamp()
+      };
+      if (isNewVisitor) countryData.uniques = increment(1);
+      await setDoc(countryRef, countryData, { merge: true });
+    }
+    // =============================================
 
   } catch (e) {
     console.warn('trackVisit gagal:', e);

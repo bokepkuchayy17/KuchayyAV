@@ -978,6 +978,7 @@ function initApp() {
   initScrollToTop();
   initAutocomplete();
   initFloatingSocial();
+  initHeaderShrink();
 
   const searchForm = document.getElementById('searchForm');
   const searchInput = document.getElementById('searchInput');

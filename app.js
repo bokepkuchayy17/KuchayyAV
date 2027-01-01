@@ -880,11 +880,13 @@ function renderWatchPage(videoId) {
     <div class="page-shell">
       <div class="detail-layout">
         <div>
-          <div style="position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 9px; overflow: hidden; background: #000;">
-            <iframe id="videoIframe" class="player" data-src="${escapeHtml(video.embedUrl)}" title="${escapeHtml(video.title)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
-            <div id="videoOverlay" onclick="handlePlayClick('${escapeHtml(video.id)}')" style="position: absolute; inset: 0; background: url('${escapeHtml(video.thumbnail)}') center/cover; display: grid; place-items: center; cursor: pointer; z-index: 10;">
-              <div style="background: rgba(0,0,0,0.7); padding: 12px 24px; border-radius: 8px; font-weight: bold; color: #fff; display: flex; align-items: center; gap: 10px; font-size: 16px;">
-                <i class="fa-solid fa-circle-play" style="font-size: 28px;"></i> Putar Video
+                    <div class="watch-player-sticky">
+            <div style="position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 9px; overflow: hidden; background: #000;">
+              <iframe id="videoIframe" class="player" data-src="${escapeHtml(video.embedUrl)}" title="${escapeHtml(video.title)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+              <div id="videoOverlay" onclick="handlePlayClick('${escapeHtml(video.id)}')" style="position: absolute; inset: 0; background: url('${escapeHtml(video.thumbnail)}') center/cover; display: grid; place-items: center; cursor: pointer; z-index: 10;">
+                <div style="background: rgba(0,0,0,0.7); padding: 12px 24px; border-radius: 8px; font-weight: bold; color: #fff; display: flex; align-items: center; gap: 10px; font-size: 16px;">
+                  <i class="fa-solid fa-circle-play" style="font-size: 28px;"></i> Putar Video
+                </div>
               </div>
             </div>
           </div>

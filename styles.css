@@ -1895,3 +1895,156 @@ body:not(.light) .empty-state-rich h3 { color: #ffffff !important; }
   .empty-state-rich p.muted { font-size: 12px; }
   .empty-actions a { font-size: 12px !important; padding: 9px 15px !important; }
 }
+
+/* ==========================================================
+   📺 STICKY PLAYER — HALAMAN WATCH (#5)
+========================================================== */
+.watch-player-sticky {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 80px;
+  z-index: 5;
+}
+@media (max-width: 768px) {
+  .watch-player-sticky {
+    position: relative;
+    top: auto;
+    z-index: auto;
+  }
+}
+
+/* ==========================================================
+   📐 HEADER MENgecil SAAT SCROLL (#8)
+========================================================== */
+.topbar, .subnav, .brand, .search-box {
+  transition: min-height 0.2s ease, padding 0.2s ease, height 0.2s ease, width 0.2s ease;
+}
+@media (min-width: 769px) {
+  .site-header.header-shrunk .topbar {
+    min-height: 50px !important;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  .site-header.header-shrunk .brand {
+    width: 148px !important;
+    height: 28px !important;
+  }
+  .site-header.header-shrunk .search-box {
+    height: 36px !important;
+  }
+  .site-header.header-shrunk .subnav {
+    min-height: 40px !important;
+    padding-bottom: 0;
+  }
+  .site-header.header-shrunk .subnav a {
+    padding: 5px 2px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================================
+   🔍 SEARCH RICH RESULTS (#14)
+========================================================== */
+.search-suggestions {
+  max-height: 480px;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+.search-suggestions::-webkit-scrollbar { width: 6px; }
+.search-suggestions::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.search-section {
+  border-bottom: 1px solid var(--line);
+  padding: 4px 0;
+}
+.search-section:last-of-type { border-bottom: 0; }
+.search-section-title {
+  padding: 8px 15px 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+.search-suggestions .search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 15px;
+  font-size: 13px;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 0 !important;
+  transition: background 0.15s;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.search-suggestions .search-result-item:hover {
+  background: var(--soft) !important;
+}
+.search-suggestions .search-result-item i {
+  width: 14px;
+  color: var(--muted);
+  font-size: 11px;
+  flex-shrink: 0;
+  text-align: center;
+}
+.search-result-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search-result-meta {
+  font-size: 11px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.search-suggestions .search-all-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 15px;
+  background: var(--soft);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 0 !important;
+}
+.search-suggestions .search-all-link:hover {
+  background: var(--line) !important;
+}
+
+/* WYNG overrides */
+body:not(.light) .search-suggestions .search-result-item {
+  color: #e8eaf6 !important;
+  border-bottom: 0 !important;
+}
+body:not(.light) .search-suggestions .search-result-item:hover {
+  background: #1a1d2f !important;
+}
+body:not(.light) .search-suggestions .search-result-item i {
+  color: #c7f66b !important;
+}
+body:not(.light) .search-result-meta { color: #8b90ab !important; }
+body:not(.light) .search-section-title { color: #8b90ab !important; }
+body:not(.light) .search-section { border-bottom: 1px solid #1c1f32 !important; }
+body:not(.light) .search-suggestions .search-all-link {
+  background: #17192b !important;
+  color: #c7f66b !important;
+  border-bottom: 0 !important;
+}
+body:not(.light) .search-suggestions .search-all-link:hover {
+  background: #1a1d2f !important;
+}
+
+@media (max-width: 680px) {
+  .search-suggestions { max-height: 380px; }
+  .search-result-item { padding: 7px 12px; font-size: 12px; }
+  .search-section-title { padding: 6px 12px 3px; font-size: 9px; }
+  .search-all-link { padding: 10px 12px; font-size: 11.5px; }
+}

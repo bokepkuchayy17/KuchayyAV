@@ -723,8 +723,8 @@ function renderHome(page = 1) {
   const startIndex = (page - 1) * ITEMS_PER_PAGE;
   const currentVideos = processedVideos.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
-  if (processedVideos.length === 0) {
-    appContainer.innerHTML = `<div class="empty-state"><p>Tidak ada video yang cocok.</p></div>`;
+    if (processedVideos.length === 0) {
+    renderEmptyState();
     return;
   }
 

@@ -354,12 +354,31 @@ async function loadStats() {
     const views7d = last7.reduce((s, x) => s + x.views, 0);
     const uniques7d = last7.reduce((s, x) => s + x.uniques, 0);
 
+        // ===== Muat statistik negara =====
+    let countries = [];
+    try {
+      const q = query(collection(db, 'stats_countries'), orderBy('views', 'desc'), limit(20));
+      const snap = await getDocs(q);
+      snap.forEach(docSnap => {
+        const d = docSnap.data();
+        countries.push({
+          countryCode: d.countryCode || docSnap.id,
+          views: d.views || 0,
+          uniques: d.uniques || 0
+        });
+      });
+    } catch (e) {
+      console.warn('loadStats countries gagal:', e);
+    }
+    // ================================
+
     return {
       total,
       today: todayDoc,
       daily,
       views7d,
-      uniques7d
+      uniques7d,
+      countries
     };
   } catch (e) {
     console.warn('loadStats gagal:', e);

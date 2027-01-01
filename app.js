@@ -1126,6 +1126,104 @@ function setAdminSetting(key, val) {
   } catch (e) {}
 }
 
+// ==========================================
+// #55 TEMPLATE DESKRIPSI (ADMIN)
+// ==========================================
+const DEFAULT_DESC_TEMPLATES = [
+  { id: 'tpl-default-1', name: 'ABG / Bocil', builtin: true, text: 'abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmax,' },
+  { id: 'tpl-default-2', name: 'Viral Umum', builtin: true, text: 'viral, terbaru, trending, hot, populer, skandal viral, viral tiktok, viral twitter, viral telegram' },
+  { id: 'tpl-default-3', name: 'Lokal Indonesia', builtin: true, text: 'lokal, indonesia, jawa, sunda, jakarta, bandung, surabaya, medan, makassar, semarang' }
+];
+
+function getCustomDescTemplates() {
+  try { return JSON.parse(localStorage.getItem('kuchayy_desc_templates') || '[]'); }
+  catch (e) { return []; }
+}
+function setCustomDescTemplates(arr) {
+  try { localStorage.setItem('kuchayy_desc_templates', JSON.stringify(arr)); } catch (e) {}
+}
+function getAllDescTemplates() {
+  return [...DEFAULT_DESC_TEMPLATES, ...getCustomDescTemplates()];
+}
+
+function renderDescTemplateChips() {
+  const box = document.getElementById('admDescTemplateChips');
+  if (!box) return;
+  const all = getAllDescTemplates();
+  box.innerHTML = all.map(t => `
+    <span class="adm-tpl-chip">
+      <button type="button" class="adm-tpl-chip-fill" onclick="fillDescTemplate('${t.id}')" title="Isi deskripsi dengan template &quot;${escapeHtml(t.name)}&quot;">${escapeHtml(t.name)}</button>
+      ${t.builtin ? '' : `<button type="button" class="adm-tpl-chip-del" onclick="deleteDescTemplate('${t.id}')" title="Hapus template"><i class="fa-solid fa-xmark"></i></button>`}
+    </span>`).join('');
+}
+
+function fillDescTemplate(tplId) {
+  const tpl = getAllDescTemplates().find(t => t.id === tplId);
+  if (!tpl) return;
+  const ta = document.getElementById('admDesc');
+  if (!ta) return;
+  ta.value = tpl.text;
+  ta.focus();
+  showToast('Template "' + tpl.name + '" diterapkan');
+}
+
+function saveCurrentDescAsTemplate() {
+  const ta = document.getElementById('admDesc');
+  if (!ta) return;
+  const text = ta.value.trim();
+  if (!text) { showAdminMsg('Deskripsi kosong. Tulis dulu sebelum disimpan sebagai template.'); return; }
+  const name = prompt('Nama template (misal: "Viral 2025"):');
+  if (!name || !name.trim()) return;
+  const cleanName = name.trim();
+  const custom = getCustomDescTemplates();
+  if (custom.some(t => t.name.toLowerCase() === cleanName.toLowerCase())) {
+    showAdminMsg('Template dengan nama itu sudah ada.');
+    return;
+  }
+  const id = 'tpl-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  custom.push({ id, name: cleanName, text, builtin: false });
+  setCustomDescTemplates(custom);
+  renderDescTemplateChips();
+  clearAdminMsg();
+  showToast('Template "' + cleanName + '" disimpan.');
+}
+
+function deleteDescTemplate(tplId) {
+  const custom = getCustomDescTemplates();
+  const filtered = custom.filter(t => t.id !== tplId);
+  if (filtered.length === custom.length) return;
+  if (!confirm('Hapus template ini?')) return;
+  setCustomDescTemplates(filtered);
+  renderDescTemplateChips();
+  showToast('Template dihapus.');
+}
+
+window.fillDescTemplate = fillDescTemplate;
+window.saveCurrentDescAsTemplate = saveCurrentDescAsTemplate;
+window.deleteDescTemplate = deleteDescTemplate;
+
+// ==========================================
+// #56 NORMALISASI & CEK DUPLIKAT EMBED URL
+// ==========================================
+function normalizeEmbedUrl(url) {
+  const s = String(url || '').trim();
+  if (!s) return '';
+  try {
+    const u = new URL(s);
+    return (u.protocol + '//' + u.hostname).toLowerCase() + u.pathname.replace(/\/+$/, '') + (u.search || '');
+  } catch (e) {
+    return s;
+  }
+}
+function isDuplicateEmbedUrl(embedUrl, excludeVideoId = null) {
+  const norm = normalizeEmbedUrl(embedUrl);
+  if (!norm) return false;
+  return videos.some(v => {
+    if (excludeVideoId && v.id === excludeVideoId) return false;
+    return normalizeEmbedUrl(v.embedUrl) === norm;
+  });
+}
+
 window.saveAdminSettings = function() {
   const imgbb = (document.getElementById('admImgbbKey')?.value || '').trim();
   const gh = (document.getElementById('admGhToken')?.value || '').trim();
@@ -1605,6 +1703,12 @@ function renderAdminPage(userArg) {
 
               <div class="auth-field">
                 <label>Deskripsi / Tag (pisahkan dengan koma)</label>
+                <div class="adm-desc-tpl-bar">
+                  <div id="admDescTemplateChips" class="adm-desc-tpl-chips"></div>
+                  <button type="button" class="adm-tpl-save-btn" onclick="saveCurrentDescAsTemplate()" title="Simpan isi deskripsi saat ini sebagai template baru">
+                    <i class="fa-solid fa-floppy-disk"></i> Simpan sebagai template
+                  </button>
+                </div>
                 <textarea id="admDesc" style="min-height:70px" placeholder="abg, viral, terbaru">abg, skandal, terbaru, viral, bocil, tocil, hyper, keenakan, pacar, mulus, meki pink, cantik, tobrut, ngentod pacar, ngewe pacar, tocil hyper, keenakan bngett, sange parah, cewek colmek, coolmax,</textarea>
               </div>
 
@@ -1671,6 +1775,7 @@ function renderAdminPage(userArg) {
     });
   });
 
+  renderDescTemplateChips();
   window.switchAdminView('stats');
 }
 
@@ -1973,6 +2078,13 @@ window.handleAdminEditVideo = async function(event, videoId) {
     return;
   }
 
+  // #56 Cek duplikat embedUrl (kecuali video ini sendiri)
+  if (isDuplicateEmbedUrl(embedUrl, videoId)) {
+    const existing = videos.find(v => v.id !== videoId && normalizeEmbedUrl(v.embedUrl) === normalizeEmbedUrl(embedUrl));
+    if (msg) { msg.textContent = 'URL embed ini sudah dipakai di video "' + (existing?.title || existing?.id || 'lain') + '".'; msg.style.display = 'block'; }
+    return;
+  }
+
   const btn = document.getElementById('editSubmitBtn');
   if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...'; }
 
@@ -2031,6 +2143,13 @@ async function handleAdminAddVideo(event) {
 
   if (!title || !duration || !embedUrl || !thumbUrl) {
     showAdminMsg('Judul, durasi, Embed URL, dan Thumbnail URL wajib diisi.');
+    return;
+  }
+
+  // #56 Cek duplikat embedUrl
+  if (isDuplicateEmbedUrl(embedUrl)) {
+    const existing = videos.find(v => normalizeEmbedUrl(v.embedUrl) === normalizeEmbedUrl(embedUrl));
+    showAdminMsg('URL embed ini sudah dipakai di video "' + (existing?.title || existing?.id || 'lain') + '". Gunakan URL lain atau edit video yang ada.');
     return;
   }
 

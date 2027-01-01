@@ -931,7 +931,13 @@ function initApp() {
     });
   }
 
-  const subnav = document.getElementById('subnav');
+    const subnav = document.getElementById('subnav');
+
+  // #12 Tampilkan skeleton watch lebih awal saat user langsung buka halaman nonton
+  if (pageParam === 'watch' && idParam) {
+    appContainer.innerHTML = renderWatchSkeleton();
+    if (subnav) subnav.style.display = 'none';
+  }
 
   (async () => {
     await mergeRemoteVideos();

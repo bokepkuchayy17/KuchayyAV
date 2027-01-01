@@ -332,29 +332,97 @@ async function handleSubmitComment(event, videoId) {
 }
 
 // ==========================================
-// AUTOCOMPLETE PENCARIAN
+// AUTOCOMPLETE PENCARIAN — HASIL LEBIH KAYA
 // ==========================================
 function initAutocomplete() {
   const searchInput = document.getElementById('searchInput');
   const suggestionsBox = document.getElementById('searchSuggestions');
   if (!searchInput || !suggestionsBox) return;
+
   searchInput.addEventListener('input', function() {
     const query = this.value.toLowerCase().trim();
     suggestionsBox.innerHTML = '';
-    if (query.length < 2) { suggestionsBox.classList.remove('active'); return; }
-    const matches = videos.filter(v => (v.title || '').toLowerCase().includes(query)).slice(0, 5);
-    if (matches.length > 0) {
-      matches.forEach(video => {
-        const a = document.createElement('a');
-        a.href = `?page=watch&id=${encodeURIComponent(video.id)}`;
-        a.innerHTML = `<i class="fa-solid fa-magnifying-glass" style="font-size:10px;margin-right:8px"></i> ${escapeHtml(video.title)}`;
-        suggestionsBox.appendChild(a);
-      });
-      suggestionsBox.classList.add('active');
-    } else {
+
+    if (query.length < 2) {
       suggestionsBox.classList.remove('active');
+      return;
     }
+
+    // Video cocok
+    const videoMatches = videos.filter(v =>
+      (v.title || '').toLowerCase().includes(query)
+    ).slice(0, 4);
+
+    // Kategori cocok
+    const categories = getUniqueCategories();
+    const categoryMatches = categories.filter(c =>
+      c.toLowerCase().includes(query)
+    ).slice(0, 3);
+
+    // Tag cocok (dari semua deskripsi video)
+    const tagCounts = {};
+    videos.forEach(v => {
+      if (!v.description) return;
+      v.description.split(',').forEach(t => {
+        const tag = t.trim().toLowerCase();
+        if (tag && tag.length < 25) {
+          tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+        }
+      });
+    });
+    const tagMatches = Object.entries(tagCounts)
+      .filter(([tag]) => tag.includes(query))
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 4);
+
+    let html = '';
+
+    if (videoMatches.length > 0) {
+      html += '<div class="search-section"><div class="search-section-title">Video</div>';
+      videoMatches.forEach(video => {
+        html += `<a href="?page=watch&id=${encodeURIComponent(video.id)}" class="search-result-item">
+          <i class="fa-solid fa-play"></i>
+          <span class="search-result-text">${escapeHtml(video.title)}</span>
+          <span class="search-result-meta">${escapeHtml(video.duration || '')}</span>
+        </a>`;
+      });
+      html += '</div>';
+    }
+
+    if (categoryMatches.length > 0) {
+      html += '<div class="search-section"><div class="search-section-title">Kategori</div>';
+      categoryMatches.forEach(cat => {
+        const count = videos.filter(v => v.category === cat).length;
+        html += `<a href="?sort=${encodeURIComponent(currentSort)}&cat=${encodeURIComponent(cat)}" class="search-result-item">
+          <i class="fa-solid fa-folder"></i>
+          <span class="search-result-text">${escapeHtml(cat)}</span>
+          <span class="search-result-meta">${count} video</span>
+        </a>`;
+      });
+      html += '</div>';
+    }
+
+    if (tagMatches.length > 0) {
+      html += '<div class="search-section"><div class="search-section-title">Tag</div>';
+      tagMatches.forEach(([tag, count]) => {
+        html += `<a href="?q=${encodeURIComponent(tag)}&sort=${encodeURIComponent(currentSort)}" class="search-result-item">
+          <i class="fa-solid fa-hashtag"></i>
+          <span class="search-result-text">${escapeHtml(tag)}</span>
+          <span class="search-result-meta">${count} video</span>
+        </a>`;
+      });
+      html += '</div>';
+    }
+
+    html += `<a href="?q=${encodeURIComponent(query)}&sort=${encodeURIComponent(currentSort)}" class="search-all-link">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span>Lihat semua hasil untuk "<strong>${escapeHtml(query)}</strong>"</span>
+    </a>`;
+
+    suggestionsBox.innerHTML = html;
+    suggestionsBox.classList.add('active');
   });
+
   document.addEventListener('click', (e) => {
     if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
       suggestionsBox.classList.remove('active');

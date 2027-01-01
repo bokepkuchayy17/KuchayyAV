@@ -1845,6 +1845,32 @@ async function loadAdminStats() {
       </div>
     </div>`;
 
+    // ===== Negara/wilayah pengunjung =====
+  const countryList = (stats.countries || []).slice(0, 10);
+  const totalCountryViews = countryList.reduce((s, c) => s + (c.views || 0), 0);
+
+  const getCountryName = (code) => {
+    try {
+      const dn = new Intl.DisplayNames(['id'], { type: 'region' });
+      return dn.of(code) || code;
+    } catch (e) { return code; }
+  };
+
+  const countriesHTML = countryList.length
+    ? `<div class="adm-country-list">${countryList.map(c => {
+        const pct = totalCountryViews > 0 ? Math.round((c.views / totalCountryViews) * 100) : 0;
+        return `
+          <div class="adm-country-row">
+            <span class="adm-country-name">${escapeHtml(getCountryName(c.countryCode))}</span>
+            <div class="adm-country-bar-bg">
+              <div class="adm-country-bar-fill" style="width:${pct}%"></div>
+            </div>
+            <span class="adm-country-count">${pct}%</span>
+          </div>`;
+      }).join('')}</div>`
+    : '<p class="muted" style="font-size:11px">Belum ada data negara.</p>';
+  // =====================================
+
   const topHTML = topVideos.map(v => `
     <div class="adm-top-item">
       <img src="${escapeHtml(v.thumbnail)}" alt="" onerror="this.style.display='none'">

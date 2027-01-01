@@ -81,6 +81,88 @@ function generateTags(description) {
 }
 
 // ==========================================
+// #18 BADGE "BARU" — video < 3 hari
+// ==========================================
+function isNewVideo(video) {
+  if (!video || !video.id) return false;
+  const m = String(video.id).match(/^vid-(\d+)$/);
+  if (!m) return false;
+  const ts = parseInt(m[1], 10);
+  if (!ts || ts < 1000000000000) return false; // bukan timestamp ms yang valid
+  const ageMs = Date.now() - ts;
+  return ageMs >= 0 && ageMs < 3 * 24 * 60 * 60 * 1000;
+}
+
+// ==========================================
+// #12 SKELETON HALAMAN WATCH
+// ==========================================
+function renderWatchSkeleton() {
+  const relatedSkeleton = Array.from({ length: 6 }).map(() => `
+    <div class="skeleton-related">
+      <div class="skeleton-img" style="width:115px;aspect-ratio:16/9;border-radius:5px;flex:0 0 115px"></div>
+      <div style="flex:1">
+        <div class="skeleton-text" style="margin:0 0 6px"></div>
+        <div class="skeleton-text short" style="margin:0"></div>
+      </div>
+    </div>
+  `).join('');
+
+  return `
+    <div class="page-shell">
+      <div class="detail-layout">
+        <div>
+          <div class="skeleton-watch-player"></div>
+          <div class="skeleton-text" style="height:20px;margin:15px 0 8px;max-width:80%"></div>
+          <div class="skeleton-text short" style="margin:0 0 16px;height:12px"></div>
+          <div class="skeleton-text" style="margin:0 0 6px;height:11px"></div>
+          <div class="skeleton-text short" style="margin:0 0 16px;height:11px"></div>
+          <div class="skeleton-watch-actions"></div>
+        </div>
+        <div>
+          <div class="skeleton-text" style="height:18px;margin:0 0 12px;width:60%"></div>
+          ${relatedSkeleton}
+        </div>
+      </div>
+    </div>`;
+}
+
+// ==========================================
+// #16 EMPTY STATE KONTEKSTUAL
+// ==========================================
+function renderEmptyState() {
+  const hasFilter = !!(currentSearch || currentCategory);
+
+  if (hasFilter) {
+    let targetParts = [];
+    if (currentSearch) targetParts.push(`kata kunci "<strong>${escapeHtml(currentSearch)}</strong>"`);
+    if (currentCategory) targetParts.push(`kategori "<strong>${escapeHtml(currentCategory)}</strong>"`);
+    const target = targetParts.join(' dan ');
+
+    appContainer.innerHTML = `
+      <div class="empty-state-rich">
+        <div class="empty-icon"><i class="fa-regular fa-face-frown"></i></div>
+        <h3>Tidak ada video untuk ${target}</h3>
+        <p class="muted">Coba kata kunci lain, atau lihat semua video yang tersedia.</p>
+        <div class="empty-actions">
+          <a href="?sort=${encodeURIComponent(currentSort)}" class="primary-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:10px 18px">
+            <i class="fa-solid fa-house"></i> Lihat semua video
+          </a>
+          ${currentSearch ? `<a href="?sort=${encodeURIComponent(currentSort)}${currentCategory ? `&cat=${encodeURIComponent(currentCategory)}` : ''}" class="secondary-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:10px 18px">
+            <i class="fa-solid fa-xmark"></i> Hapus pencarian
+          </a>` : ''}
+        </div>
+      </div>`;
+  } else {
+    appContainer.innerHTML = `
+      <div class="empty-state-rich">
+        <div class="empty-icon"><i class="fa-regular fa-folder-open"></i></div>
+        <h3>Belum ada video</h3>
+        <p class="muted">Video akan muncul di sini setelah ditambahkan.</p>
+      </div>`;
+  }
+}
+
+// ==========================================
 // RIWAYAT TONTONAN
 // ==========================================
 function saveToHistory(videoId) {

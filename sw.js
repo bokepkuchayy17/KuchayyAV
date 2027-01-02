@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kuchayy-v83';
+const CACHE_NAME = 'kuchayy-v84';
 
 const CORE_ASSETS = [
   '/',

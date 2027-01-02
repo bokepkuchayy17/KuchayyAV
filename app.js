@@ -751,9 +751,9 @@ function handlePlayClick(videoId) {
       const prevViews = Number(video.views) || 0;
       video.views = prevViews + 1;
 
-      const statLine = document.querySelector('.stat-line');
-      if (statLine) {
-        statLine.innerHTML = `<i class="fa-regular fa-eye"></i> ${formatNumber(video.views || 0)} tayangan &bull; <i class="fa-solid fa-heart" style="color:var(--muted)"></i> ${formatNumber(getDisplayLikes(video))} suka`;
+            const viewsEl = document.querySelector('.stat-views-val');
+      if (viewsEl) {
+        animateNumber(viewsEl, prevViews, video.views, 450);
       }
 
       if (window.KDB?.incrementVideoViews) {

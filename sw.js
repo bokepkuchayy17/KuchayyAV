@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kuchayy-v84';
+const CACHE_NAME = 'kuchayy-v85';
 
 const CORE_ASSETS = [
   '/',
@@ -37,8 +37,12 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-
   if (
+    url.hostname.includes('github.com') ||
+    url.hostname.includes('githubusercontent.com') ||
+    url.hostname.includes('rapidfire.cc') ||
+  if (
+    url.hostname.includes('rapidfire.cc') ||
     url.hostname.includes('rapidfire.cc') ||
     url.hostname.includes('wyng') ||
     url.hostname.includes('magsrv.com') ||

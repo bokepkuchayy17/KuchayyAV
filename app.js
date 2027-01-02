@@ -2706,8 +2706,23 @@ function initAgeGate() {
     verified = false;
   }
 
+  const maybeShowWelcome = () => {
+    try {
+      if (localStorage.getItem('kuchayy_disable_ads') === '1') return;
+      if (localStorage.getItem('kuchayy_tutorial_seen') === 'true') return;
+      const p = (new URLSearchParams(location.search).get('page') || '').toLowerCase();
+      if (['admin', 'login', 'register', 'profile'].includes(p)) return;
+      setTimeout(() => {
+        if (typeof window.openTutorialModal === 'function') {
+          window.openTutorialModal({ welcome: true });
+        }
+      }, 350);
+    } catch (e) {}
+  };
+
   if (verified) {
     gate.classList.remove('show');
+    maybeShowWelcome();
     return;
   }
 
@@ -2722,6 +2737,7 @@ function initAgeGate() {
       try { localStorage.setItem(KEY, 'true'); } catch (e) {}
       gate.classList.remove('show');
       document.body.style.overflow = '';
+      maybeShowWelcome();
     });
   }
 

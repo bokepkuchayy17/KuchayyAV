@@ -1361,8 +1361,14 @@ function initApp() {
     if (subnav) subnav.style.display = 'none';
   }
 
-  (async () => {
+    (async () => {
     await mergeRemoteVideos();
+
+    if (window.__KDB_QUOTA_EXHAUSTED__) {
+      renderMaintenanceOverlay('Kuota database Firestore harian telah habis.');
+      if (subnav) subnav.style.display = 'none';
+      return;
+    }
 
     if (pageParam !== 'admin' && window.KDB && typeof window.KDB.trackVisit === 'function') {
       let pageType = 'other';

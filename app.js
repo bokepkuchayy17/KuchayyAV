@@ -577,9 +577,10 @@ async function handleWatchLike(videoId) {
     btn.classList.toggle('liked', nowLiked);
     btn.innerHTML = `<i class="${nowLiked ? 'fa-solid' : 'fa-regular'} fa-heart"></i> ${nowLiked ? 'Disukai' : 'Suka'}`;
   }
-  const statLine = document.querySelector('.stat-line');
-  if (statLine && video) {
-    statLine.innerHTML = `<i class="fa-regular fa-eye"></i> ${formatNumber(video.views || 0)} tayangan &bull; <i class="fa-solid fa-heart" style="color:var(--muted)"></i> ${formatNumber(getDisplayLikes(video))} suka`;
+    const likesEl = document.querySelector('.stat-likes-val');
+  if (likesEl && video) {
+    const oldLikes = parseInt(likesEl.textContent.replace(/\D/g, ''), 10) || 0;
+    animateNumber(likesEl, oldLikes, getDisplayLikes(video), 450);
   }
 }
 

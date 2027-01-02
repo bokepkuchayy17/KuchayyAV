@@ -795,7 +795,9 @@ function getProcessedVideos() {
     case 'random':
       result.sort(() => Math.random() - 0.5);
       break;
-    case 'trending':
+        case 'trending':
+      result.sort((a, b) => getVideoHotScore(b) - getVideoHotScore(a));
+      break;
     default:
       result.sort((a, b) => (b.views || 0) - (a.views || 0));
       break;

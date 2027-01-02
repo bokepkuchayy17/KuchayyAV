@@ -41,9 +41,6 @@ self.addEventListener('fetch', (event) => {
     url.hostname.includes('github.com') ||
     url.hostname.includes('githubusercontent.com') ||
     url.hostname.includes('rapidfire.cc') ||
-  if (
-    url.hostname.includes('rapidfire.cc') ||
-    url.hostname.includes('rapidfire.cc') ||
     url.hostname.includes('wyng') ||
     url.hostname.includes('magsrv.com') ||
     url.hostname.includes('allorigins.win') ||

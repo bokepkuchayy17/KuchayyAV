@@ -954,6 +954,267 @@ function renderStaticPage(pageName) {
   appContainer.innerHTML = `<div class="page-shell"><div class="text-panel"><h1 class="page-title">${escapeHtml(page.title)}</h1><div style="line-height:1.8;color:var(--text)">${page.content}</div><p style="margin-top:30px;padding-top:20px;border-top:1px solid var(--line)"><a href="?sort=latest" style="color:var(--muted);text-decoration:underline"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</a></p></div></div>`;
 }
 
+
+// ==========================================
+// #3 ANIMASI ANGKA (COUNT-UP)
+// ==========================================
+function animateNumber(el, from, to, duration = 400) {
+  if (!el) return;
+  if (el._animFrame) cancelAnimationFrame(el._animFrame);
+
+  const start = Number(from) || 0;
+  const end = Number(to) || 0;
+
+  if (start === end || duration <= 0) {
+    el.textContent = formatNumber(end);
+    return;
+  }
+
+  const startTime = performance.now();
+  function step(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(start + (end - start) * eased);
+    el.textContent = formatNumber(current);
+    if (progress < 1) {
+      el._animFrame = requestAnimationFrame(step);
+    } else {
+      el._animFrame = null;
+    }
+  }
+  el._animFrame = requestAnimationFrame(step);
+}
+
+function renderStatLine(video) {
+  return `<i class="fa-regular fa-eye"></i> <span class="stat-views-val">${formatNumber(video.views || 0)}</span> tayangan &bull; <i class="fa-solid fa-heart" style="color:var(--muted)"></i> <span class="stat-likes-val">${formatNumber(getDisplayLikes(video))}</span> suka`;
+}
+
+// ==========================================
+// #12 TRENDING BY VELOCITY
+// ==========================================
+function getVideoHotScore(video) {
+  const views = Number(video.views) || 0;
+  if (views === 0) return 0;
+
+  let createdMs = null;
+  const ca = video.createdAt;
+  if (ca) {
+    if (typeof ca.toMillis === 'function') createdMs = ca.toMillis();
+    else if (typeof ca.seconds === 'number') createdMs = ca.seconds * 1000;
+    else if (typeof ca === 'number') createdMs = ca;
+    else if (typeof ca === 'string') createdMs = new Date(ca).getTime();
+  }
+  if (!createdMs) {
+    const m = String(video.id || '').match(/^vid-(\d+)$/);
+    if (m) {
+      const ts = parseInt(m[1], 10);
+      if (ts > 1000000000000) createdMs = ts;
+    }
+  }
+
+  const fallbackAge = 30 * 24 * 60 * 60 * 1000;
+  const ageMs = createdMs ? Math.max(0, Date.now() - createdMs) : fallbackAge;
+  const ageHours = ageMs / (1000 * 60 * 60);
+  return views / Math.pow(ageHours + 2, 1.5);
+}
+
+// ==========================================
+// #6 SCROLL PROGRESS BAR DI HALAMAN WATCH
+// ==========================================
+function initScrollProgress() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('page') !== 'watch') return;
+  if (document.getElementById('scrollProgressBar')) return;
+
+  const bar = document.createElement('div');
+  bar.id = 'scrollProgressBar';
+  bar.className = 'scroll-progress-bar';
+  bar.innerHTML = '<div class="scroll-progress-fill"></div>';
+  document.body.appendChild(bar);
+
+  const fill = bar.querySelector('.scroll-progress-fill');
+  function update() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    fill.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+
+// ==========================================
+// #7 RIPPLE EFFECT TOMBOL
+// ==========================================
+function initRipple() {
+  const RIPPLE_TARGETS = '.primary-btn, .secondary-btn, .page-btn, .view-btn, .btn-google';
+
+  document.addEventListener('click', function(e) {
+    const target = e.target.closest(RIPPLE_TARGETS);
+    if (!target) return;
+
+    const rect = target.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const x = e.clientX - rect.left - size / 2;
+    const y = e.clientY - rect.top - size / 2;
+
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+    target.appendChild(ripple);
+
+    setTimeout(() => { try { ripple.remove(); } catch (err) {} }, 620);
+  }, true);
+}
+
+// ==========================================
+// #11 RIWAYAT PENCARIAN
+// ==========================================
+const SEARCH_HISTORY_KEY = 'kuchayy_search_history';
+
+function getSearchHistory() {
+  try { return JSON.parse(localStorage.getItem(SEARCH_HISTORY_KEY) || '[]'); }
+  catch (e) { return []; }
+}
+function addSearchHistory(query) {
+  if (!query || !query.trim()) return;
+  const q = query.trim();
+  if (q.length < 2) return;
+  let history = getSearchHistory();
+  history = history.filter(x => x.toLowerCase() !== q.toLowerCase());
+  history.unshift(q);
+  history = history.slice(0, 8);
+  try { localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(history)); } catch (e) {}
+}
+
+function showSearchHistory() {
+  const suggestionsBox = document.getElementById('searchSuggestions');
+  if (!suggestionsBox) return;
+
+  const history = getSearchHistory();
+  if (history.length === 0) {
+    suggestionsBox.classList.remove('active');
+    return;
+  }
+
+  let html = `<div class="search-section">
+    <div class="search-section-title">
+      <span>Pencarian Terakhir</span>
+      <button type="button" class="search-history-clear" onclick="clearSearchHistory(event)" title="Hapus semua">
+        <i class="fa-solid fa-trash-can"></i> Hapus
+      </button>
+    </div>`;
+
+  history.forEach(q => {
+    html += `<div class="search-history-item">
+      <a href="?q=${encodeURIComponent(q)}&sort=${encodeURIComponent(currentSort)}" class="search-result-item">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span class="search-result-text">${escapeHtml(q)}</span>
+      </a>
+      <button type="button" class="search-history-del" onclick="removeSearchHistory(event, '${escapeHtml(q)}')" title="Hapus">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>`;
+  });
+
+  html += '</div>';
+  suggestionsBox.innerHTML = html;
+  suggestionsBox.classList.add('active');
+}
+
+window.clearSearchHistory = function(e) {
+  if (e) e.preventDefault();
+  try { localStorage.removeItem(SEARCH_HISTORY_KEY); } catch (err) {}
+  const suggestionsBox = document.getElementById('searchSuggestions');
+  if (suggestionsBox) suggestionsBox.classList.remove('active');
+};
+
+window.removeSearchHistory = function(e, q) {
+  if (e) { e.preventDefault(); e.stopPropagation(); }
+  const history = getSearchHistory().filter(x => x !== q);
+  try { localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(history)); } catch (err) {}
+  showSearchHistory();
+};
+
+// ==========================================
+// #18 QR CODE SHARE
+// ==========================================
+window.handleQRShare = function(videoId) {
+  const video = videos.find(v => v.id === videoId);
+  if (!video) return;
+  const origin = window.location.origin;
+  const url = `${origin}/?page=watch&id=${encodeURIComponent(videoId)}`;
+  window.openQRCodeModal(url, video.title);
+};
+
+window.openQRCodeModal = function(url, title) {
+  const existing = document.getElementById('qrModal');
+  if (existing) existing.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'qrModal';
+  modal.className = 'qr-modal';
+  const encodedUrl = encodeURIComponent(url);
+
+  modal.innerHTML = `
+    <div class="qr-modal-box">
+      <div class="qr-modal-header">
+        <h3><i class="fa-solid fa-qrcode"></i> Scan QR Code</h3>
+        <button type="button" class="qr-modal-close" onclick="closeQRCodeModal()" aria-label="Tutup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="qr-modal-body">
+        <p class="qr-modal-hint">Scan dengan kamera HP untuk membuka halaman ini:</p>
+        <div class="qr-code-wrap">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=${encodedUrl}"
+               alt="QR Code" class="qr-code-img"
+               onerror="this.parentElement.innerHTML='<p class=&quot;muted&quot;>Gagal memuat QR</p>'">
+        </div>
+        <p class="qr-modal-title">${escapeHtml(title || '')}</p>
+        <div class="qr-modal-actions">
+          <a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="secondary-btn qr-action-btn">
+            <i class="fa-solid fa-external-link"></i> Buka
+          </a>
+          <button type="button" class="secondary-btn qr-action-btn" onclick="copyQRUrl('${escapeHtml(url)}')">
+            <i class="fa-solid fa-copy"></i> Salin Link
+          </button>
+        </div>
+      </div>
+    </div>`;
+
+  document.body.appendChild(modal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) window.closeQRCodeModal();
+  });
+
+  document.addEventListener('keydown', function escQr(ev) {
+    if (ev.key === 'Escape') {
+      window.closeQRCodeModal();
+      document.removeEventListener('keydown', escQr);
+    }
+  });
+};
+
+window.closeQRCodeModal = function() {
+  const m = document.getElementById('qrModal');
+  if (m) m.remove();
+};
+
+window.copyQRUrl = async function(url) {
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast('Link disalin!');
+  } catch (e) {
+    prompt('Salin link:', url);
+  }
+};
+
 // ==========================================
 // ROUTER
 // ==========================================

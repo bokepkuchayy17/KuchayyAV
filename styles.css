@@ -2442,3 +2442,154 @@ body:not(.light) .search-history-item .search-result-item i {
   .tutorial-welcome-notice strong { font-size: 12px; }
   .tutorial-welcome-notice p { font-size: 11.5px; }
 }
+
+/* ==========================================================
+   🛠️ MAINTENANCE — KUOTA FIRESTORE HABIS
+========================================================== */
+.maintenance-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(199, 246, 107, 0.08), transparent 55%),
+    radial-gradient(circle at 15% 85%, rgba(92, 225, 230, 0.06), transparent 50%),
+    #0b0c15;
+  color: #e8eaf6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.maintenance-card {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(180deg, #121421 0%, #0e101a 100%);
+  border: 1px solid #22253b;
+  border-radius: 22px;
+  padding: 30px 22px 24px;
+  text-align: center;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.82), 0 0 34px rgba(199,246,107,0.08);
+  animation: maintPop .28s ease-out;
+}
+@keyframes maintPop {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.maintenance-icon {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #17192b;
+  border: 1px solid #2a2e47;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  color: #c7f66b;
+  box-shadow: inset 0 0 20px rgba(199,246,107,0.08);
+}
+.maintenance-icon-badge {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffb84d;
+  color: #1a1200;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  border: 2px solid #121421;
+  box-shadow: 0 4px 12px rgba(0,0,0,.5);
+}
+.maintenance-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  color: #fff;
+}
+.maintenance-subtitle {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #c7f66b;
+}
+.maintenance-desc {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #c4c9e0;
+}
+.maintenance-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  text-align: left;
+  padding: 12px 14px;
+  background: rgba(199,246,107,.07);
+  border: 1px solid rgba(199,246,107,.25);
+  border-left: 3px solid #c7f66b;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #c4c9e0;
+  margin-bottom: 18px;
+}
+.maintenance-info i {
+  color: #c7f66b;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.maintenance-info strong { color: #fff; }
+.maintenance-actions { display: flex; justify-content: center; }
+.maintenance-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+  font-size: 13px !important;
+  background: #c7f66b !important;
+  border: 1px solid #c7f66b !important;
+  color: #0d1007 !important;
+  box-shadow: 0 8px 24px rgba(199,246,107,.32) !important;
+  cursor: pointer;
+}
+.maintenance-btn:hover { background: #b4e858 !important; }
+.maintenance-foot {
+  margin: 14px 0 0;
+  font-size: 11px;
+  color: #7e84a0;
+}
+body.light .maintenance-overlay {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(199,246,107,.25), transparent 55%),
+    #f4f4f4;
+  color: #151515;
+}
+body.light .maintenance-card {
+  background: #fff;
+  border-color: #ddd;
+  box-shadow: 0 20px 60px rgba(0,0,0,.15);
+}
+body.light .maintenance-title { color: #151515; }
+body.light .maintenance-desc { color: #444; }
+body.light .maintenance-info { color: #333; background: rgba(199,246,107,.25); border-color: #b9e85f; }
+body.light .maintenance-icon { background: #f0f0f0; border-color: #ddd; }
+@media (max-width: 680px) {
+  .maintenance-card { padding: 24px 17px 20px; border-radius: 18px; }
+  .maintenance-icon { width: 64px; height: 64px; font-size: 25px; margin-bottom: 14px; }
+  .maintenance-icon-badge { width: 26px; height: 26px; font-size: 11px; }
+  .maintenance-title { font-size: 17px; }
+  .maintenance-subtitle { font-size: 12px; }
+  .maintenance-desc { font-size: 12px; }
+  .maintenance-info { font-size: 11px; padding: 10px 11px; }
+  .maintenance-btn { font-size: 12px !important; padding: 10px 18px !important; }
+}

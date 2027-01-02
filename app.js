@@ -339,14 +339,20 @@ function initAutocomplete() {
   const suggestionsBox = document.getElementById('searchSuggestions');
   if (!searchInput || !suggestionsBox) return;
 
+    searchInput.addEventListener('focus', function() {
+    if (this.value.trim() === '') {
+      showSearchHistory();
+    }
+  });
+
   searchInput.addEventListener('input', function() {
     const query = this.value.toLowerCase().trim();
     suggestionsBox.innerHTML = '';
-
-    if (query.length < 2) {
-      suggestionsBox.classList.remove('active');
+    if (query.length === 0) {
+      showSearchHistory();
       return;
     }
+    if (query.length < 2) { suggestionsBox.classList.remove('active'); return; }
 
     // Video cocok
     const videoMatches = videos.filter(v =>

@@ -1255,10 +1255,11 @@ function initApp() {
   const searchInput = document.getElementById('searchInput');
   if (searchInput) searchInput.value = currentSearch;
 
-  if (searchForm) {
+    if (searchForm) {
     searchForm.addEventListener('submit', function(e) {
       e.preventDefault();
       const q = searchInput.value.trim();
+      addSearchHistory(q);
       const params = new URLSearchParams();
       params.set('sort', currentSort);
       if (q) params.set('q', q);

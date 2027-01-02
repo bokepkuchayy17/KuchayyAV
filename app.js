@@ -918,7 +918,7 @@ function renderWatchPage(videoId) {
               </div>
             </div>
           </div>
-          <div class="video-error-notice"><i class="fa-solid fa-triangle-exclamation"></i> <span>Jika video tidak bisa terputar, silakan ikuti petunjuknya <a href="${TUTORIAL_URL}" target="_blank">di sini</a>.</span></div>
+          <div class="video-error-notice"><i class="fa-solid fa-triangle-exclamation"></i> <span>Jika video tidak bisa terputar, silakan ikuti petunjuknya <a href="#" onclick="event.preventDefault(); openTutorialModal({ welcome: false });">di sini</a>.</span></div>
           <h1 class="detail-title">${escapeHtml(video.title)}</h1>
           <div>${video.category ? `<span class="badge"><i class="fa-solid fa-folder" style="margin-right:4px"></i> ${escapeHtml(video.category)}</span>` : ''}</div>
           ${generateTags(video.description)}
@@ -928,7 +928,7 @@ function renderWatchPage(videoId) {
                         <button class="secondary-btn" onclick="handleShare('${escapeHtml(video.id)}')"><i class="fa-solid fa-share-nodes"></i> Bagikan</button>
             <button class="secondary-btn" onclick="handleQRShare('${escapeHtml(video.id)}')"><i class="fa-solid fa-qrcode"></i> QR Code</button>
             <button class="secondary-btn" style="background:#1e1e1e;border-color:#333;color:#fff" onclick="handleDownloadClick()"><i class="fa-solid fa-download"></i> Download</button>
-            <a href="${TUTORIAL_URL}" target="_blank" class="secondary-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;"><i class="fa-solid fa-circle-question"></i> Tutorial Nonton</a>
+            <button type="button" class="secondary-btn" onclick="openTutorialModal({ welcome: false })"><i class="fa-solid fa-circle-question"></i> Tutorial Nonton</button>
             <a href="index.html" class="secondary-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; flex: 1 1 100%; margin-top: 10px;"><i class="fa-solid fa-house"></i> Kembali ke Beranda</a>
           </div>
           <div class="comments-section">

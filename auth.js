@@ -121,7 +121,10 @@ function markQuotaExceeded(e) {
 async function loadVideos() {
   try {
     const q = query(collection(db, "videos"), orderBy("createdAt", "desc"));
-    const snap = await getDocs(q);
+    const snap = await Promise.race([
+      getDocs(q),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore timeout')), 6000))
+    ]);
     const list = [];
     snap.forEach(docSnap => {
       const data = docSnap.data();

@@ -147,7 +147,7 @@ function isNewVideo(video) {
   const m = String(video.id).match(/^vid-(\d+)$/);
   if (!m) return false;
   const ts = parseInt(m[1], 10);
-  if (!ts || ts < 1000000000000) return false; // bukan timestamp ms yang valid
+  if (!ts || ts < 1000000000000) return false;
   const ageMs = Date.now() - ts;
   return ageMs >= 0 && ageMs < 3 * 24 * 60 * 60 * 1000;
 }
@@ -380,7 +380,7 @@ async function handleSubmitComment(event, videoId) {
     const _v2 = videos.find(v => v.id === videoId);
     if (_v2) _v2.commentsCount = (_v2.commentsCount || 0) + 1;
     await renderComments(videoId);
-    } catch (e) {
+  } catch (e) {
     if (isFirestoreQuotaErrorClient(e)) {
       renderMaintenanceOverlay('Kuota database Firestore harian telah habis.');
     } else {
@@ -402,7 +402,7 @@ function initAutocomplete() {
   const suggestionsBox = document.getElementById('searchSuggestions');
   if (!searchInput || !suggestionsBox) return;
 
-    searchInput.addEventListener('focus', function() {
+  searchInput.addEventListener('focus', function() {
     if (this.value.trim() === '') {
       showSearchHistory();
     }
@@ -417,18 +417,15 @@ function initAutocomplete() {
     }
     if (query.length < 2) { suggestionsBox.classList.remove('active'); return; }
 
-    // Video cocok
     const videoMatches = videos.filter(v =>
       (v.title || '').toLowerCase().includes(query)
     ).slice(0, 4);
 
-    // Kategori cocok
     const categories = getUniqueCategories();
     const categoryMatches = categories.filter(c =>
       c.toLowerCase().includes(query)
     ).slice(0, 3);
 
-    // Tag cocok (dari semua deskripsi video)
     const tagCounts = {};
     videos.forEach(v => {
       if (!v.description) return;
@@ -613,7 +610,7 @@ async function toggleLike(videoId) {
     setLikedVideos(arr);
     if (video) video.likes = res.likes;
     return res;
-    } catch (e) {
+  } catch (e) {
     if (isFirestoreQuotaErrorClient(e)) {
       renderMaintenanceOverlay('Kuota database Firestore harian telah habis.');
     } else {
@@ -644,7 +641,7 @@ async function handleWatchLike(videoId) {
     btn.classList.toggle('liked', nowLiked);
     btn.innerHTML = `<i class="${nowLiked ? 'fa-solid' : 'fa-regular'} fa-heart"></i> ${nowLiked ? 'Disukai' : 'Suka'}`;
   }
-    const likesEl = document.querySelector('.stat-likes-val');
+  const likesEl = document.querySelector('.stat-likes-val');
   if (likesEl && video) {
     const oldLikes = parseInt(likesEl.textContent.replace(/\D/g, ''), 10) || 0;
     animateNumber(likesEl, oldLikes, getDisplayLikes(video), 450);
@@ -728,6 +725,7 @@ function initTheme() {
     localStorage.setItem('theme', isLight ? 'light' : 'dark');
   });
 }
+
 // ==========================================
 // #8 HEADER MENgecil SAAT SCROLL
 // ==========================================
@@ -819,7 +817,7 @@ function handlePlayClick(videoId) {
       const prevViews = Number(video.views) || 0;
       video.views = prevViews + 1;
 
-            const viewsEl = document.querySelector('.stat-views-val');
+      const viewsEl = document.querySelector('.stat-views-val');
       if (viewsEl) {
         animateNumber(viewsEl, prevViews, video.views, 450);
       }
@@ -869,7 +867,7 @@ function getProcessedVideos() {
     case 'random':
       result.sort(() => Math.random() - 0.5);
       break;
-        case 'trending':
+    case 'trending':
       result.sort((a, b) => getVideoHotScore(b) - getVideoHotScore(a));
       break;
     default:
@@ -885,7 +883,7 @@ function renderHome(page = 1) {
   const startIndex = (page - 1) * ITEMS_PER_PAGE;
   const currentVideos = processedVideos.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
-    if (processedVideos.length === 0) {
+  if (processedVideos.length === 0) {
     renderEmptyState();
     return;
   }
@@ -918,7 +916,7 @@ function renderHome(page = 1) {
     const liked = isLiked(video.id);
     gridHTML += `
       <article class="video-card">
-                <a href="?page=watch&id=${encodeURIComponent(video.id)}" class="thumb-link" onclick="handleVideoClick(event, '${escapeHtml(video.id)}')">
+        <a href="?page=watch&id=${encodeURIComponent(video.id)}" class="thumb-link" onclick="handleVideoClick(event, '${escapeHtml(video.id)}')">
           <img src="${escapeHtml(video.thumbnail)}" alt="${escapeHtml(video.title)}" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/400x225?text=No+Thumbnail'">
           ${isNewVideo(video) ? '<span class="badge-new">BARU</span>' : ''}
           <span class="duration-pill">${escapeHtml(video.duration || '0:00')}</span>
@@ -934,6 +932,7 @@ function renderHome(page = 1) {
               <span class="comment-inline"><i class="fa-regular fa-comment-dots"></i> ${formatNumber(video.commentsCount || 0)}</span>
             </div>
           </div>
+        </div>
       </article>`;
   });
   gridHTML += `</div>`;
@@ -974,7 +973,7 @@ function renderWatchPage(videoId) {
     <div class="page-shell">
       <div class="detail-layout">
         <div>
-                    <div class="watch-player-sticky">
+          <div class="watch-player-sticky">
             <div style="position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 9px; overflow: hidden; background: #000;">
               <iframe id="videoIframe" class="player" data-src="${escapeHtml(video.embedUrl)}" title="${escapeHtml(video.title)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
               <div id="videoOverlay" onclick="handlePlayClick('${escapeHtml(video.id)}')" style="position: absolute; inset: 0; background: url('${escapeHtml(video.thumbnail)}') center/cover; display: grid; place-items: center; cursor: pointer; z-index: 10;">
@@ -988,10 +987,10 @@ function renderWatchPage(videoId) {
           <h1 class="detail-title">${escapeHtml(video.title)}</h1>
           <div>${video.category ? `<span class="badge"><i class="fa-solid fa-folder" style="margin-right:4px"></i> ${escapeHtml(video.category)}</span>` : ''}</div>
           ${generateTags(video.description)}
-                    <div class="stat-line">${renderStatLine(video)}</div>
+          <div class="stat-line">${renderStatLine(video)}</div>
           <div class="detail-actions">
             <button class="primary-btn ${liked ? 'liked' : ''}" id="likeBtn" onclick="handleWatchLike('${escapeHtml(video.id)}')"><i class="${liked ? 'fa-solid' : 'fa-regular'} fa-heart"></i> ${liked ? 'Disukai' : 'Suka'}</button>
-                        <button class="secondary-btn" onclick="handleShare('${escapeHtml(video.id)}')"><i class="fa-solid fa-share-nodes"></i> Bagikan</button>
+            <button class="secondary-btn" onclick="handleShare('${escapeHtml(video.id)}')"><i class="fa-solid fa-share-nodes"></i> Bagikan</button>
             <button class="secondary-btn" onclick="handleQRShare('${escapeHtml(video.id)}')"><i class="fa-solid fa-qrcode"></i> QR Code</button>
             <button class="secondary-btn" style="background:#1e1e1e;border-color:#333;color:#fff" onclick="handleDownloadClick()"><i class="fa-solid fa-download"></i> Download</button>
             <button type="button" class="secondary-btn" onclick="openTutorialModal({ welcome: false })"><i class="fa-solid fa-circle-question"></i> Tutorial Nonton</button>
@@ -1030,7 +1029,6 @@ function renderStaticPage(pageName) {
   }
   appContainer.innerHTML = `<div class="page-shell"><div class="text-panel"><h1 class="page-title">${escapeHtml(page.title)}</h1><div style="line-height:1.8;color:var(--text)">${page.content}</div><p style="margin-top:30px;padding-top:20px;border-top:1px solid var(--line)"><a href="?sort=latest" style="color:var(--muted);text-decoration:underline"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</a></p></div></div>`;
 }
-
 
 // ==========================================
 // #3 ANIMASI ANGKA (COUNT-UP)
@@ -1310,7 +1308,7 @@ function initApp() {
   if (qParam) currentSearch = qParam;
   if (catParam) currentCategory = catParam;
 
-    initTheme();
+  initTheme();
   initMobileMenu();
   initCategoryMenu();
   initScrollToTop();
@@ -1324,7 +1322,7 @@ function initApp() {
   const searchInput = document.getElementById('searchInput');
   if (searchInput) searchInput.value = currentSearch;
 
-    if (searchForm) {
+  if (searchForm) {
     searchForm.addEventListener('submit', function(e) {
       e.preventDefault();
       const q = searchInput.value.trim();
@@ -1361,43 +1359,69 @@ function initApp() {
     });
   }
 
-    const subnav = document.getElementById('subnav');
+  const subnav = document.getElementById('subnav');
 
-  // #12 Tampilkan skeleton watch lebih awal saat user langsung buka halaman nonton
-  if (pageParam === 'watch' && idParam) {
+  // Render halaman current berdasarkan data lokal dulu (biar tidak stuck di skeleton)
+  const renderCurrentPage = () => {
+    if (pageParam === 'watch' && idParam) {
+      const found = videos.some(v => v.id === idParam);
+      if (!found) return 'not-found';
+      renderWatchPage(idParam);
+      if (subnav) subnav.style.display = 'none';
+      return 'ok';
+    }
+    if (pageParam === 'login' || pageParam === 'register' || pageParam === 'profile' || pageParam === 'admin') {
+      if (subnav) subnav.style.display = 'none';
+      return 'ok';
+    }
+    if (pageParam === 'upload') {
+      renderComingSoon(pageParam);
+      if (subnav) subnav.style.display = 'none';
+      return 'ok';
+    }
+    if (pageParam) {
+      renderStaticPage(pageParam);
+      if (subnav) subnav.style.display = 'none';
+      return 'ok';
+    }
+    renderHome(1);
+    return 'ok';
+  };
+
+  const initialRenderResult = renderCurrentPage();
+
+  if (initialRenderResult === 'not-found') {
+    // Watch page: video belum ada di lokal, tampilkan skeleton sambil tunggu Firestore
     appContainer.innerHTML = renderWatchSkeleton();
     if (subnav) subnav.style.display = 'none';
   }
 
-    (async () => {
-    await mergeRemoteVideos();
+  // Load Firestore di background
+  (async () => {
+    try {
+      await mergeRemoteVideos();
 
-    if (window.__KDB_QUOTA_EXHAUSTED__) {
-      renderMaintenanceOverlay('Kuota database Firestore harian telah habis.');
-      if (subnav) subnav.style.display = 'none';
-      return;
-    }
+      if (window.__KDB_QUOTA_EXHAUSTED__) {
+        renderMaintenanceOverlay('Kuota database Firestore harian telah habis.');
+        return;
+      }
 
-    if (pageParam !== 'admin' && window.KDB && typeof window.KDB.trackVisit === 'function') {
-      let pageType = 'other';
-      if (!pageParam) pageType = 'home';
-      else if (pageParam === 'watch') pageType = 'watch';
-      window.KDB.trackVisit({ pageType, videoId: idParam || '' }).catch(() => {});
-    }
+      if (pageParam !== 'admin' && window.KDB && typeof window.KDB.trackVisit === 'function') {
+        let pageType = 'other';
+        if (!pageParam) pageType = 'home';
+        else if (pageParam === 'watch') pageType = 'watch';
+        window.KDB.trackVisit({ pageType, videoId: idParam || '' }).catch(() => {});
+      }
 
-    if (pageParam === 'watch' && idParam) {
-      renderWatchPage(idParam);
-      if (subnav) subnav.style.display = 'none';
-    } else if (pageParam === 'login' || pageParam === 'register' || pageParam === 'profile' || pageParam === 'admin') {
-      if (subnav) subnav.style.display = 'none';
-    } else if (pageParam === 'upload') {
-      renderComingSoon(pageParam);
-      if (subnav) subnav.style.display = 'none';
-    } else if (pageParam) {
-      renderStaticPage(pageParam);
-      if (subnav) subnav.style.display = 'none';
-    } else {
-      renderHome(1);
+      if (initialRenderResult === 'not-found' || !pageParam) {
+        renderCurrentPage();
+        if (pageParam === 'watch' && idParam) {
+          const v = videos.find(x => x.id === idParam);
+          if (v) renderComments(v.id);
+        }
+      }
+    } catch (e) {
+      console.warn('mergeRemoteVideos gagal:', e);
     }
   })();
 }
@@ -2370,7 +2394,6 @@ async function loadAdminStats() {
       </div>
     </div>`;
 
-    // ===== Negara/wilayah pengunjung =====
   const countryList = (stats.countries || []).slice(0, 10);
   const totalCountryViews = countryList.reduce((s, c) => s + (c.views || 0), 0);
 
@@ -2394,7 +2417,6 @@ async function loadAdminStats() {
           </div>`;
       }).join('')}</div>`
     : '<p class="muted" style="font-size:11px">Belum ada data negara.</p>';
-  // =====================================
 
   const topHTML = topVideos.map(v => `
     <div class="adm-top-item">
@@ -2439,13 +2461,14 @@ async function loadAdminStats() {
     </div>
     ${chartHTML}
 
-        <div class="adm-stats-section-title"><span>Perangkat Pengunjung</span></div>
+    <div class="adm-stats-section-title"><span>Perangkat Pengunjung</span></div>
     ${devicesHTML}
 
     <div class="adm-stats-section-title"><span>Negara / Wilayah Pengunjung</span></div>
     ${countriesHTML}
 
     <div class="adm-stats-section-title"><span>Top 5 Video Terpopuler</span></div>
+    <div class="adm-top-list">${topHTML}</div>
   `;
 }
 
@@ -2631,7 +2654,6 @@ window.handleAdminEditVideo = async function(event, videoId) {
     return;
   }
 
-  // #56 Cek duplikat embedUrl (kecuali video ini sendiri)
   if (isDuplicateEmbedUrl(embedUrl, videoId)) {
     const existing = videos.find(v => v.id !== videoId && normalizeEmbedUrl(v.embedUrl) === normalizeEmbedUrl(embedUrl));
     if (msg) { msg.textContent = 'URL embed ini sudah dipakai di video "' + (existing?.title || existing?.id || 'lain') + '".'; msg.style.display = 'block'; }
@@ -2699,7 +2721,6 @@ async function handleAdminAddVideo(event) {
     return;
   }
 
-  // #56 Cek duplikat embedUrl
   if (isDuplicateEmbedUrl(embedUrl)) {
     const existing = videos.find(v => normalizeEmbedUrl(v.embedUrl) === normalizeEmbedUrl(embedUrl));
     showAdminMsg('URL embed ini sudah dipakai di video "' + (existing?.title || existing?.id || 'lain') + '". Gunakan URL lain atau edit video yang ada.');
@@ -2882,7 +2903,7 @@ function refreshLikeButtons() {
       const liked = isLiked(vid);
       watchBtn.classList.toggle('liked', liked);
       watchBtn.innerHTML = `<i class="${liked ? 'fa-solid' : 'fa-regular'} fa-heart"></i> ${liked ? 'Disukai' : 'Suka'}`;
-            const statLine = document.querySelector('.stat-line');
+      const statLine = document.querySelector('.stat-line');
       if (video && statLine) {
         statLine.innerHTML = renderStatLine(video);
       }
@@ -2954,6 +2975,60 @@ window.setAdsDisabled = function(disabled) {
     else localStorage.removeItem('kuchayy_disable_ads');
   } catch (e) {}
   window.location.reload();
+};
+
+// ==========================================
+// TUTORIAL MODAL (fallback)
+// ==========================================
+window.openTutorialModal = function(opts) {
+  opts = opts || {};
+  const welcome = !!opts.welcome;
+
+  const existing = document.getElementById('tutorialModal');
+  if (existing) existing.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'tutorialModal';
+  modal.style.cssText = 'position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto;';
+  modal.innerHTML = `
+    <div style="width:100%;max-width:560px;background:linear-gradient(180deg,#121421 0%,#0e101a 100%);border:1px solid #22253b;border-radius:18px;padding:20px;color:#e8eaf6;box-shadow:0 20px 60px rgba(0,0,0,0.75);margin:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:15px;font-weight:800;color:#c7f66b;text-transform:uppercase;letter-spacing:0.4px;">
+          <i class="fa-solid fa-circle-question"></i> ${welcome ? 'Selamat Datang di KuchayyAV' : 'Tutorial Nonton'}
+        </h3>
+        <button type="button" onclick="closeTutorialModal()" style="background:transparent;border:1px solid #2a2e47;color:#c7f66b;width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:13px;">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p style="font-size:13px;color:#c4c9e0;margin:0 0 12px;line-height:1.55;">
+        ${welcome ? 'Tonton video singkat di bawah untuk melihat cara memutar video di KuchayyAV.' : 'Jika video tidak bisa terputar, ikuti panduan di video singkat ini.'}
+      </p>
+      <video src="${TUTORIAL_VIDEO_URL}" controls playsinline preload="metadata"
+        style="width:100%;border-radius:10px;background:#000;max-height:360px;display:block;"></video>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <a href="${TUTORIAL_URL}" target="_blank" rel="noopener"
+           style="flex:1;background:#141726;border:1px solid #2a2e47;color:#e8eaf6;border-radius:999px;padding:10px 16px;font-size:12.5px;font-weight:700;text-align:center;text-decoration:none;">
+          <i class="fa-solid fa-book"></i> Panduan Lengkap
+        </a>
+        <button type="button" onclick="closeTutorialModal()"
+          style="flex:1;background:#c7f66b;border:1px solid #c7f66b;color:#0d1007;border-radius:999px;padding:10px 16px;font-size:12.5px;font-weight:800;cursor:pointer;">
+          <i class="fa-solid fa-check"></i> Mengerti
+        </button>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) window.closeTutorialModal();
+  });
+};
+
+window.closeTutorialModal = function() {
+  const m = document.getElementById('tutorialModal');
+  if (m) {
+    try { localStorage.setItem('kuchayy_tutorial_seen', 'true'); } catch (e) {}
+    m.remove();
+  }
 };
 
 // ==========================================
@@ -3129,76 +3204,3 @@ window.setAdsDisabled = function(disabled) {
 
   document.body.appendChild(toggle);
 })();
-
-// ==========================================
-// POPUP VIDEO TUTORIAL (welcome untuk pengunjung baru)
-// ==========================================
-const TUTORIAL_VIDEO_URL = "https://github.com/bokepkuchayy17/KuchayyAV/releases/download/tutorial-v1/lv_0_20261228232313.mp4";
-
-window.openTutorialModal = function(opts) {
-  const existing = document.getElementById('tutorialModal');
-  if (existing) existing.remove();
-
-  const options = opts || {};
-  const showWelcome = options.welcome !== false;
-
-  const modal = document.createElement('div');
-  modal.id = 'tutorialModal';
-  modal.className = 'tutorial-modal';
-
-  modal.innerHTML = `
-    <div class="tutorial-modal-box">
-      <div class="tutorial-modal-header">
-        <h3><i class="fa-solid fa-circle-play"></i> Tutorial Nonton</h3>
-        <button type="button" class="tutorial-modal-close" onclick="closeTutorialModal()" aria-label="Tutup">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <div class="tutorial-modal-body">
-        ${showWelcome ? `
-          <div class="tutorial-welcome-notice">
-            <i class="fa-solid fa-bullhorn"></i>
-            <div>
-              <strong>Situs ini memiliki iklan.</strong>
-              <p>Sebelum menggunakan situs, ikuti tutorial berikut agar kamu tahu trik mengatasi iklannya.</p>
-            </div>
-          </div>
-        ` : ''}
-        <div class="tutorial-video-wrap">
-          <video id="tutorialVideo" class="tutorial-video" controls playsinline preload="metadata">
-            <source src="${TUTORIAL_VIDEO_URL}" type="video/mp4">
-            Browser Anda tidak mendukung pemutaran video.
-          </video>
-        </div>
-        <div class="tutorial-modal-actions">
-          <button type="button" class="primary-btn tutorial-action-btn" onclick="closeTutorialModal()">
-            <i class="fa-solid fa-check"></i> Saya mengerti, mulai
-          </button>
-        </div>
-      </div>
-    </div>`;
-
-  document.body.appendChild(modal);
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) window.closeTutorialModal();
-  });
-
-  document.addEventListener('keydown', function escTut(ev) {
-    if (ev.key === 'Escape') {
-      window.closeTutorialModal();
-      document.removeEventListener('keydown', escTut);
-    }
-  });
-};
-
-window.closeTutorialModal = function() {
-  try { localStorage.setItem('kuchayy_tutorial_seen', 'true'); } catch (e) {}
-
-  const m = document.getElementById('tutorialModal');
-  if (m) {
-    const vid = m.querySelector('video');
-    if (vid) { try { vid.pause(); } catch (e) {} }
-    m.remove();
-  }
-};

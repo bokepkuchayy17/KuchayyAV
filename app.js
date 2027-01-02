@@ -2766,11 +2766,15 @@ function initAgeGate() {
 
   const maybeShowWelcome = () => {
     try {
+      if (window.__KDB_QUOTA_EXHAUSTED__) return;
+      if (document.getElementById('maintenanceOverlay')) return;
       if (localStorage.getItem('kuchayy_disable_ads') === '1') return;
       if (localStorage.getItem('kuchayy_tutorial_seen') === 'true') return;
       const p = (new URLSearchParams(location.search).get('page') || '').toLowerCase();
       if (['admin', 'login', 'register', 'profile'].includes(p)) return;
       setTimeout(() => {
+        if (window.__KDB_QUOTA_EXHAUSTED__) return;
+        if (document.getElementById('maintenanceOverlay')) return;
         if (typeof window.openTutorialModal === 'function') {
           window.openTutorialModal({ welcome: true });
         }

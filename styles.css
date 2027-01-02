@@ -2048,3 +2048,255 @@ body:not(.light) .search-suggestions .search-all-link:hover {
   .search-section-title { padding: 6px 12px 3px; font-size: 9px; }
   .search-all-link { padding: 10px 12px; font-size: 11.5px; }
 }
+
+/* ==========================================================
+   🔢 ANIMASI ANGKA — helper visual (#3)
+========================================================== */
+.stat-views-val, .stat-likes-val {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* ==========================================================
+   📏 SCROLL PROGRESS BAR — HALAMAN WATCH (#6)
+========================================================== */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: transparent;
+  z-index: 9998;
+  pointer-events: none;
+}
+.scroll-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #c7f66b 0%, #9be04a 50%, #5ce1e6 100%);
+  box-shadow: 0 0 10px rgba(199, 246, 107, 0.6);
+  transition: width 0.08s linear;
+}
+body:not(.light) .scroll-progress-fill {
+  background: linear-gradient(90deg, #c7f66b 0%, #5ce1e6 100%);
+}
+
+/* ==========================================================
+   💧 RIPPLE EFFECT — TOMBOL (#7)
+========================================================== */
+.primary-btn, .secondary-btn, .page-btn, .view-btn, .btn-google {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(0);
+  animation: rippleExpand 0.6s ease-out;
+  pointer-events: none;
+  z-index: 0;
+}
+body:not(.light) .primary-btn .ripple,
+body:not(.light) .secondary-btn .ripple,
+body:not(.light) .page-btn .ripple,
+body:not(.light) .view-btn .ripple {
+  background: rgba(199, 246, 107, 0.35);
+}
+@keyframes rippleExpand {
+  to {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================
+   🕘 RIWAYAT PENCARIAN (#11)
+========================================================== */
+.search-history-item {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-bottom: 0 !important;
+}
+.search-history-item .search-result-item {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 0 !important;
+  padding-right: 8px;
+}
+.search-history-del {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  padding: 8px 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 12px;
+  transition: color 0.15s;
+}
+.search-history-del:hover {
+  color: #ff647c;
+}
+.search-history-clear {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  padding: 2px 6px;
+  font-size: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: all 0.15s;
+}
+.search-history-clear:hover {
+  color: #ff647c;
+  background: rgba(255, 100, 124, 0.1);
+}
+.search-history-clear i {
+  font-size: 9px;
+  margin-right: 3px;
+}
+body:not(.light) .search-history-del { color: #8b90ab !important; }
+body:not(.light) .search-history-del:hover { color: #ff647c !important; }
+body:not(.light) .search-history-clear { color: #8b90ab !important; }
+body:not(.light) .search-history-clear:hover { color: #ff647c !important; background: rgba(255, 100, 124, 0.12) !important; }
+body:not(.light) .search-history-item .search-result-item i {
+  color: #8b90ab !important;
+}
+
+/* ==========================================================
+   📱 QR CODE MODAL (#18)
+========================================================== */
+.qr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: qrFadeIn 0.2s ease-out;
+}
+@keyframes qrFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.qr-modal-box {
+  width: 100%;
+  max-width: 380px;
+  background: linear-gradient(180deg, #121421 0%, #0e101a 100%);
+  border: 1px solid #22253b;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+  color: #e8eaf6;
+  overflow: hidden;
+  animation: qrSlideUp 0.25s ease-out;
+}
+@keyframes qrSlideUp {
+  from { transform: translateY(16px) scale(0.97); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+.qr-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid #22253b;
+}
+.qr-modal-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.qr-modal-header h3 i {
+  color: #c7f66b;
+}
+.qr-modal-close {
+  background: transparent;
+  border: 1px solid #2a2e47;
+  color: #c7f66b;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  transition: all 0.15s;
+}
+.qr-modal-close:hover {
+  border-color: #c7f66b;
+  background: rgba(199, 246, 107, 0.1);
+}
+.qr-modal-body {
+  padding: 20px 18px 22px;
+  text-align: center;
+}
+.qr-modal-hint {
+  margin: 0 0 16px;
+  font-size: 12.5px;
+  color: #8b90ab;
+  line-height: 1.5;
+}
+.qr-code-wrap {
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 12px;
+  display: inline-block;
+  margin: 0 auto 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+.qr-code-img {
+  display: block;
+  width: 240px;
+  height: 240px;
+  border-radius: 6px;
+}
+.qr-modal-title {
+  margin: 0 0 18px;
+  font-size: 12.5px;
+  color: #c4c9e0;
+  font-weight: 500;
+  line-height: 1.4;
+  max-height: 3em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.qr-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.qr-action-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+@media (max-width: 680px) {
+  .qr-modal-box { max-width: 340px; }
+  .qr-code-img { width: 200px; height: 200px; }
+  .qr-modal-header { padding: 14px 16px; }
+  .qr-modal-header h3 { font-size: 12.5px; }
+  .qr-modal-body { padding: 16px 14px 18px; }
+}

@@ -88,6 +88,35 @@ function isAdmin(user = currentUser) {
   return ADMIN_EMAILS.map(e => e.toLowerCase()).includes(user.email.toLowerCase());
 }
 
+// ==========================================
+// DETEKSI KUOTA FIRESTORE HABIS
+// ==========================================
+function isFirestoreQuotaError(e) {
+  if (!e) return false;
+  const code = String(e.code || '').toLowerCase();
+  const msg = String(e.message || '').toLowerCase();
+  const status = e.status || e.statusCode;
+  return (
+    code === 'resource-exhausted' ||
+    code === '8' ||
+    status === 429 ||
+    msg.includes('quota') ||
+    msg.includes('resource exhausted') ||
+    msg.includes('resource-exhausted') ||
+    msg.includes('too many requests')
+  );
+}
+
+function markQuotaExceeded(e) {
+  if (!isFirestoreQuotaError(e)) return;
+  try {
+    window.__KDB_QUOTA_EXHAUSTED__ = true;
+    window.dispatchEvent(new CustomEvent('k-db-quota-exceeded', {
+      detail: { message: e?.message || 'Kuota Firestore habis' }
+    }));
+  } catch (err) {}
+}
+
 // ===== FIRESTORE: VIDEO =====
 async function loadVideos() {
   try {
@@ -96,7 +125,7 @@ async function loadVideos() {
     const list = [];
     snap.forEach(docSnap => {
       const data = docSnap.data();
-            list.push({
+      list.push({
         id: docSnap.id,
         title: data.title || "Tanpa Judul",
         thumbnail: data.thumbnail || "",
@@ -113,35 +142,51 @@ async function loadVideos() {
     return list;
   } catch (e) {
     console.warn("Gagal load videos:", e);
+    markQuotaExceeded(e);
     return [];
   }
 }
 
 async function addVideo(data) {
-  const id = data.id || `vid-${Date.now()}`;
-  await setDoc(doc(db, "videos", id), {
-    ...data,
-    id,
-    commentsCount: 0,
-    createdAt: serverTimestamp()
-  });
-  return id;
+  try {
+    const id = data.id || `vid-${Date.now()}`;
+    await setDoc(doc(db, "videos", id), {
+      ...data,
+      id,
+      commentsCount: 0,
+      createdAt: serverTimestamp()
+    });
+    return id;
+  } catch (e) {
+    markQuotaExceeded(e);
+    throw e;
+  }
 }
 
 async function updateVideo(videoId, data) {
-  if (!videoId) throw new Error('Video ID wajib diisi.');
-  const clean = {};
-  const allowed = ['title','thumbnail','duration','category','description','embedUrl','views','likes','commentsCount'];
-  allowed.forEach(k => {
-    if (data[k] !== undefined) clean[k] = data[k];
-  });
-  clean.updatedAt = serverTimestamp();
-  await setDoc(doc(db, 'videos', videoId), clean, { merge: true });
-  return { id: videoId, ...clean };
+  try {
+    if (!videoId) throw new Error('Video ID wajib diisi.');
+    const clean = {};
+    const allowed = ['title','thumbnail','duration','category','description','embedUrl','views','likes','commentsCount'];
+    allowed.forEach(k => {
+      if (data[k] !== undefined) clean[k] = data[k];
+    });
+    clean.updatedAt = serverTimestamp();
+    await setDoc(doc(db, 'videos', videoId), clean, { merge: true });
+    return { id: videoId, ...clean };
+  } catch (e) {
+    markQuotaExceeded(e);
+    throw e;
+  }
 }
 
 async function deleteVideo(videoId) {
-  await deleteDoc(doc(db, "videos", videoId));
+  try {
+    await deleteDoc(doc(db, "videos", videoId));
+  } catch (e) {
+    markQuotaExceeded(e);
+    throw e;
+  }
 }
 
 // ===== KOMENTAR GLOBAL (FIRESTORE) =====
@@ -168,6 +213,7 @@ async function loadComments(videoId) {
     return list;
   } catch (e) {
     console.warn("Gagal load komentar:", e);
+    markQuotaExceeded(e);
     return [];
   }
 }
@@ -190,24 +236,38 @@ async function addComment(videoId, text) {
     createdAt: serverTimestamp()
   };
 
-  await setDoc(commentRef, payload);
+  try {
+    await setDoc(commentRef, payload);
+  } catch (e) {
+    markQuotaExceeded(e);
+    throw e;
+  }
 
   try {
     await setDoc(doc(db, "videos", videoId), {
       commentsCount: increment(1)
     }, { merge: true });
-  } catch (e) {}
+  } catch (e) {
+    markQuotaExceeded(e);
+  }
 
   return { id: commentRef.id, ...payload };
 }
 
 async function deleteComment(videoId, commentId) {
-  await deleteDoc(doc(db, "videos", videoId, "comments", commentId));
+  try {
+    await deleteDoc(doc(db, "videos", videoId, "comments", commentId));
+  } catch (e) {
+    markQuotaExceeded(e);
+    throw e;
+  }
   try {
     await setDoc(doc(db, "videos", videoId), {
       commentsCount: increment(-1)
     }, { merge: true });
-  } catch (e) {}
+  } catch (e) {
+    markQuotaExceeded(e);
+  }
 }
 
 // ===== STATISTIK PENGUNJUNG =====
@@ -255,7 +315,6 @@ async function trackVisit(opts = {}) {
       }
     } catch (e) {}
 
-    // ===== Ambil kode negara (API gratis, tanpa Key) =====
     let countryCode = '';
     try {
       const geoRes = await fetch('https://ipapi.co/json/', { cache: 'no-store' });
@@ -263,10 +322,7 @@ async function trackVisit(opts = {}) {
         const geoData = await geoRes.json();
         countryCode = (geoData.country_code || '').toUpperCase();
       }
-    } catch (e) {
-      // Gagal geolokasi — abaikan, tidak mengganggu statistik utama
-    }
-    // ====================================================
+    } catch (e) {}
 
     const dailyRef = doc(db, 'stats_daily', today);
     const dailyData = {
@@ -291,7 +347,6 @@ async function trackVisit(opts = {}) {
     totalData[device] = increment(1);
     await setDoc(totalRef, totalData, { merge: true });
 
-    // ===== Tulis ke koleksi statistik negara =====
     if (countryCode) {
       const countryRef = doc(db, 'stats_countries', countryCode);
       const countryData = {
@@ -302,10 +357,9 @@ async function trackVisit(opts = {}) {
       if (isNewVisitor) countryData.uniques = increment(1);
       await setDoc(countryRef, countryData, { merge: true });
     }
-    // =============================================
-
   } catch (e) {
     console.warn('trackVisit gagal:', e);
+    markQuotaExceeded(e);
   }
 }
 
@@ -326,7 +380,7 @@ async function loadStats() {
           tablet: d.tablet || 0
         };
       }
-    } catch (e) {}
+    } catch (e) { markQuotaExceeded(e); }
 
     let daily = [];
     try {
@@ -346,7 +400,7 @@ async function loadStats() {
         });
       });
       daily.sort((a, b) => a.date.localeCompare(b.date));
-    } catch (e) {}
+    } catch (e) { markQuotaExceeded(e); }
 
     const todayKey = getTodayKey();
     const todayDoc = daily.find(x => x.date === todayKey) || { views: 0, uniques: 0 };
@@ -355,7 +409,6 @@ async function loadStats() {
     const views7d = last7.reduce((s, x) => s + x.views, 0);
     const uniques7d = last7.reduce((s, x) => s + x.uniques, 0);
 
-        // ===== Muat statistik negara =====
     let countries = [];
     try {
       const q = query(collection(db, 'stats_countries'), orderBy('views', 'desc'), limit(20));
@@ -368,10 +421,7 @@ async function loadStats() {
           uniques: d.uniques || 0
         });
       });
-    } catch (e) {
-      console.warn('loadStats countries gagal:', e);
-    }
-    // ================================
+    } catch (e) { markQuotaExceeded(e); }
 
     return {
       total,
@@ -383,12 +433,14 @@ async function loadStats() {
     };
   } catch (e) {
     console.warn('loadStats gagal:', e);
+    markQuotaExceeded(e);
     return {
       total: { views: 0, uniques: 0, homeViews: 0, watchViews: 0, mobile: 0, desktop: 0, tablet: 0 },
       today: { views: 0, uniques: 0 },
       daily: [],
       views7d: 0,
-      uniques7d: 0
+      uniques7d: 0,
+      countries: []
     };
   }
 }
@@ -425,6 +477,7 @@ async function incrementVideoViews(videoId, videoData = {}) {
     });
   } catch (e) {
     console.warn('incrementVideoViews gagal:', e);
+    markQuotaExceeded(e);
   }
 }
 
@@ -440,58 +493,63 @@ async function toggleVideoLike(videoId, videoData = {}, nowLiked = true) {
   let finalLikes = Number(videoData.likes) || 0;
   const targetLiked = !!nowLiked;
 
-  await runTransaction(db, async (tx) => {
-    const vSnap = await tx.get(videoRef);
-    const likeSnap = await tx.get(likeRef);
-    const currentlyLiked = likeSnap.exists();
+  try {
+    await runTransaction(db, async (tx) => {
+      const vSnap = await tx.get(videoRef);
+      const likeSnap = await tx.get(likeRef);
+      const currentlyLiked = likeSnap.exists();
 
-    if (vSnap.exists()) {
-      const curLikes = Number(vSnap.data().likes) || 0;
-      let changed = false;
+      if (vSnap.exists()) {
+        const curLikes = Number(vSnap.data().likes) || 0;
+        let changed = false;
+
+        if (targetLiked && !currentlyLiked) {
+          finalLikes = curLikes + 1;
+          changed = true;
+        } else if (!targetLiked && currentlyLiked) {
+          finalLikes = Math.max(0, curLikes - 1);
+          changed = true;
+        } else {
+          finalLikes = curLikes;
+        }
+
+        if (changed) {
+          tx.set(videoRef, { likes: finalLikes, updatedAt: serverTimestamp() }, { merge: true });
+        }
+      } else {
+        const baseLikes = Number(videoData.likes) || 0;
+        if (targetLiked && !currentlyLiked) finalLikes = baseLikes + 1;
+        else if (!targetLiked && currentlyLiked) finalLikes = Math.max(0, baseLikes - 1);
+        else finalLikes = baseLikes;
+
+        tx.set(videoRef, {
+          id: videoId,
+          title: videoData.title || 'Tanpa Judul',
+          thumbnail: videoData.thumbnail || '',
+          duration: videoData.duration || '0:00',
+          category: videoData.category || 'Lokal',
+          description: videoData.description || '',
+          embedUrl: videoData.embedUrl || '',
+          views: Number(videoData.views) || 0,
+          likes: finalLikes,
+          commentsCount: Number(videoData.commentsCount) || 0,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+      }
 
       if (targetLiked && !currentlyLiked) {
-        finalLikes = curLikes + 1;
-        changed = true;
+        tx.set(likeRef, { uid, createdAt: serverTimestamp() });
+        tx.set(userLikeRef, { videoId, createdAt: serverTimestamp() });
       } else if (!targetLiked && currentlyLiked) {
-        finalLikes = Math.max(0, curLikes - 1);
-        changed = true;
-      } else {
-        finalLikes = curLikes;
+        tx.delete(likeRef);
+        tx.delete(userLikeRef);
       }
-
-      if (changed) {
-        tx.set(videoRef, { likes: finalLikes, updatedAt: serverTimestamp() }, { merge: true });
-      }
-    } else {
-      const baseLikes = Number(videoData.likes) || 0;
-      if (targetLiked && !currentlyLiked) finalLikes = baseLikes + 1;
-      else if (!targetLiked && currentlyLiked) finalLikes = Math.max(0, baseLikes - 1);
-      else finalLikes = baseLikes;
-
-      tx.set(videoRef, {
-        id: videoId,
-        title: videoData.title || 'Tanpa Judul',
-        thumbnail: videoData.thumbnail || '',
-        duration: videoData.duration || '0:00',
-        category: videoData.category || 'Lokal',
-        description: videoData.description || '',
-        embedUrl: videoData.embedUrl || '',
-        views: Number(videoData.views) || 0,
-        likes: finalLikes,
-        commentsCount: Number(videoData.commentsCount) || 0,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
-      });
-    }
-
-    if (targetLiked && !currentlyLiked) {
-      tx.set(likeRef, { uid, createdAt: serverTimestamp() });
-      tx.set(userLikeRef, { videoId, createdAt: serverTimestamp() });
-    } else if (!targetLiked && currentlyLiked) {
-      tx.delete(likeRef);
-      tx.delete(userLikeRef);
-    }
-  });
+    });
+  } catch (e) {
+    markQuotaExceeded(e);
+    throw e;
+  }
 
   return { ok: true, nowLiked: targetLiked, likes: finalLikes };
 }
@@ -505,6 +563,7 @@ async function loadUserLikes(uid) {
     return ids;
   } catch (e) {
     console.warn('loadUserLikes gagal:', e);
+    markQuotaExceeded(e);
     return [];
   }
 }

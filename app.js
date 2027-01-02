@@ -609,8 +609,12 @@ async function toggleLike(videoId) {
     setLikedVideos(arr);
     if (video) video.likes = res.likes;
     return res;
-  } catch (e) {
-    showToast('Gagal menyimpan suka: ' + (e?.message || 'coba lagi'));
+    } catch (e) {
+    if (isFirestoreQuotaErrorClient(e)) {
+      renderMaintenanceOverlay('Kuota database Firestore harian telah habis.');
+    } else {
+      showToast('Gagal menyimpan suka: ' + (e?.message || 'coba lagi'));
+    }
     return { ok: false, nowLiked: likedNow };
   }
 }

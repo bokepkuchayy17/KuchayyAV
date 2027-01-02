@@ -380,8 +380,12 @@ async function handleSubmitComment(event, videoId) {
     const _v2 = videos.find(v => v.id === videoId);
     if (_v2) _v2.commentsCount = (_v2.commentsCount || 0) + 1;
     await renderComments(videoId);
-  } catch (e) {
-    showToast('Gagal kirim komentar: ' + (e?.message || 'coba lagi'));
+    } catch (e) {
+    if (isFirestoreQuotaErrorClient(e)) {
+      renderMaintenanceOverlay('Kuota database Firestore harian telah habis.');
+    } else {
+      showToast('Gagal kirim komentar: ' + (e?.message || 'coba lagi'));
+    }
   } finally {
     if (btn) {
       btn.disabled = false;

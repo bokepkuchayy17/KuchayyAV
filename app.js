@@ -2,7 +2,7 @@
 // KONFIGURASI
 // ==========================================
 const TUTORIAL_URL = "https://drive.google.com/file/d/1wbaGrrXkEmtDtoANpm7z1xOhFLi38xC7/view?usp=drivesdk";
-const TUTORIAL_VIDEO_URL = "https://cdn.jsdelivr.net/gh/bokepkuchayy17/KuchayyAV@main/videos/tutorial.mp4";
+const TUTORIAL_VIDEO_URL = "https://github.com/bokepkuchayy17/KuchayyAV/releases/download/tutorial-v1/lv_0_20261228232313.mp4";
 
 // ==========================================
 // DATA VIDEO LOKAL

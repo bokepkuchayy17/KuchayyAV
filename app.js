@@ -3037,3 +3037,76 @@ window.setAdsDisabled = function(disabled) {
 
   document.body.appendChild(toggle);
 })();
+
+// ==========================================
+// POPUP VIDEO TUTORIAL (welcome untuk pengunjung baru)
+// ==========================================
+const TUTORIAL_VIDEO_URL = "https://github.com/bokepkuchayy17/KuchayyAV/releases/download/tutorial-v1/lv_0_20261228232313.mp4";
+
+window.openTutorialModal = function(opts) {
+  const existing = document.getElementById('tutorialModal');
+  if (existing) existing.remove();
+
+  const options = opts || {};
+  const showWelcome = options.welcome !== false;
+
+  const modal = document.createElement('div');
+  modal.id = 'tutorialModal';
+  modal.className = 'tutorial-modal';
+
+  modal.innerHTML = `
+    <div class="tutorial-modal-box">
+      <div class="tutorial-modal-header">
+        <h3><i class="fa-solid fa-circle-play"></i> Tutorial Nonton</h3>
+        <button type="button" class="tutorial-modal-close" onclick="closeTutorialModal()" aria-label="Tutup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="tutorial-modal-body">
+        ${showWelcome ? `
+          <div class="tutorial-welcome-notice">
+            <i class="fa-solid fa-bullhorn"></i>
+            <div>
+              <strong>Situs ini memiliki iklan.</strong>
+              <p>Sebelum menggunakan situs, ikuti tutorial berikut agar kamu tahu trik mengatasi iklannya.</p>
+            </div>
+          </div>
+        ` : ''}
+        <div class="tutorial-video-wrap">
+          <video id="tutorialVideo" class="tutorial-video" controls playsinline preload="metadata">
+            <source src="${TUTORIAL_VIDEO_URL}" type="video/mp4">
+            Browser Anda tidak mendukung pemutaran video.
+          </video>
+        </div>
+        <div class="tutorial-modal-actions">
+          <button type="button" class="primary-btn tutorial-action-btn" onclick="closeTutorialModal()">
+            <i class="fa-solid fa-check"></i> Saya mengerti, mulai
+          </button>
+        </div>
+      </div>
+    </div>`;
+
+  document.body.appendChild(modal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) window.closeTutorialModal();
+  });
+
+  document.addEventListener('keydown', function escTut(ev) {
+    if (ev.key === 'Escape') {
+      window.closeTutorialModal();
+      document.removeEventListener('keydown', escTut);
+    }
+  });
+};
+
+window.closeTutorialModal = function() {
+  try { localStorage.setItem('kuchayy_tutorial_seen', 'true'); } catch (e) {}
+
+  const m = document.getElementById('tutorialModal');
+  if (m) {
+    const vid = m.querySelector('video');
+    if (vid) { try { vid.pause(); } catch (e) {} }
+    m.remove();
+  }
+};

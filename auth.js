@@ -96,7 +96,7 @@ async function loadVideos() {
     const list = [];
     snap.forEach(docSnap => {
       const data = docSnap.data();
-      list.push({
+            list.push({
         id: docSnap.id,
         title: data.title || "Tanpa Judul",
         thumbnail: data.thumbnail || "",
@@ -106,7 +106,8 @@ async function loadVideos() {
         commentsCount: data.commentsCount || 0,
         category: data.category || "Lokal",
         description: data.description || "",
-        embedUrl: data.embedUrl || ""
+        embedUrl: data.embedUrl || "",
+        createdAt: data.createdAt || null
       });
     });
     return list;

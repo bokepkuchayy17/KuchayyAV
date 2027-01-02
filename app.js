@@ -1241,13 +1241,15 @@ function initApp() {
   if (qParam) currentSearch = qParam;
   if (catParam) currentCategory = catParam;
 
-  initTheme();
+    initTheme();
   initMobileMenu();
   initCategoryMenu();
   initScrollToTop();
   initAutocomplete();
   initFloatingSocial();
   initHeaderShrink();
+  initScrollProgress();
+  initRipple();
 
   const searchForm = document.getElementById('searchForm');
   const searchInput = document.getElementById('searchInput');

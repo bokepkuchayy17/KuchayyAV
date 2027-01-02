@@ -1,6 +1,64 @@
 // ==========================================
 // KONFIGURASI
 // ==========================================
+
+// ==========================================
+// MAINTENANCE — KUOTA FIRESTORE HABIS
+// ==========================================
+function isFirestoreQuotaErrorClient(e) {
+  if (!e) return false;
+  const code = String(e.code || '').toLowerCase();
+  const msg = String(e.message || '').toLowerCase();
+  const status = e.status || e.statusCode;
+  return (
+    code === 'resource-exhausted' ||
+    code === '8' ||
+    status === 429 ||
+    msg.includes('quota') ||
+    msg.includes('resource exhausted') ||
+    msg.includes('resource-exhausted') ||
+    msg.includes('too many requests')
+  );
+}
+
+function renderMaintenanceOverlay(reason) {
+  if (document.getElementById('maintenanceOverlay')) return;
+
+  const overlay = document.createElement('div');
+  overlay.id = 'maintenanceOverlay';
+  overlay.className = 'maintenance-overlay';
+  overlay.setAttribute('role', 'alert');
+  overlay.innerHTML = `
+    <div class="maintenance-card">
+      <div class="maintenance-icon">
+        <i class="fa-solid fa-database"></i>
+        <span class="maintenance-icon-badge"><i class="fa-solid fa-triangle-exclamation"></i></span>
+      </div>
+      <h1 class="maintenance-title">Situs Sedang Maintenance</h1>
+      <p class="maintenance-subtitle">Kuota database harian sedang habis.</p>
+      <p class="maintenance-desc">
+        ${escapeHtml(reason || 'Batas kuota Firestore harian telah tercapai sehingga data video belum bisa dimuat.')}
+        Silakan coba beberapa saat lagi.
+      </p>
+      <div class="maintenance-info">
+        <i class="fa-solid fa-clock"></i>
+        <span>Kuota gratis Firestore biasanya direset otomatis sekitar pukul <strong>15.00–16.00 WIB</strong> (tengah malam Waktu Pasifik).</span>
+      </div>
+      <div class="maintenance-actions">
+        <button type="button" class="primary-btn maintenance-btn" onclick="window.location.reload()">
+          <i class="fa-solid fa-rotate-right"></i> Muat Ulang Halaman
+        </button>
+      </div>
+      <p class="maintenance-foot">Terima kasih sudah menunggu.</p>
+    </div>`;
+  document.body.appendChild(overlay);
+  document.body.style.overflow = 'hidden';
+}
+
+window.addEventListener('k-db-quota-exceeded', function() {
+  renderMaintenanceOverlay('Kuota database Firestore harian telah habis.');
+});
+
 const TUTORIAL_URL = "https://drive.google.com/file/d/1wbaGrrXkEmtDtoANpm7z1xOhFLi38xC7/view?usp=drivesdk";
 const TUTORIAL_VIDEO_URL = "https://github.com/bokepkuchayy17/KuchayyAV/releases/download/tutorial-v1/lv_0_20261228232313.mp4";
 
